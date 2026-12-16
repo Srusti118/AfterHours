@@ -1,0 +1,204 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  VIEWER
+  ADMIN
+}
+
+enum SubscriptionTier {
+  FREE
+  PLUS
+  CINEMA
+}
+
+enum MaturityRating {
+  G
+  PG
+  PG13
+  R
+}
+
+enum TitleType {
+  MOVIE
+  SERIES
+}
+
+enum ReactionType {
+  LIKE
+  DISLIKE
+}
+
+model User {
+  id               String           @id @default(cuid())
+  email            String           @unique
+  passwordHash     String
+  role             UserRole         @default(VIEWER)
+  subscriptionTier SubscriptionTier @default(CINEMA)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  profiles         Profile[]
+
+  @@index([email])
+}
+
+model Profile {
+  id                String           @id @default(cuid())
+  userId            String
+  user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name              String
+  avatarColor       String           @default("#f59e0b")
+  avatarIcon        String           @default("moon")
+  isKids            Boolean          @default(false)
+  maxMaturity       MaturityRating   @default(R)
+  preferredAudio    String           @default("en")
+  preferredSubtitle String           @default("off")
+  autoplayNext      Boolean          @default(true)
+  createdAt         DateTime         @default(now())
+  watchProgress     WatchProgress[]
+  watchlist         WatchlistItem[]
+  reactions         TitleReaction[]
+  telemetry         PlaybackTelemetry[]
+
+  @@index([userId])
+}
+
+model Title {
+  id             String          @id @default(cuid())
+  slug           String          @unique
+  type           TitleType
+  name           String
+  tagline        String
+  synopsis       String
+  releaseYear    Int
+  maturityRating MaturityRating
+  runtimeSeconds Int
+  posterUrl      String
+  backdropUrl    String
+  director       String
+  cast           String[]
+  genres         String[]
+  requiredTier   SubscriptionTier @default(FREE)
+  isFeatured     Boolean         @default(false)
+  matchScore     Int             @default(95)
+  hasMultiAudio  Boolean         @default(false)
+  hasCaptions    Boolean         @default(false)
+  hasSprites     Boolean         @default(false)
+  trendingRank   Int?
+  createdAt      DateTime        @default(now())
+  seasons        Season[]
+  videoAssets    VideoAsset[]
+  watchProgress  WatchProgress[]
+  watchlist      WatchlistItem[]
+  reactions      TitleReaction[]
+
+  @@index([type, releaseYear])
+  @@index([isFeatured])
+}
+
+model Season {
+  id           String       @id @default(cuid())
+  titleId      String
+  title        Title        @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  seasonNumber Int
+  name         String
+  episodes     VideoAsset[]
+
+  @@unique([titleId, seasonNumber])
+  @@index([titleId])
+}
+
+model VideoAsset {
+  id               String              @id @default(cuid())
+  slug             String              @unique
+  titleId          String
+  title            Title               @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  seasonId         String?
+  season           Season?             @relation(fields: [seasonId], references: [id], onDelete: SetNull)
+  episodeNumber    Int?
+  name             String
+  synopsis         String
+  durationSeconds  Int
+  thumbnailUrl     String
+  hlsManifestPath  String
+  spriteVttPath    String?
+  defaultAudioLang String              @default("en")
+  audioTracks      Json
+  subtitleTracks   Json
+  qualities        String[]
+  isFlagshipDemo   Boolean             @default(false)
+  createdAt        DateTime            @default(now())
+  watchProgress    WatchProgress[]
+  telemetry        PlaybackTelemetry[]
+
+  @@index([titleId])
+  @@index([seasonId])
+}
+
+model WatchProgress {
+  id              String     @id @default(cuid())
+  profileId       String
+  profile         Profile    @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  videoAssetId    String
+  videoAsset      VideoAsset @relation(fields: [videoAssetId], references: [id], onDelete: Cascade)
+  titleId         String
+  title           Title      @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  positionSeconds Int        @default(0)
+  durationSeconds Int
+  completed       Boolean    @default(false)
+  updatedAt       DateTime   @updatedAt
+
+  @@unique([profileId, videoAssetId])
+  @@index([profileId, updatedAt])
+}
+
+model WatchlistItem {
+  id        String   @id @default(cuid())
+  profileId String
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  titleId   String
+  title     Title    @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([profileId, titleId])
+  @@index([profileId, createdAt])
+}
+
+model TitleReaction {
+  id        String       @id @default(cuid())
+  profileId String
+  profile   Profile      @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  titleId   String
+  title     Title        @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  reaction  ReactionType
+  updatedAt DateTime     @updatedAt
+
+  @@unique([profileId, titleId])
+}
+
+model PlaybackTelemetry {
+  id             String     @id @default(cuid())
+  profileId      String?
+  profile        Profile?   @relation(fields: [profileId], references: [id], onDelete: SetNull)
+  videoAssetId   String
+  videoAsset     VideoAsset @relation(fields: [videoAssetId], references: [id], onDelete: Cascade)
+  sessionId      String
+  ttffMs         Int?
+  watchedSeconds Int        @default(0)
+  rebufferCount  Int        @default(0)
+  rebufferMs     Int        @default(0)
+  avgBitrateKbps Int?
+  audioLang      String     @default("en")
+  subtitleLang   String     @default("off")
+  playbackRate   Float      @default(1)
+  createdAt      DateTime   @default(now())
+
+  @@index([videoAssetId, createdAt])
+  @@index([profileId])
+}

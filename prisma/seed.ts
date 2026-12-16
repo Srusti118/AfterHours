@@ -1,0 +1,514 @@
+import 'dotenv/config'
+import { PrismaClient } from '@prisma/client'
+import bcrypt from 'bcryptjs'
+
+const prisma = new PrismaClient()
+
+const SINTEL_AUDIO_TRACKS = [
+  { code: 'en', label: 'English (Original Mix)', language: 'en', isDefault: true },
+  { code: 'es', label: 'Español (Spanish Dub)', language: 'es' },
+  { code: 'fr', label: 'Français (French Dub)', language: 'fr' },
+  { code: 'hi', label: 'हिन्दी (Hindi Dub)', language: 'hi' },
+]
+
+const SINTEL_SUBTITLES = [
+  { code: 'en', label: 'English (CC)', language: 'en', path: 'sintel-afterhours/subtitles/en.vtt' },
+  { code: 'es', label: 'Español', language: 'es', path: 'sintel-afterhours/subtitles/es.vtt' },
+  { code: 'fr', label: 'Français', language: 'fr', path: 'sintel-afterhours/subtitles/fr.vtt' },
+  { code: 'hi', label: 'हिन्दी', language: 'hi', path: 'sintel-afterhours/subtitles/hi.vtt' },
+]
+
+const BUNNY_AUDIO_TRACKS = [
+  { code: 'en', label: 'English (Original)', language: 'en', isDefault: true },
+]
+
+const BUNNY_SUBTITLES = [
+  { code: 'en', label: 'English (CC)', language: 'en', path: 'bunny-cosmos/subtitles/en.vtt' },
+]
+
+const main = async (): Promise<void> => {
+  const demoPasswordHash = await bcrypt.hash('AfterHours!2026', 10)
+
+  const demoUser = await prisma.user.upsert({
+    where: { email: 'demo@afterhours.tv' },
+    update: {},
+    create: {
+      email: 'demo@afterhours.tv',
+      passwordHash: demoPasswordHash,
+      role: 'ADMIN',
+      subscriptionTier: 'CINEMA',
+      profiles: {
+        create: [
+          {
+            name: 'Srusti',
+            avatarColor: '#f59e0b',
+            avatarIcon: 'moon',
+            isKids: false,
+            maxMaturity: 'R',
+            preferredAudio: 'en',
+            preferredSubtitle: 'en',
+          },
+          {
+            name: 'Late Night',
+            avatarColor: '#e11d48',
+            avatarIcon: 'flame',
+            isKids: false,
+            maxMaturity: 'R',
+            preferredAudio: 'es',
+            preferredSubtitle: 'off',
+          },
+          {
+            name: 'Kids',
+            avatarColor: '#38bdf8',
+            avatarIcon: 'sparkles',
+            isKids: true,
+            maxMaturity: 'PG',
+            preferredAudio: 'en',
+            preferredSubtitle: 'en',
+          },
+        ],
+      },
+    },
+    include: { profiles: true },
+  })
+
+  const freeUser = await prisma.user.upsert({
+    where: { email: 'free@afterhours.tv' },
+    update: {},
+    create: {
+      email: 'free@afterhours.tv',
+      passwordHash: demoPasswordHash,
+      role: 'VIEWER',
+      subscriptionTier: 'FREE',
+      profiles: {
+        create: [
+          {
+            name: 'Guest Viewer',
+            avatarColor: '#64748b',
+            avatarIcon: 'user',
+            isKids: false,
+            maxMaturity: 'PG13',
+          },
+        ],
+      },
+    },
+  })
+
+  // Clean existing catalog data cleanly for deterministic seeding
+  await prisma.title.deleteMany({})
+
+  // 1. Flagship Featured Movie (FREE tier so anyone can test all production player features immediately!)
+  const meridian = await prisma.title.create({
+    data: {
+      slug: 'midnight-meridian',
+      type: 'MOVIE',
+      name: 'Midnight Meridian (AfterHours Showcase)',
+      tagline: 'Every shadow hides a memory across the frozen citadel.',
+      synopsis:
+        'Our flagship interactive OTT showcase film. Experience adaptive 1080p/720p/480p HLS streaming, instant 4-language spoken audio switching (English, Español, Français, हिन्दी), synchronized WebVTT closed captions, variable playback speed, and frame-accurate timeline thumbnail previews.',
+      releaseYear: 2026,
+      maturityRating: 'PG13',
+      runtimeSeconds: 52,
+      posterUrl: '/posters/meridian-poster.jpg',
+      backdropUrl: '/posters/meridian-hero.jpg',
+      director: 'Colin Levy / AfterHours Studio',
+      cast: ['Halina Reijn', 'Thom Hoffman', 'AfterHours Ensemble'],
+      genres: ['Sci-Fi', 'Fantasy', 'Showcase'],
+      requiredTier: 'FREE',
+      isFeatured: true,
+      matchScore: 99,
+      hasMultiAudio: true,
+      hasCaptions: true,
+      hasSprites: true,
+      trendingRank: 1,
+      videoAssets: {
+        create: {
+          slug: 'midnight-meridian-main',
+          name: 'Midnight Meridian — Master Cut',
+          synopsis:
+            'Full multi-audio, multi-caption, adaptive bitrate HLS master stream with frame-by-frame sprite previews.',
+          durationSeconds: 52,
+          thumbnailUrl: '/posters/meridian-hero.jpg',
+          hlsManifestPath: 'sintel-afterhours/master.m3u8',
+          spriteVttPath: 'sintel-afterhours/thumbnails.vtt',
+          defaultAudioLang: 'en',
+          audioTracks: SINTEL_AUDIO_TRACKS,
+          subtitleTracks: SINTEL_SUBTITLES,
+          qualities: ['1080p', '720p', '480p'],
+          isFlagshipDemo: true,
+        },
+      },
+    },
+    include: { videoAssets: true },
+  })
+
+  // 2. Original Sci-Fi Series with 2 Seasons & 4 Episodes (tests Series + Episodes + Up Next!)
+  const protocolSeries = await prisma.title.create({
+    data: {
+      slug: 'obsidian-protocol',
+      type: 'SERIES',
+      name: 'Obsidian Protocol',
+      tagline: 'Two frequencies. Zero margin for error.',
+      synopsis:
+        'When an orbital relay goes dark at 02:00 UTC, an acoustic cryptographer uncovers a hidden broadcast encoded inside deep-space telemetry.',
+      releaseYear: 2026,
+      maturityRating: 'R',
+      runtimeSeconds: 2640,
+      posterUrl: '/posters/obsidian-protocol.jpg',
+      backdropUrl: '/posters/citadel-echo.jpg',
+      director: 'Elena Vance',
+      cast: ['Aria Chen', 'Marcus Thorne', 'Soren Lindqvist'],
+      genres: ['Sci-Fi', 'Thriller', 'Noir'],
+      requiredTier: 'PLUS',
+      isFeatured: false,
+      matchScore: 97,
+      hasMultiAudio: true,
+      hasCaptions: true,
+      hasSprites: true,
+      trendingRank: 2,
+    },
+  })
+
+  const s1 = await prisma.season.create({
+    data: {
+      titleId: protocolSeries.id,
+      seasonNumber: 1,
+      name: 'Season 1: Dead Frequency',
+    },
+  })
+
+  const s2 = await prisma.season.create({
+    data: {
+      titleId: protocolSeries.id,
+      seasonNumber: 2,
+      name: 'Season 2: Glass Horizon',
+    },
+  })
+
+  await prisma.videoAsset.createMany({
+    data: [
+      {
+        slug: 'obsidian-s1-e1',
+        titleId: protocolSeries.id,
+        seasonId: s1.id,
+        episodeNumber: 1,
+        name: 'Ep 1 · Signal at Zero Hour',
+        synopsis: 'An anomaly in the polar telemetry array triggers emergency containment.',
+        durationSeconds: 52,
+        thumbnailUrl: '/posters/citadel-echo.jpg',
+        hlsManifestPath: 'sintel-afterhours/master.m3u8',
+        spriteVttPath: 'sintel-afterhours/thumbnails.vtt',
+        defaultAudioLang: 'en',
+        audioTracks: SINTEL_AUDIO_TRACKS,
+        subtitleTracks: SINTEL_SUBTITLES,
+        qualities: ['1080p', '720p', '480p'],
+      },
+      {
+        slug: 'obsidian-s1-e2',
+        titleId: protocolSeries.id,
+        seasonId: s1.id,
+        episodeNumber: 2,
+        name: 'Ep 2 · Echoes in Steel',
+        synopsis: 'Decoded frames reveal a silhouette walking beneath the citadel.',
+        durationSeconds: 33,
+        thumbnailUrl: '/posters/amber-horizon.jpg',
+        hlsManifestPath: 'bunny-cosmos/master.m3u8',
+        spriteVttPath: 'bunny-cosmos/thumbnails.vtt',
+        defaultAudioLang: 'en',
+        audioTracks: BUNNY_AUDIO_TRACKS,
+        subtitleTracks: BUNNY_SUBTITLES,
+        qualities: ['720p', '480p'],
+      },
+      {
+        slug: 'obsidian-s2-e1',
+        titleId: protocolSeries.id,
+        seasonId: s2.id,
+        episodeNumber: 1,
+        name: 'Ep 1 · The Glass Horizon',
+        synopsis: 'Three months after the blackout, the northern array wakes on its own.',
+        durationSeconds: 52,
+        thumbnailUrl: '/posters/neon-solstice.jpg',
+        hlsManifestPath: 'sintel-afterhours/master.m3u8',
+        spriteVttPath: 'sintel-afterhours/thumbnails.vtt',
+        defaultAudioLang: 'en',
+        audioTracks: SINTEL_AUDIO_TRACKS,
+        subtitleTracks: SINTEL_SUBTITLES,
+        qualities: ['1080p', '720p', '480p'],
+      },
+    ],
+  })
+
+  // 3. Additional Movies across tiers & maturity ratings (including Kids PG/G titles!)
+  const additionalMovies = [
+    {
+      slug: 'meadow-drift',
+      type: 'MOVIE' as const,
+      name: 'Meadow Drift',
+      tagline: 'A gentle morning adventure beyond the sunlit pines.',
+      synopsis:
+        'A family-friendly animated tale following unlikely woodland companions as they reclaim the valley before dusk.',
+      releaseYear: 2025,
+      maturityRating: 'G' as const,
+      runtimeSeconds: 33,
+      posterUrl: '/posters/meadow-drift.jpg',
+      backdropUrl: '/posters/starlight-vale.jpg',
+      director: 'Sacha Goedegebure',
+      cast: ['Pip', 'Barnaby', 'Clover'],
+      genres: ['Animation', 'Family', 'Adventure'],
+      requiredTier: 'FREE' as const,
+      matchScore: 94,
+      hasMultiAudio: false,
+      hasCaptions: true,
+      hasSprites: true,
+      trendingRank: 3,
+      manifest: 'bunny-cosmos/master.m3u8',
+      sprite: 'bunny-cosmos/thumbnails.vtt',
+      audio: BUNNY_AUDIO_TRACKS,
+      subs: BUNNY_SUBTITLES,
+      qualities: ['720p', '480p'],
+    },
+    {
+      slug: 'citadel-of-ash',
+      type: 'MOVIE' as const,
+      name: 'Citadel of Ash',
+      tagline: 'Only the memory of flame survives the winter.',
+      synopsis:
+        'Set in a decaying empire of glass towers, a courier must deliver a sealed audio reel before sunrise.',
+      releaseYear: 2026,
+      maturityRating: 'PG13' as const,
+      runtimeSeconds: 52,
+      posterUrl: '/posters/citadel-echo.jpg',
+      backdropUrl: '/posters/amber-horizon.jpg',
+      director: 'Rohan Kapoor',
+      cast: ['Devika Rao', 'Julian Brooks'],
+      genres: ['Drama', 'Fantasy', 'Action'],
+      requiredTier: 'FREE' as const,
+      matchScore: 96,
+      hasMultiAudio: true,
+      hasCaptions: true,
+      hasSprites: true,
+      trendingRank: 4,
+      manifest: 'sintel-afterhours/master.m3u8',
+      sprite: 'sintel-afterhours/thumbnails.vtt',
+      audio: SINTEL_AUDIO_TRACKS,
+      subs: SINTEL_SUBTITLES,
+      qualities: ['1080p', '720p', '480p'],
+    },
+    {
+      slug: 'velvet-orbit',
+      type: 'MOVIE' as const,
+      name: 'Velvet Orbit',
+      tagline: 'Static between stars.',
+      synopsis:
+        'An intimate late-night documentary capturing nocturnal radio hosts broadcasting to cargo ships and night owls.',
+      releaseYear: 2025,
+      maturityRating: 'PG' as const,
+      runtimeSeconds: 33,
+      posterUrl: '/posters/velvet-orbit.jpg',
+      backdropUrl: '/posters/meadow-drift.jpg',
+      director: 'Clara Moreau',
+      cast: ['Nadia Solis', 'Kenji Takahashi'],
+      genres: ['Documentary', 'Music', 'Indie'],
+      requiredTier: 'PLUS' as const,
+      matchScore: 91,
+      hasMultiAudio: false,
+      hasCaptions: true,
+      hasSprites: true,
+      trendingRank: 5,
+      manifest: 'bunny-cosmos/master.m3u8',
+      sprite: 'bunny-cosmos/thumbnails.vtt',
+      audio: BUNNY_AUDIO_TRACKS,
+      subs: BUNNY_SUBTITLES,
+      qualities: ['720p', '480p'],
+    },
+    {
+      slug: 'amber-horizon',
+      type: 'MOVIE' as const,
+      name: 'Amber Horizon',
+      tagline: 'The last train departs at 03:14.',
+      synopsis:
+        'Two strangers crossing a sleepless coastal metropolis discover their watches are running backward.',
+      releaseYear: 2026,
+      maturityRating: 'R' as const,
+      runtimeSeconds: 52,
+      posterUrl: '/posters/amber-horizon.jpg',
+      backdropUrl: '/posters/neon-solstice.jpg',
+      director: 'Mateo Alvarez',
+      cast: ['Sofia Reyes', 'Lucas Meyer'],
+      genres: ['Noir', 'Mystery', 'Sci-Fi'],
+      requiredTier: 'CINEMA' as const,
+      matchScore: 98,
+      hasMultiAudio: true,
+      hasCaptions: true,
+      hasSprites: true,
+      trendingRank: 6,
+      manifest: 'sintel-afterhours/master.m3u8',
+      sprite: 'sintel-afterhours/thumbnails.vtt',
+      audio: SINTEL_AUDIO_TRACKS,
+      subs: SINTEL_SUBTITLES,
+      qualities: ['1080p', '720p', '480p'],
+    },
+    {
+      slug: 'starlight-vale',
+      type: 'MOVIE' as const,
+      name: 'Starlight Vale',
+      tagline: 'Follow the lantern trail.',
+      synopsis:
+        'Young explorers chart a hidden botanical sanctuary illuminated only after midnight.',
+      releaseYear: 2025,
+      maturityRating: 'PG' as const,
+      runtimeSeconds: 33,
+      posterUrl: '/posters/starlight-vale.jpg',
+      backdropUrl: '/posters/velvet-orbit.jpg',
+      director: 'Hannah Lin',
+      cast: ['Leo Park', 'Maya Patel'],
+      genres: ['Animation', 'Family', 'Fantasy'],
+      requiredTier: 'FREE' as const,
+      matchScore: 92,
+      hasMultiAudio: false,
+      hasCaptions: true,
+      hasSprites: true,
+      trendingRank: 7,
+      manifest: 'bunny-cosmos/master.m3u8',
+      sprite: 'bunny-cosmos/thumbnails.vtt',
+      audio: BUNNY_AUDIO_TRACKS,
+      subs: BUNNY_SUBTITLES,
+      qualities: ['720p', '480p'],
+    },
+    {
+      slug: 'neon-solstice',
+      type: 'MOVIE' as const,
+      name: 'Neon Solstice',
+      tagline: 'Every city keeps a second skyline after midnight.',
+      synopsis:
+        'A sound designer hunts down an elusive analog synthesizer said to unlock memories erased by corporate neuro-filters.',
+      releaseYear: 2026,
+      maturityRating: 'R' as const,
+      runtimeSeconds: 52,
+      posterUrl: '/posters/neon-solstice.jpg',
+      backdropUrl: '/posters/meridian-hero.jpg',
+      director: 'Kaito Sato',
+      cast: ['Ren Takahashi', 'Ava Vance'],
+      genres: ['Thriller', 'Sci-Fi', 'Cyberpunk'],
+      requiredTier: 'CINEMA' as const,
+      matchScore: 95,
+      hasMultiAudio: true,
+      hasCaptions: true,
+      hasSprites: true,
+      trendingRank: 8,
+      manifest: 'sintel-afterhours/master.m3u8',
+      sprite: 'sintel-afterhours/thumbnails.vtt',
+      audio: SINTEL_AUDIO_TRACKS,
+      subs: SINTEL_SUBTITLES,
+      qualities: ['1080p', '720p', '480p'],
+    },
+  ]
+
+  for (const m of additionalMovies) {
+    await prisma.title.create({
+      data: {
+        slug: m.slug,
+        type: m.type,
+        name: m.name,
+        tagline: m.tagline,
+        synopsis: m.synopsis,
+        releaseYear: m.releaseYear,
+        maturityRating: m.maturityRating,
+        runtimeSeconds: m.runtimeSeconds,
+        posterUrl: m.posterUrl,
+        backdropUrl: m.backdropUrl,
+        director: m.director,
+        cast: m.cast,
+        genres: m.genres,
+        requiredTier: m.requiredTier,
+        isFeatured: false,
+        matchScore: m.matchScore,
+        hasMultiAudio: m.hasMultiAudio,
+        hasCaptions: m.hasCaptions,
+        hasSprites: m.hasSprites,
+        trendingRank: m.trendingRank,
+        videoAssets: {
+          create: {
+            slug: `${m.slug}-main`,
+            name: m.name,
+            synopsis: m.synopsis,
+            durationSeconds: m.runtimeSeconds,
+            thumbnailUrl: m.backdropUrl,
+            hlsManifestPath: m.manifest,
+            spriteVttPath: m.sprite,
+            defaultAudioLang: 'en',
+            audioTracks: m.audio,
+            subtitleTracks: m.subs,
+            qualities: m.qualities,
+          },
+        },
+      },
+    })
+  }
+
+  // Seed initial Continue Watching & Watchlist for demo primary profile
+  const mainProfile = demoUser.profiles[0]
+  if (mainProfile && meridian.videoAssets[0]) {
+    await prisma.watchProgress.create({
+      data: {
+        profileId: mainProfile.id,
+        videoAssetId: meridian.videoAssets[0].id,
+        titleId: meridian.id,
+        positionSeconds: 14,
+        durationSeconds: 52,
+        completed: false,
+      },
+    })
+
+    await prisma.watchlistItem.create({
+      data: {
+        profileId: mainProfile.id,
+        titleId: protocolSeries.id,
+      },
+    })
+
+    await prisma.playbackTelemetry.createMany({
+      data: [
+        {
+          profileId: mainProfile.id,
+          videoAssetId: meridian.videoAssets[0].id,
+          sessionId: 'seed_sess_01',
+          ttffMs: 310,
+          watchedSeconds: 48,
+          rebufferCount: 0,
+          rebufferMs: 0,
+          avgBitrateKbps: 2600,
+          audioLang: 'en',
+          subtitleLang: 'en',
+          playbackRate: 1,
+        },
+        {
+          profileId: mainProfile.id,
+          videoAssetId: meridian.videoAssets[0].id,
+          sessionId: 'seed_sess_02',
+          ttffMs: 285,
+          watchedSeconds: 36,
+          rebufferCount: 0,
+          rebufferMs: 0,
+          avgBitrateKbps: 1450,
+          audioLang: 'es',
+          subtitleLang: 'es',
+          playbackRate: 1.25,
+        },
+      ],
+    })
+  }
+
+  process.stdout.write(
+    `Seeded AfterHours catalog for demo@afterhours.tv and ${freeUser.email}\n`,
+  )
+}
+
+main()
+  .catch((err) => {
+    process.stderr.write(`Seed error: ${String(err)}\n`)
+    process.exit(1)
+  })
+  .finally(async () => {
+    await prisma.$disconnect()
+  })

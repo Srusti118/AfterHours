@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --ah-bg: #07080d;
+  --ah-surface: #10121a;
+  --ah-surface-elevated: #171a26;
+  --ah-border: rgba(255, 255, 255, 0.08);
+  --ah-amber: #f59e0b;
+  --ah-crimson: #e11d48;
+  --ah-text: #f8fafc;
+  --ah-muted: #94a3b8;
+}
+
+html,
+body {
+  background-color: var(--ah-bg);
+  color: var(--ah-text);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Hide scrollbars cleanly on horizontal OTT rails while preserving wheel/touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.ah-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
