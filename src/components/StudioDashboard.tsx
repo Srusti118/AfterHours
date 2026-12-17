@@ -66,21 +66,21 @@ export const StudioDashboard = () => {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#07080d] text-slate-100">
-      <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 md:px-8">
+    <div className="min-h-screen text-[#f8f6f1]">
+      <div className="mx-auto max-w-7xl space-y-8 px-5 py-7 md:px-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xs font-medium text-amber-400 hover:text-amber-300"
+              className="inline-flex items-center gap-2 text-xs font-medium text-[#e6c27a] transition hover:text-[#f3d799]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to AfterHours</span>
+              <span>Back to Salon</span>
             </Link>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">
+            <h1 className="font-display mt-2 text-3xl font-semibold tracking-wide text-[#f8f6f1] md:text-4xl">
               AfterHours Studio &amp; QoE Telemetry
             </h1>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-[#98a0b3]">
               Real-time PostgreSQL playback telemetry, Time-to-First-Frame (TTFF), ABR bitrates,
               and multi-language adoption.
             </p>
@@ -89,7 +89,7 @@ export const StudioDashboard = () => {
           <button
             type="button"
             onClick={() => void loadAnalytics()}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:border-amber-400/50"
+            className="inline-flex items-center gap-2 rounded-full border border-[#e6c27a]/30 bg-white/[0.04] px-5 py-2 text-xs font-semibold text-[#f3d799] transition duration-300 hover:bg-[#e6c27a]/15"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh Telemetry</span>

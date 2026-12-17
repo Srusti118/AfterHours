@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --ah-bg: #07080d;
-  --ah-surface: #10121a;
-  --ah-surface-elevated: #171a26;
-  --ah-border: rgba(255, 255, 255, 0.08);
-  --ah-amber: #f59e0b;
-  --ah-crimson: #e11d48;
-  --ah-text: #f8fafc;
-  --ah-muted: #94a3b8;
+  --ah-bg: #05060b;
+  --ah-surface: #0c0e17;
+  --ah-surface-elevated: #131624;
+  --ah-border: rgba(230, 194, 122, 0.14);
+  --ah-gold: #e6c27a;
+  --ah-gold-bright: #f3d799;
+  --ah-gold-deep: #b88b3a;
+  --ah-plum: #2c1635;
+  --ah-text: #f8f6f1;
+  --ah-muted: #98a0b3;
 }
 
 html,
@@ -16,6 +18,24 @@ body {
   background-color: var(--ah-bg);
   color: var(--ah-text);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-display-serif), Georgia, serif;
+}
+
+/* Smooth royal ambient backdrop */
+.royal-backdrop {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(230, 194, 122, 0.12), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 90% 10%, rgba(92, 43, 108, 0.16), transparent 60%),
+    radial-gradient(ellipse 45% 35% at 5% 45%, rgba(230, 194, 122, 0.05), transparent 65%);
+}
+
+/* Silk-smooth cubic-bezier transitions */
+.ease-royal {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Hide scrollbars cleanly on horizontal OTT rails while preserving wheel/touch scroll */
@@ -28,7 +48,7 @@ body {
   scrollbar-width: none;
 }
 
-@keyframes pulse-glow {
+@keyframes subtle-shimmer {
   0%, 100% {
     opacity: 0.45;
   }
@@ -38,5 +58,5 @@ body {
 }
 
 .ah-glow {
-  animation: pulse-glow 6s ease-in-out infinite;
+  animation: subtle-shimmer 7s ease-in-out infinite;
 }

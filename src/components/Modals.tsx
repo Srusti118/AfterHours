@@ -40,8 +40,8 @@ export const TitleDetailModal = ({
     title.seasons.find((s) => s.seasonNumber === selectedSeasonNum) ?? title.seasons[0]
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-      <div className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/15 bg-[#0e1018] shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl">
+      <div className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[28px] border border-[#e6c27a]/25 bg-[#0c0e17] shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
         <button
           type="button"
           onClick={onClose}
@@ -57,19 +57,21 @@ export const TitleDetailModal = ({
             alt={title.name}
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0e1018] via-[#0e1018]/40 to-transparent" />
-          <div className="absolute inset-x-6 bottom-5 flex flex-wrap items-end justify-between gap-4">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0c0e17] via-[#0c0e17]/40 to-transparent" />
+          <div className="absolute inset-x-7 bottom-5 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 ring-1 ring-amber-400/40">
+              <span className="rounded-full border border-[#e6c27a]/40 bg-[#e6c27a]/15 px-3 py-0.5 text-[11px] font-semibold tracking-wider text-[#f3d799]">
                 {title.type} · {title.requiredTier} TIER
               </span>
-              <h2 className="mt-2 text-2xl font-bold text-white md:text-3xl">{title.name}</h2>
+              <h2 className="font-display mt-2 text-3xl font-semibold text-[#f8f6f1] md:text-4xl">
+                {title.name}
+              </h2>
             </div>
 
             <div className="flex items-center gap-2">
               <Link
                 href={`/watch/${title.slug}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-400"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#f3d799] to-[#c99b44] px-6 py-2.5 text-sm font-semibold text-[#07080d] shadow-lg transition hover:brightness-105"
               >
                 <Play className="h-4 w-4 fill-current" />
                 <span>Play</span>
@@ -253,8 +255,8 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-      <div className="relative w-full max-w-md rounded-3xl border border-white/15 bg-[#10121a] p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl">
+      <div className="relative w-full max-w-md rounded-[28px] border border-[#e6c27a]/25 bg-[#0c0e17] p-7 shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
         <button
           type="button"
           onClick={onClose}
@@ -345,7 +347,7 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-amber-500 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-400 disabled:opacity-50"
+            className="w-full rounded-full bg-gradient-to-r from-[#f3d799] to-[#c99b44] py-2.5 text-sm font-semibold text-[#07080d] transition hover:brightness-105 disabled:opacity-50"
           >
             {submitting ? 'Authenticating...' : mode === 'login' ? 'Sign In' : 'Create Account'}
           </button>
@@ -397,8 +399,8 @@ export const CreateProfileModal = ({ open, onClose, onCreated }: CreateProfileMo
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-      <div className="relative w-full max-w-md rounded-3xl border border-white/15 bg-[#10121a] p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl">
+      <div className="relative w-full max-w-md rounded-[28px] border border-[#e6c27a]/25 bg-[#0c0e17] p-7 shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
         <button
           type="button"
           onClick={onClose}
@@ -545,8 +547,8 @@ export const SubscriptionModal = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-      <div className="relative w-full max-w-2xl rounded-3xl border border-white/15 bg-[#10121a] p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl">
+      <div className="relative w-full max-w-2xl rounded-[28px] border border-[#e6c27a]/25 bg-[#0c0e17] p-7 shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
         <button
           type="button"
           onClick={onClose}

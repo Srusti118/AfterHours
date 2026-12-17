@@ -633,7 +633,7 @@ export const VideoPlayer = ({
           setActivePanel('none')
         }
       }}
-      className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl select-none"
+      className="relative aspect-video w-full overflow-hidden rounded-[24px] border border-[#e6c27a]/22 bg-black shadow-[0_28px_80px_rgba(0,0,0,0.85)] select-none"
     >
       <video
         ref={videoRef}
@@ -724,19 +724,21 @@ export const VideoPlayer = ({
         }`}
       >
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
-            AfterHours Stream
+          <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#e6c27a]">
+            AfterHours Screening Room
           </p>
-          <h2 className="mt-0.5 text-lg font-semibold text-white md:text-xl">{titleName}</h2>
+          <h2 className="font-display mt-0.5 text-xl font-semibold text-[#f8f6f1] md:text-2xl">
+            {titleName}
+          </h2>
           {episodeLabel && <p className="text-xs text-slate-300">{episodeLabel}</p>}
         </div>
         <button
           type="button"
           onClick={() => setShowHud((prev) => !prev)}
-          className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-amber-400/50 hover:text-amber-300"
+          className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-[#e6c27a]/30 bg-black/65 px-3.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md transition duration-300 hover:border-[#e6c27a]/65 hover:text-[#f3d799]"
           title="Stats for Nerds (Shortcut: I)"
         >
-          <Activity className="h-3.5 w-3.5 text-amber-400" />
+          <Activity className="h-3.5 w-3.5 text-[#e6c27a]" />
           <span>Stats</span>
         </button>
       </div>
@@ -810,7 +812,7 @@ export const VideoPlayer = ({
           type="button"
           onClick={togglePlay}
           aria-label="Play video"
-          className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-amber-400/50 bg-amber-500/90 text-slate-950 shadow-[0_0_40px_rgba(245,158,11,0.45)] transition hover:scale-105 hover:bg-amber-400"
+          className="absolute top-1/2 left-1/2 flex h-18 w-18 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#f3d799]/60 bg-gradient-to-br from-[#f3d799] via-[#e6c27a] to-[#c99b44] text-[#07080d] shadow-[0_0_50px_rgba(230,194,122,0.45)] transition duration-300 ease-royal hover:scale-105"
         >
           <Play className="ml-0.5 h-7 w-7 fill-current" />
         </button>
@@ -916,12 +918,12 @@ export const VideoPlayer = ({
             />
             <div
               style={{ width: `${progressPct}%` }}
-              className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-amber-500 to-rose-500"
+              className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#f3d799] via-[#e6c27a] to-[#c99b44]"
             />
           </div>
           <div
             style={{ left: `${progressPct}%` }}
-            className="absolute h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-amber-400 opacity-0 shadow-md transition-opacity group-hover:opacity-100"
+            className="absolute h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-[#f3d799] opacity-0 shadow-[0_0_12px_rgba(230,194,122,0.8)] transition-opacity group-hover:opacity-100"
           />
         </div>
 

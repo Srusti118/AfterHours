@@ -101,23 +101,23 @@ export const WatchExperience = ({
   }
 
   return (
-    <div className="min-h-screen bg-[#07080d] text-slate-100">
-      <div className="mx-auto max-w-7xl space-y-6 px-4 py-5 md:px-8">
+    <div className="min-h-screen text-[#f8f6f1]">
+      <div className="mx-auto max-w-7xl space-y-6 px-5 py-6 md:px-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300"
+            className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-slate-200 transition duration-300 hover:border-[#e6c27a]/50 hover:text-[#f3d799]"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>Back to AfterHours</span>
+            <span>Back to Salon</span>
           </Link>
 
           <div className="flex items-center gap-2 text-xs">
-            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-slate-300">
-              Your Plan: <strong className="text-amber-300">{userTier}</strong>
+            <span className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1 text-slate-300">
+              Patron Plan: <strong className="text-[#f3d799]">{userTier}</strong>
             </span>
-            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-slate-300">
-              Required: <strong className="text-white">{title.requiredTier}</strong>
+            <span className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1 text-slate-300">
+              Required: <strong className="text-[#f8f6f1]">{title.requiredTier}</strong>
             </span>
           </div>
         </div>
@@ -143,45 +143,45 @@ export const WatchExperience = ({
         />
 
         {/* Interactive Feature Guide Banner */}
-        <div className="grid gap-3 rounded-2xl border border-amber-500/25 bg-gradient-to-r from-amber-500/10 via-[#10121a] to-[#10121a] p-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-3.5 rounded-2xl border border-[#e6c27a]/20 bg-gradient-to-r from-[#e6c27a]/10 via-[#0c0e17] to-[#0c0e17] p-4 sm:grid-cols-2 lg:grid-cols-5">
           <div className="flex items-start gap-2.5">
-            <Languages className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+            <Languages className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c27a]" />
             <div className="text-xs">
-              <p className="font-semibold text-white">Audio Switching</p>
-              <p className="text-slate-400">
+              <p className="font-semibold text-[#f8f6f1]">Audio Switching</p>
+              <p className="text-[#98a0b3]">
                 {activeVideo.audioTracks.length} HLS audio tracks (
                 {activeVideo.audioTracks.map((a) => a.language.toUpperCase()).join('/')})
               </p>
             </div>
           </div>
           <div className="flex items-start gap-2.5">
-            <Captions className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+            <Captions className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c27a]" />
             <div className="text-xs">
-              <p className="font-semibold text-white">WebVTT Captions</p>
-              <p className="text-slate-400">
+              <p className="font-semibold text-[#f8f6f1]">WebVTT Captions</p>
+              <p className="text-[#98a0b3]">
                 {activeVideo.subtitleTracks.length} subtitle tracks + size toggle (Shortcut: C)
               </p>
             </div>
           </div>
           <div className="flex items-start gap-2.5">
-            <ImageIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+            <ImageIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c27a]" />
             <div className="text-xs">
-              <p className="font-semibold text-white">Real Sprite Previews</p>
-              <p className="text-slate-400">Hover seekbar to inspect real 1fps frame thumbnails</p>
+              <p className="font-semibold text-[#f8f6f1]">Real Sprite Previews</p>
+              <p className="text-[#98a0b3]">Hover seekbar to inspect real 1fps frame thumbnails</p>
             </div>
           </div>
           <div className="flex items-start gap-2.5">
-            <Gauge className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+            <Gauge className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c27a]" />
             <div className="text-xs">
-              <p className="font-semibold text-white">Speed Control</p>
-              <p className="text-slate-400">0.5x to 2.0x pitch-preserved playback</p>
+              <p className="font-semibold text-[#f8f6f1]">Speed Control</p>
+              <p className="text-[#98a0b3]">0.5x to 2.0x pitch-preserved playback</p>
             </div>
           </div>
           <div className="flex items-start gap-2.5">
-            <Layers className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+            <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c27a]" />
             <div className="text-xs">
-              <p className="font-semibold text-white">Adaptive Bitrate</p>
-              <p className="text-slate-400">
+              <p className="font-semibold text-[#f8f6f1]">Adaptive Bitrate</p>
+              <p className="text-[#98a0b3]">
                 {activeVideo.qualities.join(' / ')} + Stats HUD (Shortcut: I)
               </p>
             </div>
@@ -206,8 +206,8 @@ export const WatchExperience = ({
                     </span>
                   )}
                 </div>
-                <h1 className="mt-2 text-2xl font-bold text-white">{title.name}</h1>
-                <p className="mt-1 text-sm text-amber-200/80">{title.tagline}</p>
+                <h1 className="font-display mt-2 text-3xl font-semibold text-[#f8f6f1]">{title.name}</h1>
+                <p className="mt-1 text-sm text-[#e6c27a]/90">{title.tagline}</p>
               </div>
 
               <div className="flex items-center gap-2">

@@ -38,6 +38,7 @@
 - **Cinema Tier (All Access + 3 Profiles incl. Kids Mode)**: `demo@afterhours.tv` / `AfterHours!2026`
 - **Free Tier (Tests `403` Tier Gating)**: `free@afterhours.tv` / `AfterHours!2026`
 
-## OTT Concepts Documentation
+## OTT Concepts & Q&A Documentation
 
-Read [docs/AFTERHOURS_OTT_CONCEPTS.md](docs/AFTERHOURS_OTT_CONCEPTS.md) for a complete walkthrough of every OTT streaming concept implemented in AfterHours.
+- Read [docs/AFTERHOURS_OTT_CONCEPTS.md](docs/AFTERHOURS_OTT_CONCEPTS.md) for the full architecture walkthrough.
+- Read [docs/OTT_FAQ_AND_INTERVIEW_GUIDE.md](docs/OTT_FAQ_AND_INTERVIEW_GUIDE.md) for Q&A covering multi-audio management, timestamp sprite previews, ABR keyframe alignment, security, and scaling.

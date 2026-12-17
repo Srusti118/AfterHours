@@ -218,7 +218,7 @@ export const AfterHoursHome = ({
   )
 
   return (
-    <div className="min-h-screen bg-[#07080d] text-slate-100">
+    <div className="min-h-screen text-[#f8f6f1]">
       <Navbar
         activeNav={activeNav}
         onSelectNav={setActiveNav}
@@ -235,22 +235,22 @@ export const AfterHoursHome = ({
         onLogout={handleLogout}
       />
 
-      <main className="mx-auto max-w-7xl space-y-10 px-4 py-6 md:px-8 md:py-8">
+      <main className="mx-auto max-w-7xl space-y-12 px-5 py-7 md:px-10 md:py-10">
         {!userEmail && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-400/25 bg-gradient-to-r from-amber-500/10 via-rose-500/5 to-transparent px-4 py-3 text-xs">
-            <div className="flex items-center gap-2.5 text-slate-200">
-              <Sparkles className="h-4 w-4 shrink-0 text-amber-400" />
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e6c27a]/25 bg-gradient-to-r from-[#e6c27a]/10 via-[#2c1635]/20 to-transparent px-5 py-3.5 text-xs backdrop-blur-md">
+            <div className="flex items-center gap-3 text-slate-200">
+              <Sparkles className="h-4 w-4 shrink-0 text-[#e6c27a]" />
               <span>
-                Browsing as <strong className="text-white">Guest (FREE tier)</strong>. Sign in with
-                one click to test <strong className="text-amber-300">Kids Mode</strong>,{' '}
-                <strong className="text-amber-300">Resume Playback</strong>, and{' '}
-                <strong className="text-amber-300">PLUS/CINEMA</strong> stream entitlements.
+                Browsing as <strong className="text-[#f8f6f1]">Guest (FREE tier)</strong>. Sign in
+                with one click to explore <strong className="text-[#f3d799]">Kids Mode</strong>,{' '}
+                <strong className="text-[#f3d799]">Resume Playback</strong>, and{' '}
+                <strong className="text-[#f3d799]">PLUS / CINEMA</strong> stream entitlements.
               </span>
             </div>
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
-              className="rounded-lg bg-amber-500 px-3 py-1.5 font-semibold text-slate-950 hover:bg-amber-400"
+              className="rounded-full bg-gradient-to-r from-[#f3d799] to-[#c99b44] px-4 py-1.5 font-semibold text-[#07080d] transition duration-300 hover:brightness-105"
             >
               Demo Sign In
             </button>
@@ -282,10 +282,10 @@ export const AfterHoursHome = ({
                 key={genre}
                 type="button"
                 onClick={() => setSelectedGenre(genre)}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium tracking-wide transition duration-300 ease-royal ${
                   selectedGenre === genre
-                    ? 'bg-amber-500 text-slate-950 shadow-sm'
-                    : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'
+                    ? 'bg-gradient-to-r from-[#f3d799] to-[#c99b44] text-[#07080d] shadow-[0_4px_16px_rgba(230,194,122,0.28)]'
+                    : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-[#e6c27a]/40 hover:text-[#f3d799]'
                 }`}
               >
                 {genre}
@@ -293,17 +293,17 @@ export const AfterHoursHome = ({
             ))}
           </div>
 
-          <div className="hidden items-center gap-4 text-xs text-slate-400 lg:flex">
-            <span className="inline-flex items-center gap-1">
-              <Layers className="h-3.5 w-3.5 text-amber-400" />
+          <div className="hidden items-center gap-5 text-xs text-[#98a0b3] lg:flex">
+            <span className="inline-flex items-center gap-1.5">
+              <Layers className="h-3.5 w-3.5 text-[#e6c27a]" />
               ABR HLS
             </span>
-            <span className="inline-flex items-center gap-1">
-              <Flame className="h-3.5 w-3.5 text-rose-400" />
+            <span className="inline-flex items-center gap-1.5">
+              <Flame className="h-3.5 w-3.5 text-[#e6c27a]" />
               4-Lang Dubs + VTT
             </span>
-            <span className="inline-flex items-center gap-1">
-              <Film className="h-3.5 w-3.5 text-sky-400" />
+            <span className="inline-flex items-center gap-1.5">
+              <Film className="h-3.5 w-3.5 text-[#e6c27a]" />
               Sprite Scrubbing
             </span>
           </div>

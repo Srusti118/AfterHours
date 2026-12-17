@@ -17,84 +17,83 @@ export const HeroSpotlight = ({
   onToggleWatchlist,
 }: HeroSpotlightProps) => {
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0c0e16]">
+    <section className="group relative overflow-hidden rounded-[28px] border border-[#e6c27a]/20 bg-[#0a0c14] shadow-[0_32px_90px_rgba(0,0,0,0.7)]">
       <div className="absolute inset-0">
         <img
           src={title.backdropUrl}
           alt={title.name}
-          className="h-full w-full object-cover opacity-55"
+          className="h-full w-full object-cover opacity-55 transition duration-1000 ease-royal group-hover:scale-[1.02]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#07080d] via-[#07080d]/85 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07080d] via-transparent to-[#07080d]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#05060b] via-[#05060b]/85 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#05060b] via-transparent to-[#05060b]/35" />
       </div>
 
-      <div className="relative z-10 max-w-3xl px-6 py-12 md:px-12 md:py-20">
-        <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3 py-1 text-amber-300 ring-1 ring-amber-400/40">
+      <div className="relative z-10 max-w-3xl px-7 py-14 md:px-14 md:py-22">
+        <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-medium tracking-wider">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e6c27a]/40 bg-[#e6c27a]/15 px-3 py-1 text-[#f3d799] backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>AfterHours Interactive Showcase</span>
+            <span>Royal Premiere Showcase</span>
           </span>
-          <span className="rounded-full bg-white/10 px-2.5 py-1 text-slate-200">
+          <span className="rounded-full bg-white/10 px-2.5 py-1 text-emerald-300">
             {title.matchScore}% Match
           </span>
-          <span className="rounded-full border border-white/20 px-2.5 py-1 text-slate-300">
+          <span className="rounded-full border border-white/20 px-2.5 py-1 text-slate-200">
             {formatMaturityBadge(title.maturityRating)}
           </span>
           <span className="text-slate-300">{title.releaseYear}</span>
           <span className="text-slate-400">· {formatRuntime(title.runtimeSeconds)}</span>
         </div>
 
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-5xl">
+        <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight text-[#f8f6f1] md:text-6xl">
           {title.name}
         </h1>
-        <p className="mt-2 text-base font-medium text-amber-200/90">{title.tagline}</p>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 md:text-base">
+        <p className="mt-2.5 text-base font-medium text-[#e6c27a]/90">{title.tagline}</p>
+        <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-300/95 md:text-[15px]">
           {title.synopsis}
         </p>
 
-        {/* Live Production OTT Capability Pills */}
-        <div className="mt-5 flex flex-wrap gap-2 text-xs text-slate-200">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-black/50 px-2.5 py-1 backdrop-blur-md">
-            <Languages className="h-3.5 w-3.5 text-amber-400" />
-            <span>4 Audio Languages (EN / ES / FR / HI)</span>
+        <div className="mt-6 flex flex-wrap gap-2 text-xs text-slate-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#05060b]/65 px-3 py-1.5 backdrop-blur-md">
+            <Languages className="h-3.5 w-3.5 text-[#e6c27a]" />
+            <span>4 Audio Dubs (EN / ES / FR / HI)</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-black/50 px-2.5 py-1 backdrop-blur-md">
-            <Captions className="h-3.5 w-3.5 text-amber-400" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#05060b]/65 px-3 py-1.5 backdrop-blur-md">
+            <Captions className="h-3.5 w-3.5 text-[#e6c27a]" />
             <span>WebVTT Closed Captions</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-black/50 px-2.5 py-1 backdrop-blur-md">
-            <Film className="h-3.5 w-3.5 text-amber-400" />
-            <span>1080p ABR + Frame Hover Sprites</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#05060b]/65 px-3 py-1.5 backdrop-blur-md">
+            <Film className="h-3.5 w-3.5 text-[#e6c27a]" />
+            <span>1080p ABR + Frame Hover Previews</span>
           </span>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center gap-3.5">
           <Link
             href={`/watch/${title.slug}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-[0_0_30px_rgba(245,158,11,0.35)] transition hover:brightness-110"
+            className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#f3d799] via-[#e6c27a] to-[#c99b44] px-7 py-3.5 text-sm font-semibold text-[#07080d] shadow-[0_12px_36px_rgba(230,194,122,0.3)] transition duration-300 ease-royal hover:-translate-y-0.5 hover:brightness-105"
           >
             <Play className="h-4 w-4 fill-current" />
-            <span>{title.progressSeconds > 2 ? 'Resume Showcase' : 'Stream Showcase Now'}</span>
+            <span>{title.progressSeconds > 2 ? 'Resume Showcase' : 'Enter Screening Room'}</span>
           </Link>
 
           <button
             type="button"
             onClick={() => onOpenDetail(title)}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.07] px-5 py-3.5 text-sm font-medium text-[#f8f6f1] backdrop-blur-md transition duration-300 ease-royal hover:border-[#e6c27a]/45 hover:bg-white/[0.12]"
           >
-            <Info className="h-4 w-4" />
-            <span>More Info</span>
+            <Info className="h-4 w-4 text-[#e6c27a]" />
+            <span>Details</span>
           </button>
 
           <button
             type="button"
             onClick={() => void onToggleWatchlist(title.id)}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-black/40 px-4 py-3 text-sm font-medium text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#05060b]/55 px-5 py-3.5 text-sm font-medium text-slate-200 backdrop-blur-md transition duration-300 ease-royal hover:border-[#e6c27a]/50 hover:text-[#f3d799]"
           >
             {title.inWatchlist ? (
               <>
-                <Check className="h-4 w-4 text-amber-400" />
-                <span>In My List</span>
+                <Check className="h-4 w-4 text-[#e6c27a]" />
+                <span>Saved</span>
               </>
             ) : (
               <>

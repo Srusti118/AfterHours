@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Cormorant_Garamond, Geist, Geist_Mono } from 'next/font/google'
 import type { ReactNode } from 'react'
 import './globals.css'
 
@@ -13,8 +13,14 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 })
 
+const cormorant = Cormorant_Garamond({
+  variable: '--font-display-serif',
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+})
+
 export const metadata: Metadata = {
-  title: 'AfterHours — Midnight Cinema & Curated Streaming',
+  title: 'AfterHours — Private Royal Cinema & Curated Streaming',
   description:
     'AfterHours is a production-grade OTT streaming platform featuring adaptive HLS, multi-language audio, WebVTT closed captions, and frame-accurate timeline previews.',
 }
@@ -27,9 +33,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full dark antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full dark antialiased`}
     >
-      <body className="min-h-full bg-[#07080d] text-slate-100 selection:bg-amber-500/30 selection:text-amber-100">
+      <body className="royal-backdrop min-h-full bg-[#05060b] text-[#f8f6f1] selection:bg-[#e6c27a]/30 selection:text-[#f8f6f1]">
         {children}
       </body>
     </html>
