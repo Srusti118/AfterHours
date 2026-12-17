@@ -267,11 +267,21 @@ export interface AuthModalProps {
   open: boolean
   onClose: () => void
   onAuthenticated: () => Promise<void>
+  /** Opens on the sign-up form instead of sign-in. */
+  initialMode?: 'login' | 'register'
+  /** Prefills the email field (e.g. from a landing-page capture). */
+  initialEmail?: string
 }
 
-export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) => {
-  const [mode, setMode] = useState<'login' | 'register'>('login')
-  const [email, setEmail] = useState<string>('')
+export const AuthModal = ({
+  open,
+  onClose,
+  onAuthenticated,
+  initialMode = 'login',
+  initialEmail = '',
+}: AuthModalProps) => {
+  const [mode, setMode] = useState<'login' | 'register'>(initialMode)
+  const [email, setEmail] = useState<string>(initialEmail)
   const [password, setPassword] = useState<string>('')
   const [showPassword, setShowPassword] = useState<boolean>(false)
   const [profileName, setProfileName] = useState<string>('Main')
@@ -670,7 +680,7 @@ export interface SubscriptionModalProps {
   onRequestAuth: () => void
 }
 
-const TIERS: Array<{
+export const PLAN_TIERS: Array<{
   id: SubscriptionTier
   name: string
   price: string
@@ -754,7 +764,7 @@ export const SubscriptionModal = ({
         </div>
 
         <div className="relative mt-8 grid gap-4 md:grid-cols-3">
-          {TIERS.map((tier) => {
+          {PLAN_TIERS.map((tier) => {
             const active = currentTier === tier.id
             return (
               <div

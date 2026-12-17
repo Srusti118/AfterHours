@@ -43,6 +43,11 @@ Adaptive HLS · audio you can switch mid-scene · captions in 4 languages · rea
 
 ## 📸 Screenshots
 
+<p align="center">
+  <img src="docs/media/screens/landing.jpg" alt="AfterHours marketing landing page" width="100%" />
+  <br /><sub>The public landing page at <code>/</code></sub>
+</p>
+
 | Home | Trending and Top 10 |
 |:---:|:---:|
 | <img src="docs/media/screens/home.jpg" alt="Home page with featured hero" /> | <img src="docs/media/screens/rails.jpg" alt="Trending row with hover actions" /> |
@@ -66,6 +71,14 @@ Adaptive HLS · audio you can switch mid-scene · captions in 4 languages · rea
 - **Sprite-sheet timeline previews** looked up from `thumbnails.vtt` by binary search.
 - **Stats for Nerds** overlay (<kbd>I</kbd>): resolution, bitrate, buffer ahead, TTFF, rebuffers and dropped frames.
 - **Continue Watching** with progress heartbeats, resume from your last position, and an **Up Next** countdown for series.
+
+### Landing page
+- A marketing front door at `/` for signed-out visitors, with:
+  - a hero with email sign-up and a "now streaming" poster strip
+  - catalog stats pulled from the database
+  - feature sections with real product screenshots, and devices
+  - plans, an FAQ and a full footer
+- Signed-in members skip it and go straight to their storefront. The catalog is always open at `/browse`.
 
 ### Browsing
 - Rotating hero carousel, **Trending**, **Top 10**, **Originals**, **Watch in Your Language** and **Family** rows.
@@ -150,7 +163,7 @@ npm run db:seed
 npm run dev
 ```
 
-Open **http://localhost:3100**.
+Open **http://localhost:3100** for the landing page, or **http://localhost:3100/browse** to jump straight into the catalog.
 
 ### Demo accounts
 
@@ -191,7 +204,8 @@ Open **http://localhost:3100**.
 ```text
 src/
 ├── app/
-│   ├── page.tsx              # Storefront (home, tabs, search)
+│   ├── page.tsx              # Landing page for visitors, storefront for members
+│   ├── browse/               # Storefront (home, tabs, search)
 │   ├── watch/[slug]/         # Watch page + player
 │   ├── studio/               # QoE analytics dashboard
 │   ├── admin/                # Protected admin console
@@ -202,6 +216,7 @@ src/
 │   ├── MediaRail.tsx         # Poster / landscape / Top 10 cards
 │   ├── VideoPlayer.tsx       # hls.js player, captions, previews, HUD
 │   ├── Modals.tsx            # Details, sign-in, profiles, plans
+│   ├── landing/              # Marketing landing page
 │   └── ui/effects.tsx        # Motion primitives (blur text, spotlight, reveal, count-up)
 ├── lib/                      # Auth, catalog queries, stream tokens, VTT sprite parsing
 └── types/ott.ts

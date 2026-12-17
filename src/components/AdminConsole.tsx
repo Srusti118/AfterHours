@@ -272,7 +272,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-4">
             <Link
-              href="/"
+              href="/browse"
               className="inline-flex items-center gap-1.5 text-xs text-zinc-400 transition hover:text-zinc-100"
             >
               <ArrowLeft className="h-3.5 w-3.5" />

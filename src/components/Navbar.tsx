@@ -148,7 +148,7 @@ export const Navbar = ({
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const navHref = (id: NavId): string => (id === 'home' ? '/' : `/?tab=${id}`)
+  const navHref = (id: NavId): string => (id === 'home' ? '/browse' : `/browse?tab=${id}`)
 
   return (
     <>

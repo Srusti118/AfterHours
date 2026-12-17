@@ -1,9 +1,16 @@
 import { Suspense } from 'react'
+import type { Metadata } from 'next'
 import { connection } from 'next/server'
-import { AfterHoursHome } from '@/components/AfterHoursHome'
+import { LandingPage } from '@/components/landing/LandingPage'
+import { StorefrontContent } from '@/components/Storefront'
 import { getServerSession } from '@/lib/auth'
-import { getCatalogForProfile, getProfileById } from '@/lib/catalog'
-import { prisma } from '@/lib/db'
+import { getCatalogForProfile } from '@/lib/catalog'
+
+export const metadata: Metadata = {
+  title: 'AfterHours | Original films & series, streamed after dark',
+  description:
+    'Stream AfterHours originals in English, Español, Français and हिन्दी. Adaptive HD, captions, profiles for the whole household and Kids Mode. Plans from $0.',
+}
 
 interface HomePageProps {
   searchParams: Promise<{ tab?: string }>
@@ -11,61 +18,18 @@ interface HomePageProps {
 
 const HomeContent = async ({ searchParams }: HomePageProps) => {
   await connection()
-  const { tab } = await searchParams
-  const initialTab =
-    tab === 'movies' || tab === 'series' || tab === 'mylist' || tab === 'new' ? tab : 'home'
-  const session = await getServerSession()
-  const profile = session ? await getProfileById(session.activeProfileId) : null
-  const profiles = session
-    ? await prisma.profile.findMany({
-        where: { userId: session.userId },
-        orderBy: { createdAt: 'asc' },
-        select: {
-          id: true,
-          name: true,
-          avatarColor: true,
-          avatarIcon: true,
-          isKids: true,
-          maxMaturity: true,
-          preferredAudio: true,
-          preferredSubtitle: true,
-          autoplayNext: true,
-        },
-      })
-    : []
+  const [{ tab }, session] = await Promise.all([searchParams, getServerSession()])
 
-  const catalog = await getCatalogForProfile(profile?.id ?? null, profile?.maxMaturity ?? 'R')
+  // Members go straight to their storefront; visitors get the landing page.
+  if (session) return <StorefrontContent tab={tab} />
 
-  return (
-    <AfterHoursHome
-      initialCatalog={catalog}
-      initialUserEmail={session?.email ?? null}
-      initialUserRole={session?.role ?? null}
-      initialTier={session?.subscriptionTier ?? 'FREE'}
-      initialProfiles={profiles}
-      initialActiveProfileId={session?.activeProfileId ?? null}
-      initialTab={initialTab}
-    />
-  )
+  const catalog = await getCatalogForProfile(null, 'R')
+  return <LandingPage catalog={catalog} />
 }
 
 export default function HomePage(props: HomePageProps) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-ink-950" aria-busy="true" aria-label="Loading AfterHours">
-          <div className="skeleton h-[88svh] w-full" />
-          <div className="mx-auto -mt-16 max-w-[1600px] space-y-4 px-4 sm:px-6 lg:px-12">
-            <div className="skeleton h-6 w-48 rounded-full" />
-            <div className="flex gap-5 overflow-hidden">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <div key={i} className="skeleton aspect-video w-[300px] shrink-0 rounded-xl" />
-              ))}
-            </div>
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<div className="min-h-screen bg-ink-950" aria-busy="true" />}>
       <HomeContent searchParams={props.searchParams} />
     </Suspense>
   )

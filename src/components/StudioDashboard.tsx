@@ -118,7 +118,7 @@ export const StudioDashboard = () => {
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Link
-              href="/"
+              href="/browse"
               className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 py-1.5 pr-3.5 pl-2.5 text-[14px] text-zinc-300 backdrop-blur-md transition hover:border-white/25 hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />

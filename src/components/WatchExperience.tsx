@@ -114,7 +114,7 @@ export const WatchExperience = ({
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-ink-950 px-6 text-center text-zinc-400">
         <Film className="h-8 w-8 text-zinc-600" />
         <p>No playable stream is configured for this title yet.</p>
-        <Link href="/" className="btn-brand rounded-md px-5 py-2 text-[15px] font-semibold">
+        <Link href="/browse" className="btn-brand rounded-md px-5 py-2 text-[15px] font-semibold">
           Back to browse
         </Link>
       </div>
@@ -136,7 +136,7 @@ export const WatchExperience = ({
       <div className="relative mx-auto max-w-[1680px] px-3 pt-5 pb-16 sm:px-6 lg:px-12">
         <div className="mb-4 flex items-center justify-between gap-3">
           <Link
-            href="/"
+            href="/browse"
             className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 py-2 pr-4 pl-3 text-[15px] text-zinc-300 backdrop-blur-md transition hover:border-white/25 hover:text-white"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
