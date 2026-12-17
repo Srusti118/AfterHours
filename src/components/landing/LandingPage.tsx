@@ -393,7 +393,7 @@ export const LandingPage = ({ catalog }: LandingPageProps) => {
             <p className="mt-5 text-[19px] leading-relaxed text-zinc-400">
               Every profile gets its own list, progress and language. Kids profiles only ever see G and PG titles, enforced on our servers.
             </p>
-            <div className="mt-8 flex gap-4">
+            <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
               {[
                 { n: 'Alex', c: '#f59e0b' },
                 { n: 'Sam', c: '#38bdf8' },
@@ -401,7 +401,7 @@ export const LandingPage = ({ catalog }: LandingPageProps) => {
                 { n: 'Kids', c: '#10b981', kids: true },
               ].map((p) => (
                 <div key={p.n} className="flex flex-col items-center gap-2">
-                  <span style={{ backgroundColor: p.c }} className="flex h-20 w-20 items-center justify-center rounded-2xl text-ink-950 shadow-lg md:h-24 md:w-24">
+                  <span style={{ backgroundColor: p.c }} className="flex h-16 w-16 items-center justify-center rounded-2xl text-ink-950 shadow-lg sm:h-20 sm:w-20 md:h-24 md:w-24">
                     {p.kids ? <Sparkles className="h-9 w-9" /> : <span className="text-3xl font-bold">{p.n[0]}</span>}
                   </span>
                   <span className="text-[15px] text-zinc-300">{p.n}</span>

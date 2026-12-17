@@ -114,7 +114,7 @@ export const PosterCard = ({ item, rank, fluid, onOpenDetail, onToggleWatchlist 
       </div>
     </div>
     <button type="button" onClick={() => onOpenDetail(item)} className={`mt-3 block w-full text-left ${rank !== undefined ? 'pl-16 sm:pl-[clamp(4.5rem,5.5vw,7rem)]' : ''}`}>
-      <h3 className="truncate text-[16px] font-semibold text-white transition group-hover/card:text-brand-400 lg:text-[18px]">
+      <h3 className="text-[16px] leading-snug font-semibold text-balance break-words text-white transition group-hover/card:text-brand-400 lg:text-[18px]">
         {item.name}
       </h3>
       <Meta item={item} />
@@ -143,7 +143,7 @@ export const LandscapeCard = ({
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-center px-3 pb-3">
-          <span className="font-display line-clamp-2 text-center text-[clamp(30px,2.6vw,48px)] leading-[0.9] text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)]">
+          <span className="font-display px-1 pt-1 text-center text-[clamp(28px,2.4vw,46px)] leading-[0.95] text-balance text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)]">
             {item.name.toUpperCase()}
           </span>
         </div>
@@ -158,8 +158,8 @@ export const LandscapeCard = ({
         )}
       </div>
       <button type="button" onClick={() => onOpenDetail(item)} className="mt-3 block w-full text-left">
-        <div className="flex items-baseline justify-between gap-2">
-          <h3 className="truncate text-[16px] font-semibold text-white transition group-hover/card:text-brand-400 lg:text-[18px]">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+          <h3 className="text-[16px] leading-snug font-semibold text-balance break-words text-white transition group-hover/card:text-brand-400 lg:text-[18px]">
             {item.name}
           </h3>
           {progress && <span className="shrink-0 text-[13px] text-zinc-400 lg:text-[14px]">{pct}% complete</span>}

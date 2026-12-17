@@ -773,8 +773,8 @@ export const VideoPlayer = ({
       >
         <div className="hidden min-w-0 sm:block">
           <p className="font-mono text-[10px] tracking-[0.24em] text-brand-400 uppercase">Now playing</p>
-          <h2 className="mt-1 truncate text-base font-semibold text-white drop-shadow md:text-2xl">{titleName}</h2>
-          {episodeLabel && <p className="mt-0.5 truncate text-[13px] text-zinc-300">{episodeLabel}</p>}
+          <h2 className="mt-1 text-base leading-tight font-semibold text-balance text-white drop-shadow md:text-2xl">{titleName}</h2>
+          {episodeLabel && <p className="mt-0.5 text-[13px] text-zinc-300 md:text-[15px]">{episodeLabel}</p>}
         </div>
         <button
           type="button"
@@ -917,7 +917,7 @@ export const VideoPlayer = ({
             </div>
             <div className="min-w-0">
               <p className="text-[10px] font-semibold tracking-[0.18em] text-brand-400 uppercase">Up next</p>
-              <p className="mt-0.5 truncate font-semibold text-white">{upNextTitle}</p>
+              <p className="mt-0.5 leading-snug font-semibold text-balance text-white">{upNextTitle}</p>
             </div>
           </div>
           <div className="mt-4 flex gap-2">

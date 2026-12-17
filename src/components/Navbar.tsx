@@ -296,7 +296,7 @@ export const Navbar = ({
                             <span className="block text-[11px] font-semibold tracking-wide text-brand-400 uppercase">
                               {t.type === 'SERIES' ? 'New series' : 'New film'}
                             </span>
-                            <span className="block truncate text-sm font-medium text-white">{t.name}</span>
+                            <span className="block text-sm leading-snug font-medium text-white">{t.name}</span>
                             <span className="block text-[12px] text-zinc-500">
                               {t.releaseYear} · {t.genres.slice(0, 2).join(', ')}
                             </span>
@@ -333,7 +333,7 @@ export const Navbar = ({
                       </span>
                     )}
                   </span>
-                  <span className="hidden max-w-[140px] truncate text-[15px] font-medium sm:inline lg:text-[16px]">
+                  <span title={activeProfile?.name} className="hidden max-w-[180px] truncate text-[15px] font-medium sm:inline lg:text-[16px]">
                     {activeProfile?.name ?? 'Profile'}
                   </span>
                   <ChevronDown
@@ -349,7 +349,7 @@ export const Navbar = ({
                     className="animate-scale-in absolute right-0 mt-2 w-[19rem] origin-top-right overflow-hidden rounded-xl border border-white/10 bg-ink-900/95 p-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.95)] backdrop-blur-xl"
                   >
                     <div className="px-3 pt-2 pb-3">
-                      <p className="truncate text-sm font-medium text-white">{userEmail}</p>
+                      <p className="text-sm font-medium break-all text-white">{userEmail}</p>
                       <p className="mt-1 flex items-center gap-1.5 text-[12px] text-zinc-400">
                         <span className="rounded bg-brand-500/15 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-brand-400">
                           {subscriptionTier}
@@ -393,7 +393,7 @@ export const Navbar = ({
                                 </span>
                               )}
                             </span>
-                            <span className="w-full truncate text-center text-[11px] text-zinc-300">{prof.name}</span>
+                            <span className="w-full text-center text-[11px] leading-tight break-words text-zinc-300">{prof.name}</span>
                           </button>
                         )
                       })}

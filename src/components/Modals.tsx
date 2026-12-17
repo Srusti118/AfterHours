@@ -241,13 +241,13 @@ export const TitleDetailModal = ({
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-baseline justify-between gap-3">
-                          <p className="truncate text-[15px] font-semibold text-white">{ep.name}</p>
+                        <div className="flex items-baseline justify-between gap-3 [&>p]:min-w-0">
+                          <p className="text-[15px] leading-snug font-semibold text-white">{ep.name}</p>
                           <span className="shrink-0 font-mono text-[12px] text-zinc-500">
                             {formatDuration(ep.durationSeconds)}
                           </span>
                         </div>
-                        <p className="mt-1 line-clamp-2 text-[15px] leading-snug text-zinc-400">{ep.synopsis}</p>
+                        <p className="mt-1 text-[15px] leading-snug text-zinc-400">{ep.synopsis}</p>
                       </div>
                     </Link>
                   </li>

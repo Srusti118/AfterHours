@@ -322,7 +322,7 @@ export const WatchExperience = ({
                             {seasonOf(ep.id) !== null && (
                               <p className="font-mono text-[10px] tracking-wider text-zinc-500">Season {seasonOf(ep.id)}</p>
                             )}
-                            <p className={`truncate text-[15px] font-medium ${isCurrent ? 'text-brand-200' : 'text-white'}`}>{ep.name}</p>
+                            <p className={`text-[15px] leading-snug font-medium ${isCurrent ? 'text-brand-200' : 'text-white'}`}>{ep.name}</p>
                             <p className="font-mono text-[12px] text-zinc-500">{formatDuration(ep.durationSeconds)}</p>
                           </div>
                         </Link>

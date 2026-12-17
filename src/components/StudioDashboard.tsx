@@ -237,7 +237,7 @@ export const StudioDashboard = () => {
                       <tbody className="divide-y divide-white/[0.04] text-zinc-300">
                         {data.recentSessions.map((sess) => (
                           <tr key={sess.id} className="transition hover:bg-white/[0.03]">
-                            <td className="max-w-[220px] truncate px-5 py-3 font-medium text-white">{sess.videoName}</td>
+                            <td className="min-w-[200px] px-5 py-3 font-medium text-white">{sess.videoName}</td>
                             <td className="px-3 py-3">
                               {sess.ttffMs !== null ? (
                                 <div className="flex items-center gap-2">
