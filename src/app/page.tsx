@@ -40,6 +40,7 @@ const HomeContent = async ({ searchParams }: HomePageProps) => {
     <AfterHoursHome
       initialCatalog={catalog}
       initialUserEmail={session?.email ?? null}
+      initialUserRole={session?.role ?? null}
       initialTier={session?.subscriptionTier ?? 'FREE'}
       initialProfiles={profiles}
       initialActiveProfileId={session?.activeProfileId ?? null}

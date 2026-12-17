@@ -40,8 +40,8 @@ export const TitleDetailModal = ({
     title.seasons.find((s) => s.seasonNumber === selectedSeasonNum) ?? title.seasons[0]
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl">
-      <div className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[28px] border border-[#e6c27a]/25 bg-[#0c0e17] shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+      <div className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-lg border border-white/10 bg-[#0e0e12]">
         <button
           type="button"
           onClick={onClose}
@@ -57,13 +57,13 @@ export const TitleDetailModal = ({
             alt={title.name}
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0c0e17] via-[#0c0e17]/40 to-transparent" />
-          <div className="absolute inset-x-7 bottom-5 flex flex-wrap items-end justify-between gap-4">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e12] via-[#0e0e12]/40 to-transparent" />
+          <div className="absolute inset-x-6 bottom-5 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="rounded-full border border-[#e6c27a]/40 bg-[#e6c27a]/15 px-3 py-0.5 text-[11px] font-semibold tracking-wider text-[#f3d799]">
-                {title.type} · {title.requiredTier} TIER
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[#d9a94e]">
+                {title.type} · {title.requiredTier}
               </span>
-              <h2 className="font-display mt-2 text-3xl font-semibold text-[#f8f6f1] md:text-4xl">
+              <h2 className="font-display mt-1 text-3xl font-semibold text-white">
                 {title.name}
               </h2>
             </div>
@@ -71,9 +71,9 @@ export const TitleDetailModal = ({
             <div className="flex items-center gap-2">
               <Link
                 href={`/watch/${title.slug}`}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#f3d799] to-[#c99b44] px-6 py-2.5 text-sm font-semibold text-[#07080d] shadow-lg transition hover:brightness-105"
+                className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200"
               >
-                <Play className="h-4 w-4 fill-current" />
+                <Play className="h-3.5 w-3.5 fill-current" />
                 <span>Play</span>
               </Link>
               <button
@@ -121,19 +121,14 @@ export const TitleDetailModal = ({
         </div>
 
         <div className="space-y-6 p-6">
-          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
-            <span className="font-semibold text-emerald-400">{title.matchScore}% Match</span>
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-zinc-400">
             <span>{title.releaseYear}</span>
-            <span className="rounded border border-white/20 px-1.5 py-0.5">
+            <span className="rounded border border-white/15 px-1.5 py-0.5 text-zinc-200">
               {formatMaturityBadge(title.maturityRating)}
             </span>
             <span>{formatRuntime(title.runtimeSeconds)}</span>
-            {title.hasMultiAudio && (
-              <span className="rounded bg-white/10 px-2 py-0.5 text-amber-300">Multi-Audio</span>
-            )}
-            {title.hasCaptions && (
-              <span className="rounded bg-white/10 px-2 py-0.5">WebVTT CC</span>
-            )}
+            {title.hasMultiAudio && <span>Multi-Audio</span>}
+            {title.hasCaptions && <span>WebVTT CC</span>}
           </div>
 
           <p className="text-sm leading-relaxed text-slate-200">{title.synopsis}</p>
@@ -255,8 +250,8 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl">
-      <div className="relative w-full max-w-md rounded-[28px] border border-[#e6c27a]/25 bg-[#0c0e17] p-7 shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+      <div className="relative w-full max-w-md rounded-lg border border-white/10 bg-[#0e0e12] p-6">
         <button
           type="button"
           onClick={onClose}
@@ -347,7 +342,7 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-full bg-gradient-to-r from-[#f3d799] to-[#c99b44] py-2.5 text-sm font-semibold text-[#07080d] transition hover:brightness-105 disabled:opacity-50"
+            className="w-full rounded-md bg-white py-2.5 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
           >
             {submitting ? 'Authenticating...' : mode === 'login' ? 'Sign In' : 'Create Account'}
           </button>
@@ -399,8 +394,8 @@ export const CreateProfileModal = ({ open, onClose, onCreated }: CreateProfileMo
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl">
-      <div className="relative w-full max-w-md rounded-[28px] border border-[#e6c27a]/25 bg-[#0c0e17] p-7 shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+      <div className="relative w-full max-w-md rounded-lg border border-white/10 bg-[#0e0e12] p-6">
         <button
           type="button"
           onClick={onClose}
@@ -547,8 +542,8 @@ export const SubscriptionModal = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl">
-      <div className="relative w-full max-w-2xl rounded-[28px] border border-[#e6c27a]/25 bg-[#0c0e17] p-7 shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+      <div className="relative w-full max-w-2xl rounded-lg border border-white/10 bg-[#0e0e12] p-6">
         <button
           type="button"
           onClick={onClose}

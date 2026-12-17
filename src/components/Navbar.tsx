@@ -2,21 +2,8 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import {
-  BarChart3,
-  ChevronDown,
-  Crown,
-  LogIn,
-  LogOut,
-  Moon,
-  Plus,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  User,
-  X,
-} from 'lucide-react'
-import type { ProfileSummary, SubscriptionTier } from '@/types/ott'
+import { ChevronDown, LogOut, Plus, Search, Sparkles, User, X } from 'lucide-react'
+import type { ProfileSummary, SubscriptionTier, UserRole } from '@/types/ott'
 
 export interface NavbarProps {
   activeNav: 'home' | 'movies' | 'series' | 'mylist' | 'studio'
@@ -24,6 +11,7 @@ export interface NavbarProps {
   searchQuery?: string
   onSearchChange?: (q: string) => void
   userEmail: string | null
+  userRole?: UserRole | null
   subscriptionTier: SubscriptionTier
   profiles: ProfileSummary[]
   activeProfile: ProfileSummary | null
@@ -40,6 +28,7 @@ export const Navbar = ({
   searchQuery = '',
   onSearchChange,
   userEmail,
+  userRole = null,
   subscriptionTier,
   profiles,
   activeProfile,
@@ -52,38 +41,22 @@ export const Navbar = ({
   const [searchOpen, setSearchOpen] = useState<boolean>(Boolean(searchQuery))
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
 
-  const tierColors: Record<SubscriptionTier, string> = {
-    FREE: 'border-white/15 bg-white/[0.04] text-slate-300',
-    PLUS: 'border-sky-300/30 bg-sky-500/10 text-sky-200',
-    CINEMA: 'border-[#e6c27a]/45 bg-[#e6c27a]/12 text-[#f3d799]',
-  }
-
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e6c27a]/12 bg-[#05060b]/80 backdrop-blur-2xl">
+    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#09090b]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 md:px-10">
         <div className="flex items-center gap-8">
           <Link
             href="/"
             onClick={() => onSelectNav?.('home')}
-            className="group flex items-center gap-3 text-white"
+            className="text-base font-semibold tracking-tight text-white"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#e6c27a]/40 bg-gradient-to-br from-[#f3d799] via-[#d4af37] to-[#8a6220] text-[#07080d] shadow-[0_0_28px_rgba(230,194,122,0.28)] transition duration-300 ease-royal group-hover:scale-105">
-              <Moon className="h-4.5 w-4.5 fill-current" />
-            </span>
-            <div className="leading-none">
-              <span className="font-display text-xl font-semibold tracking-wide text-[#f8f6f1]">
-                After<span className="text-[#e6c27a]">Hours</span>
-              </span>
-              <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.28em] text-[#98a0b3]">
-                Private Cinema
-              </span>
-            </div>
+            After<span className="text-[#d9a94e]">Hours</span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-5 md:flex">
             {(
               [
-                { id: 'home', label: 'Salon' },
+                { id: 'home', label: 'Browse' },
                 { id: 'series', label: 'Series' },
                 { id: 'movies', label: 'Films' },
                 { id: 'mylist', label: 'My List' },
@@ -94,10 +67,8 @@ export const Navbar = ({
                   key={item.id}
                   type="button"
                   onClick={() => onSelectNav(item.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition duration-300 ease-royal ${
-                    activeNav === item.id
-                      ? 'bg-[#e6c27a]/15 text-[#f3d799] ring-1 ring-[#e6c27a]/35'
-                      : 'text-slate-400 hover:bg-white/[0.04] hover:text-[#f8f6f1]'
+                  className={`text-xs font-medium transition ${
+                    activeNav === item.id ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
                   }`}
                 >
                   {item.label}
@@ -106,7 +77,7 @@ export const Navbar = ({
                 <Link
                   key={item.id}
                   href={item.id === 'home' ? '/' : `/?tab=${item.id}`}
-                  className="rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide text-slate-400 transition duration-300 ease-royal hover:bg-white/[0.04] hover:text-[#f8f6f1]"
+                  className="text-xs font-medium text-zinc-400 transition hover:text-zinc-100"
                 >
                   {item.label}
                 </Link>
@@ -115,31 +86,37 @@ export const Navbar = ({
 
             <Link
               href="/studio"
-              className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition duration-300 ease-royal ${
-                activeNav === 'studio'
-                  ? 'bg-[#e6c27a]/15 text-[#f3d799] ring-1 ring-[#e6c27a]/35'
-                  : 'text-slate-400 hover:bg-white/[0.04] hover:text-[#f8f6f1]'
+              className={`text-xs font-medium transition ${
+                activeNav === 'studio' ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
               }`}
             >
-              <BarChart3 className="h-3.5 w-3.5" />
-              <span>Studio</span>
+              Studio
             </Link>
+
+            {userRole === 'ADMIN' && (
+              <Link
+                href="/admin"
+                className="text-xs font-medium text-[#d9a94e] transition hover:text-[#e5ba65]"
+              >
+                Admin
+              </Link>
+            )}
           </nav>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           {onSearchChange && (
             <div className="relative flex items-center">
               {searchOpen ? (
-                <div className="flex items-center rounded-full border border-[#e6c27a]/25 bg-[#0c0e17]/90 px-3.5 py-1.5 shadow-inner transition-all duration-300">
-                  <Search className="h-3.5 w-3.5 text-[#e6c27a]" />
+                <div className="flex items-center rounded-md border border-white/15 bg-[#111115] px-2.5 py-1">
+                  <Search className="h-3.5 w-3.5 text-zinc-400" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)}
-                    placeholder="Titles, directors, genres..."
+                    placeholder="Search titles, directors..."
                     autoFocus
-                    className="ml-2 w-36 bg-transparent text-xs text-[#f8f6f1] placeholder:text-slate-500 focus:outline-none sm:w-52"
+                    className="ml-2 w-36 bg-transparent text-xs text-white placeholder:text-zinc-500 focus:outline-none sm:w-48"
                   />
                   <button
                     type="button"
@@ -148,7 +125,7 @@ export const Navbar = ({
                       setSearchOpen(false)
                     }}
                     aria-label="Clear search"
-                    className="ml-1 text-slate-400 transition hover:text-white"
+                    className="ml-1 text-zinc-500 hover:text-white"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -158,7 +135,7 @@ export const Navbar = ({
                   type="button"
                   onClick={() => setSearchOpen(true)}
                   aria-label="Search catalog"
-                  className="rounded-full border border-white/10 bg-white/[0.03] p-2 text-slate-300 transition duration-300 hover:border-[#e6c27a]/40 hover:text-[#f3d799]"
+                  className="rounded-md p-1.5 text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
                 >
                   <Search className="h-4 w-4" />
                 </button>
@@ -169,10 +146,9 @@ export const Navbar = ({
           <button
             type="button"
             onClick={onOpenSubscription}
-            className={`hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold tracking-wider transition duration-300 hover:brightness-110 sm:flex ${tierColors[subscriptionTier]}`}
+            className="hidden rounded-md border border-white/10 px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition hover:border-white/25 hover:text-white sm:inline-block"
           >
-            <Crown className="h-3.5 w-3.5" />
-            <span>{subscriptionTier}</span>
+            {subscriptionTier}
           </button>
 
           {userEmail ? (
@@ -180,36 +156,32 @@ export const Navbar = ({
               <button
                 type="button"
                 onClick={() => setMenuOpen((o) => !o)}
-                className="flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] py-1 pr-3 pl-1.5 text-xs font-medium text-[#f8f6f1] transition duration-300 hover:border-[#e6c27a]/45"
+                className="flex items-center gap-2 rounded-md border border-white/10 bg-[#111115] py-1 pr-2.5 pl-1.5 text-xs text-zinc-200 transition hover:border-white/25"
               >
                 <span
-                  style={{ backgroundColor: activeProfile?.avatarColor ?? '#e6c27a' }}
-                  className="flex h-6 w-6 items-center justify-center rounded-full text-slate-950 shadow-sm"
+                  style={{ backgroundColor: activeProfile?.avatarColor ?? '#d9a94e' }}
+                  className="flex h-5 w-5 items-center justify-center rounded text-zinc-950"
                 >
                   {activeProfile?.isKids ? (
-                    <Sparkles className="h-3.5 w-3.5" />
+                    <Sparkles className="h-3 w-3" />
                   ) : (
-                    <User className="h-3.5 w-3.5" />
+                    <User className="h-3 w-3" />
                   )}
                 </span>
                 <span className="hidden sm:inline">{activeProfile?.name ?? 'Profile'}</span>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronDown className="h-3.5 w-3.5 text-zinc-500" />
               </button>
 
               {menuOpen && (
-                <div className="absolute right-0 mt-2.5 w-68 rounded-2xl border border-[#e6c27a]/20 bg-[#0c0e17]/98 p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.75)] backdrop-blur-2xl">
-                  <div className="border-b border-white/10 px-3 py-2.5">
-                    <p className="truncate text-xs font-medium text-[#f8f6f1]">{userEmail}</p>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#e6c27a]">
-                      <ShieldCheck className="h-3 w-3" />
-                      <span>{subscriptionTier} Patron</span>
+                <div className="absolute right-0 mt-2 w-60 rounded-lg border border-white/10 bg-[#111115] p-1.5 shadow-xl">
+                  <div className="border-b border-white/[0.07] px-2.5 py-2">
+                    <p className="truncate text-xs font-medium text-white">{userEmail}</p>
+                    <p className="mt-0.5 font-mono text-[10px] text-zinc-400">
+                      {subscriptionTier} · {userRole ?? 'VIEWER'}
                     </p>
                   </div>
 
-                  <div className="py-2">
-                    <p className="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-                      Household Profiles
-                    </p>
+                  <div className="py-1">
                     {profiles.map((prof) => (
                       <button
                         key={prof.id}
@@ -218,20 +190,20 @@ export const Navbar = ({
                           setMenuOpen(false)
                           await onSwitchProfile(prof.id)
                         }}
-                        className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs transition ${
+                        className={`flex w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-xs transition ${
                           prof.id === activeProfile?.id
-                            ? 'bg-[#e6c27a]/15 text-[#f3d799]'
-                            : 'text-slate-200 hover:bg-white/[0.05]'
+                            ? 'bg-white/10 text-white'
+                            : 'text-zinc-300 hover:bg-white/[0.05]'
                         }`}
                       >
-                        <span className="flex items-center gap-2.5">
+                        <span className="flex items-center gap-2">
                           <span
                             style={{ backgroundColor: prof.avatarColor }}
-                            className="h-2.5 w-2.5 rounded-full"
+                            className="h-2 w-2 rounded-full"
                           />
                           <span>{prof.name}</span>
                         </span>
-                        <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">
+                        <span className="font-mono text-[10px] text-zinc-500">
                           {prof.isKids ? 'KIDS' : prof.maxMaturity}
                         </span>
                       </button>
@@ -242,24 +214,32 @@ export const Navbar = ({
                         setMenuOpen(false)
                         onOpenCreateProfile()
                       }}
-                      className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-slate-300 transition hover:bg-white/[0.05] hover:text-white"
+                      className="mt-0.5 flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-xs text-zinc-400 hover:bg-white/[0.05] hover:text-white"
                     >
-                      <Plus className="h-3.5 w-3.5 text-[#e6c27a]" />
-                      <span>Add Household Profile</span>
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>New Profile</span>
                     </button>
                   </div>
 
-                  <div className="border-t border-white/10 pt-1.5">
+                  <div className="border-t border-white/[0.07] pt-1">
+                    {userRole === 'ADMIN' && (
+                      <Link
+                        href="/admin"
+                        onClick={() => setMenuOpen(false)}
+                        className="block rounded px-2.5 py-1.5 text-xs text-[#d9a94e] hover:bg-white/[0.05]"
+                      >
+                        Admin Console
+                      </Link>
+                    )}
                     <button
                       type="button"
                       onClick={() => {
                         setMenuOpen(false)
                         onOpenSubscription()
                       }}
-                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-slate-300 transition hover:bg-white/[0.05] hover:text-white"
+                      className="flex w-full items-center rounded px-2.5 py-1.5 text-left text-xs text-zinc-300 hover:bg-white/[0.05]"
                     >
-                      <Crown className="h-3.5 w-3.5 text-[#e6c27a]" />
-                      <span>Membership Tiers</span>
+                      Change Plan
                     </button>
                     <button
                       type="button"
@@ -267,7 +247,7 @@ export const Navbar = ({
                         setMenuOpen(false)
                         await onLogout()
                       }}
-                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-rose-300 transition hover:bg-rose-500/10"
+                      className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-xs text-rose-400 hover:bg-rose-500/10"
                     >
                       <LogOut className="h-3.5 w-3.5" />
                       <span>Sign Out</span>
@@ -280,10 +260,9 @@ export const Navbar = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f3d799] to-[#c99b44] px-4 py-1.5 text-xs font-semibold text-[#07080d] shadow-[0_0_24px_rgba(230,194,122,0.28)] transition duration-300 hover:brightness-110"
+              className="rounded-md bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200"
             >
-              <LogIn className="h-3.5 w-3.5" />
-              <span>Sign In</span>
+              Sign In
             </button>
           )}
         </div>

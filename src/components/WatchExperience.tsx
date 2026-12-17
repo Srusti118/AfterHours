@@ -3,20 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
-import {
-  ArrowLeft,
-  Captions,
-  Check,
-  Crown,
-  Gauge,
-  Image as ImageIcon,
-  Languages,
-  Layers,
-  Play,
-  Plus,
-  ThumbsDown,
-  ThumbsUp,
-} from 'lucide-react'
+import { ArrowLeft, Check, Play, Plus, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { VideoPlayer } from '@/components/VideoPlayer'
 import { formatMaturityBadge } from '@/lib/maturity'
 import type { EpisodeSummary, ReactionType, SubscriptionTier, TitleDetailData } from '@/types/ott'
@@ -94,35 +81,29 @@ export const WatchExperience = ({
 
   if (!activeVideo) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#07080d] text-slate-300">
+      <div className="flex min-h-screen items-center justify-center bg-[#09090b] text-zinc-400">
         No playable video stream configured for this title.
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen text-[#f8f6f1]">
-      <div className="mx-auto max-w-7xl space-y-6 px-5 py-6 md:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="min-h-screen bg-[#060608] text-zinc-100">
+      <div className="mx-auto max-w-6xl space-y-6 px-5 py-5 md:px-8">
+        <div className="flex items-center justify-between text-xs">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-slate-200 transition duration-300 hover:border-[#e6c27a]/50 hover:text-[#f3d799]"
+            className="inline-flex items-center gap-1.5 text-zinc-400 transition hover:text-white"
           >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Back to Salon</span>
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to Browse</span>
           </Link>
 
-          <div className="flex items-center gap-2 text-xs">
-            <span className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1 text-slate-300">
-              Patron Plan: <strong className="text-[#f3d799]">{userTier}</strong>
-            </span>
-            <span className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1 text-slate-300">
-              Required: <strong className="text-[#f8f6f1]">{title.requiredTier}</strong>
-            </span>
-          </div>
+          <span className="font-mono text-[11px] text-zinc-500">
+            Plan: {userTier} · Title Tier: {title.requiredTier}
+          </span>
         </div>
 
-        {/* Main Cinema Player */}
         <VideoPlayer
           key={activeVideo.id}
           videoId={activeVideo.id}
@@ -142,88 +123,33 @@ export const WatchExperience = ({
           }
         />
 
-        {/* Interactive Feature Guide Banner */}
-        <div className="grid gap-3.5 rounded-2xl border border-[#e6c27a]/20 bg-gradient-to-r from-[#e6c27a]/10 via-[#0c0e17] to-[#0c0e17] p-4 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="flex items-start gap-2.5">
-            <Languages className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c27a]" />
-            <div className="text-xs">
-              <p className="font-semibold text-[#f8f6f1]">Audio Switching</p>
-              <p className="text-[#98a0b3]">
-                {activeVideo.audioTracks.length} HLS audio tracks (
-                {activeVideo.audioTracks.map((a) => a.language.toUpperCase()).join('/')})
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5">
-            <Captions className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c27a]" />
-            <div className="text-xs">
-              <p className="font-semibold text-[#f8f6f1]">WebVTT Captions</p>
-              <p className="text-[#98a0b3]">
-                {activeVideo.subtitleTracks.length} subtitle tracks + size toggle (Shortcut: C)
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5">
-            <ImageIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c27a]" />
-            <div className="text-xs">
-              <p className="font-semibold text-[#f8f6f1]">Real Sprite Previews</p>
-              <p className="text-[#98a0b3]">Hover seekbar to inspect real 1fps frame thumbnails</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5">
-            <Gauge className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c27a]" />
-            <div className="text-xs">
-              <p className="font-semibold text-[#f8f6f1]">Speed Control</p>
-              <p className="text-[#98a0b3]">0.5x to 2.0x pitch-preserved playback</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5">
-            <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c27a]" />
-            <div className="text-xs">
-              <p className="font-semibold text-[#f8f6f1]">Adaptive Bitrate</p>
-              <p className="text-[#98a0b3]">
-                {activeVideo.qualities.join(' / ')} + Stats HUD (Shortcut: I)
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Title Info & Actions + Series Episode Queue */}
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="space-y-4 rounded-2xl border border-white/10 bg-[#10121a] p-6 lg:col-span-2">
+        <div className="grid gap-6 pt-2 lg:grid-cols-3">
+          <div className="space-y-4 rounded-lg border border-white/[0.08] bg-[#0e0e12] p-6 lg:col-span-2">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-                  <span className="font-semibold text-emerald-400">{title.matchScore}% Match</span>
-                  <span>· {title.releaseYear}</span>
-                  <span className="rounded border border-white/15 px-1.5 py-0.5 text-slate-200">
-                    {formatMaturityBadge(title.maturityRating)}
-                  </span>
-                  {title.requiredTier !== 'FREE' && (
-                    <span className="inline-flex items-center gap-1 text-amber-300">
-                      <Crown className="h-3.5 w-3.5" />
-                      {title.requiredTier}
-                    </span>
-                  )}
-                </div>
-                <h1 className="font-display mt-2 text-3xl font-semibold text-[#f8f6f1]">{title.name}</h1>
-                <p className="mt-1 text-sm text-[#e6c27a]/90">{title.tagline}</p>
+                <p className="font-mono text-[11px] text-zinc-400">
+                  {title.releaseYear} · {formatMaturityBadge(title.maturityRating)} ·{' '}
+                  {title.genres.join(', ')}
+                </p>
+                <h1 className="font-display mt-1.5 text-2xl font-semibold text-white md:text-3xl">
+                  {title.name}
+                </h1>
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => void toggleWatchlist()}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-white hover:border-amber-400"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-white/35"
                 >
                   {inWatchlist ? (
                     <>
-                      <Check className="h-4 w-4 text-amber-400" />
-                      <span>In My List</span>
+                      <Check className="h-3.5 w-3.5 text-[#d9a94e]" />
+                      <span>Saved</span>
                     </>
                   ) : (
                     <>
-                      <Plus className="h-4 w-4" />
+                      <Plus className="h-3.5 w-3.5" />
                       <span>My List</span>
                     </>
                   )}
@@ -231,49 +157,47 @@ export const WatchExperience = ({
                 <button
                   type="button"
                   onClick={() => void sendReaction(reaction === 'LIKE' ? null : 'LIKE')}
-                  className={`rounded-xl border p-2 ${
+                  aria-label="Like title"
+                  className={`rounded-md border p-1.5 transition ${
                     reaction === 'LIKE'
-                      ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300'
-                      : 'border-white/15 bg-white/5 text-slate-300'
+                      ? 'border-emerald-400/60 bg-emerald-500/15 text-emerald-300'
+                      : 'border-white/15 text-zinc-400 hover:text-white'
                   }`}
                 >
-                  <ThumbsUp className="h-4 w-4" />
+                  <ThumbsUp className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => void sendReaction(reaction === 'DISLIKE' ? null : 'DISLIKE')}
-                  className={`rounded-xl border p-2 ${
+                  aria-label="Dislike title"
+                  className={`rounded-md border p-1.5 transition ${
                     reaction === 'DISLIKE'
-                      ? 'border-rose-400 bg-rose-500/20 text-rose-300'
-                      : 'border-white/15 bg-white/5 text-slate-300'
+                      ? 'border-rose-400/60 bg-rose-500/15 text-rose-300'
+                      : 'border-white/15 text-zinc-400 hover:text-white'
                   }`}
                 >
-                  <ThumbsDown className="h-4 w-4" />
+                  <ThumbsDown className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
 
-            <p className="text-sm leading-relaxed text-slate-300">{title.synopsis}</p>
+            <p className="text-sm leading-relaxed text-zinc-300">{title.synopsis}</p>
 
-            <div className="grid gap-3 border-t border-white/10 pt-4 text-xs sm:grid-cols-3">
+            <div className="grid gap-3 border-t border-white/[0.07] pt-4 text-xs sm:grid-cols-2">
               <div>
-                <p className="text-slate-400">Director</p>
-                <p className="mt-0.5 text-white">{title.director}</p>
+                <span className="text-zinc-500">Directed by </span>
+                <span className="text-zinc-200">{title.director}</span>
               </div>
               <div>
-                <p className="text-slate-400">Cast</p>
-                <p className="mt-0.5 text-white">{title.cast.join(', ')}</p>
-              </div>
-              <div>
-                <p className="text-slate-400">Genres</p>
-                <p className="mt-0.5 text-white">{title.genres.join(', ')}</p>
+                <span className="text-zinc-500">Cast </span>
+                <span className="text-zinc-200">{title.cast.join(', ')}</span>
               </div>
             </div>
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-white/10 bg-[#10121a] p-5">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-amber-400">
-              {title.seasons.length > 0 ? 'Episodes in Series' : 'Stream Specifications'}
+          <div className="space-y-3 rounded-lg border border-white/[0.08] bg-[#0e0e12] p-5">
+            <h2 className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+              {title.seasons.length > 0 ? 'Episodes' : 'Stream Details'}
             </h2>
             {title.seasons.length > 0 ? (
               <div className="space-y-2">
@@ -283,48 +207,48 @@ export const WatchExperience = ({
                     <Link
                       key={ep.id}
                       href={`/watch/${title.slug}?video=${encodeURIComponent(ep.slug)}`}
-                      className={`flex items-center gap-3 rounded-xl border p-2.5 text-xs transition ${
+                      className={`flex items-center gap-3 rounded-md border p-2.5 text-xs transition ${
                         isCurrent
-                          ? 'border-amber-400/60 bg-amber-500/10'
-                          : 'border-white/10 bg-white/[0.02] hover:bg-white/[0.05]'
+                          ? 'border-[#d9a94e]/50 bg-[#d9a94e]/10'
+                          : 'border-white/[0.07] hover:bg-white/[0.04]'
                       }`}
                     >
                       <Play
-                        className={`h-4 w-4 shrink-0 ${
-                          isCurrent ? 'fill-amber-400 text-amber-400' : 'text-slate-400'
+                        className={`h-3.5 w-3.5 shrink-0 ${
+                          isCurrent ? 'fill-[#d9a94e] text-[#d9a94e]' : 'text-zinc-500'
                         }`}
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-semibold text-white">{ep.name}</p>
-                        <p className="truncate text-[11px] text-slate-400">{ep.durationSeconds}s HLS</p>
+                        <p className="truncate font-medium text-white">{ep.name}</p>
+                        <p className="font-mono text-[11px] text-zinc-500">{ep.durationSeconds}s</p>
                       </div>
                     </Link>
                   )
                 })}
               </div>
             ) : (
-              <ul className="space-y-2.5 text-xs text-slate-300">
-                <li className="flex justify-between border-b border-white/5 pb-2">
-                  <span className="text-slate-400">Protocol</span>
-                  <span className="font-mono text-white">HLS (MPEG-TS / MSE)</span>
-                </li>
-                <li className="flex justify-between border-b border-white/5 pb-2">
-                  <span className="text-slate-400">ABR Rungs</span>
-                  <span className="font-mono text-white">{activeVideo.qualities.join(', ')}</span>
-                </li>
-                <li className="flex justify-between border-b border-white/5 pb-2">
-                  <span className="text-slate-400">Audio Renditions</span>
-                  <span className="font-mono text-white">{activeVideo.audioTracks.length}</span>
-                </li>
-                <li className="flex justify-between border-b border-white/5 pb-2">
-                  <span className="text-slate-400">Subtitle Format</span>
-                  <span className="font-mono text-white">WebVTT</span>
-                </li>
-                <li className="flex justify-between">
-                  <span className="text-slate-400">Token Auth</span>
-                  <span className="font-mono text-emerald-400">Scoped HS256 JWT</span>
-                </li>
-              </ul>
+              <dl className="space-y-2.5 text-xs">
+                <div className="flex justify-between border-b border-white/[0.06] pb-2">
+                  <dt className="text-zinc-500">Qualities</dt>
+                  <dd className="font-mono text-zinc-200">{activeVideo.qualities.join(' · ')}</dd>
+                </div>
+                <div className="flex justify-between border-b border-white/[0.06] pb-2">
+                  <dt className="text-zinc-500">Audio</dt>
+                  <dd className="font-mono text-zinc-200">
+                    {activeVideo.audioTracks.map((a) => a.language.toUpperCase()).join(', ')}
+                  </dd>
+                </div>
+                <div className="flex justify-between border-b border-white/[0.06] pb-2">
+                  <dt className="text-zinc-500">Captions</dt>
+                  <dd className="font-mono text-zinc-200">
+                    {activeVideo.subtitleTracks.map((s) => s.language.toUpperCase()).join(', ')}
+                  </dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-zinc-500">Timeline Preview</dt>
+                  <dd className="font-mono text-zinc-200">WebVTT Sprites</dd>
+                </div>
+              </dl>
             )}
           </div>
         </div>

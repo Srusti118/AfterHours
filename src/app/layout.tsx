@@ -20,9 +20,9 @@ const cormorant = Cormorant_Garamond({
 })
 
 export const metadata: Metadata = {
-  title: 'AfterHours — Private Royal Cinema & Curated Streaming',
+  title: 'AfterHours — Curated Cinema & Streaming',
   description:
-    'AfterHours is a production-grade OTT streaming platform featuring adaptive HLS, multi-language audio, WebVTT closed captions, and frame-accurate timeline previews.',
+    'AfterHours OTT streaming platform with adaptive HLS, multi-language audio dubs, WebVTT captions, and frame-accurate timeline previews.',
 }
 
 interface RootLayoutProps {
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full dark antialiased`}
     >
-      <body className="royal-backdrop min-h-full bg-[#05060b] text-[#f8f6f1] selection:bg-[#e6c27a]/30 selection:text-[#f8f6f1]">
+      <body className="min-h-full bg-[#09090b] text-zinc-100 selection:bg-[#d9a94e]/30 selection:text-white">
         {children}
       </body>
     </html>

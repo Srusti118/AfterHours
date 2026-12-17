@@ -1,7 +1,6 @@
 'use client'
 
 import { useCallback, useMemo, useState } from 'react'
-import { Film, Flame, Layers, Sparkles } from 'lucide-react'
 import { Navbar } from '@/components/Navbar'
 import { HeroSpotlight } from '@/components/HeroSpotlight'
 import { MediaRail } from '@/components/MediaRail'
@@ -17,11 +16,13 @@ import type {
   SubscriptionTier,
   TitleCardData,
   TitleDetailData,
+  UserRole,
 } from '@/types/ott'
 
 export interface AfterHoursHomeProps {
   initialCatalog: TitleCardData[]
   initialUserEmail: string | null
+  initialUserRole: UserRole | null
   initialTier: SubscriptionTier
   initialProfiles: ProfileSummary[]
   initialActiveProfileId: string | null
@@ -42,6 +43,7 @@ const GENRE_FILTERS = [
 export const AfterHoursHome = ({
   initialCatalog,
   initialUserEmail,
+  initialUserRole,
   initialTier,
   initialProfiles,
   initialActiveProfileId,
@@ -49,6 +51,7 @@ export const AfterHoursHome = ({
 }: AfterHoursHomeProps) => {
   const [catalog, setCatalog] = useState<TitleCardData[]>(initialCatalog)
   const [userEmail, setUserEmail] = useState<string | null>(initialUserEmail)
+  const [userRole, setUserRole] = useState<UserRole | null>(initialUserRole)
   const [tier, setTier] = useState<SubscriptionTier>(initialTier)
   const [profiles, setProfiles] = useState<ProfileSummary[]>(initialProfiles)
   const [activeProfileId, setActiveProfileId] = useState<string | null>(initialActiveProfileId)
@@ -73,6 +76,7 @@ export const AfterHoursHome = ({
       const meJson = (await meRes.json()) as {
         data: {
           email: string
+          role: UserRole
           subscriptionTier: SubscriptionTier
           activeProfileId: string
           profiles: ProfileSummary[]
@@ -80,11 +84,13 @@ export const AfterHoursHome = ({
       }
       if (meJson.data) {
         setUserEmail(meJson.data.email)
+        setUserRole(meJson.data.role)
         setTier(meJson.data.subscriptionTier)
         setProfiles(meJson.data.profiles)
         setActiveProfileId(meJson.data.activeProfileId)
       } else {
         setUserEmail(null)
+        setUserRole(null)
         setTier('FREE')
         setProfiles([])
         setActiveProfileId(null)
@@ -218,13 +224,14 @@ export const AfterHoursHome = ({
   )
 
   return (
-    <div className="min-h-screen text-[#f8f6f1]">
+    <div className="min-h-screen bg-[#09090b] text-zinc-100">
       <Navbar
         activeNav={activeNav}
         onSelectNav={setActiveNav}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         userEmail={userEmail}
+        userRole={userRole}
         subscriptionTier={tier}
         profiles={profiles}
         activeProfile={activeProfile}
@@ -235,34 +242,10 @@ export const AfterHoursHome = ({
         onLogout={handleLogout}
       />
 
-      <main className="mx-auto max-w-7xl space-y-12 px-5 py-7 md:px-10 md:py-10">
-        {!userEmail && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e6c27a]/25 bg-gradient-to-r from-[#e6c27a]/10 via-[#2c1635]/20 to-transparent px-5 py-3.5 text-xs backdrop-blur-md">
-            <div className="flex items-center gap-3 text-slate-200">
-              <Sparkles className="h-4 w-4 shrink-0 text-[#e6c27a]" />
-              <span>
-                Browsing as <strong className="text-[#f8f6f1]">Guest (FREE tier)</strong>. Sign in
-                with one click to explore <strong className="text-[#f3d799]">Kids Mode</strong>,{' '}
-                <strong className="text-[#f3d799]">Resume Playback</strong>, and{' '}
-                <strong className="text-[#f3d799]">PLUS / CINEMA</strong> stream entitlements.
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setAuthOpen(true)}
-              className="rounded-full bg-gradient-to-r from-[#f3d799] to-[#c99b44] px-4 py-1.5 font-semibold text-[#07080d] transition duration-300 hover:brightness-105"
-            >
-              Demo Sign In
-            </button>
-          </div>
-        )}
-
+      <main className="mx-auto max-w-7xl space-y-10 px-5 py-6 md:px-10 md:py-8">
         {activeProfile?.isKids && (
-          <div className="flex items-center gap-2 rounded-2xl border border-sky-400/30 bg-sky-500/10 px-4 py-2.5 text-xs text-sky-200">
-            <Sparkles className="h-4 w-4 text-sky-400" />
-            <span>
-              <strong>Kids Profile Active:</strong> Catalog filtered to G &amp; PG titles only.
-            </span>
+          <div className="rounded-md border border-sky-400/20 bg-sky-500/[0.06] px-4 py-2 text-xs text-sky-200">
+            Kids Mode active — filtered to G and PG titles.
           </div>
         )}
 
@@ -274,54 +257,35 @@ export const AfterHoursHome = ({
           />
         )}
 
-        {/* Genre Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
-            {GENRE_FILTERS.map((genre) => (
-              <button
-                key={genre}
-                type="button"
-                onClick={() => setSelectedGenre(genre)}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium tracking-wide transition duration-300 ease-royal ${
-                  selectedGenre === genre
-                    ? 'bg-gradient-to-r from-[#f3d799] to-[#c99b44] text-[#07080d] shadow-[0_4px_16px_rgba(230,194,122,0.28)]'
-                    : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-[#e6c27a]/40 hover:text-[#f3d799]'
-                }`}
-              >
-                {genre}
-              </button>
-            ))}
-          </div>
-
-          <div className="hidden items-center gap-5 text-xs text-[#98a0b3] lg:flex">
-            <span className="inline-flex items-center gap-1.5">
-              <Layers className="h-3.5 w-3.5 text-[#e6c27a]" />
-              ABR HLS
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Flame className="h-3.5 w-3.5 text-[#e6c27a]" />
-              4-Lang Dubs + VTT
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Film className="h-3.5 w-3.5 text-[#e6c27a]" />
-              Sprite Scrubbing
-            </span>
-          </div>
+        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-b border-white/[0.07] pb-3">
+          {GENRE_FILTERS.map((genre) => (
+            <button
+              key={genre}
+              type="button"
+              onClick={() => setSelectedGenre(genre)}
+              className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                selectedGenre === genre
+                  ? 'bg-white text-zinc-950'
+                  : 'text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100'
+              }`}
+            >
+              {genre}
+            </button>
+          ))}
         </div>
 
-        {/* Filtered / Search / My List View vs Curated Home Rails */}
         {searchQuery || selectedGenre !== 'All' || activeNav !== 'home' ? (
           <MediaRail
             heading={
               activeNav === 'mylist'
                 ? 'My List'
                 : searchQuery
-                  ? `Search results for "${searchQuery}"`
+                  ? `Results for "${searchQuery}"`
                   : `${selectedGenre === 'All' ? '' : `${selectedGenre} `}${
                       activeNav === 'series' ? 'Series' : activeNav === 'movies' ? 'Films' : 'Catalog'
                     }`
             }
-            subtitle={`${filteredCatalog.length} title${filteredCatalog.length === 1 ? '' : 's'} matched`}
+            subtitle={`${filteredCatalog.length} title${filteredCatalog.length === 1 ? '' : 's'}`}
             items={filteredCatalog}
             onOpenDetail={(item) => void openDetail(item)}
             onToggleWatchlist={handleToggleWatchlist}
@@ -331,7 +295,6 @@ export const AfterHoursHome = ({
             {continueWatching.length > 0 && (
               <MediaRail
                 heading="Continue Watching"
-                subtitle="Synced across devices with timestamp resume"
                 items={continueWatching}
                 variant="continue"
                 onOpenDetail={(item) => void openDetail(item)}
@@ -340,8 +303,7 @@ export const AfterHoursHome = ({
             )}
 
             <MediaRail
-              heading="Top Tonight on AfterHours"
-              subtitle="Most streamed adaptive titles right now"
+              heading="Popular Now"
               items={topRanked}
               variant="ranked"
               onOpenDetail={(item) => void openDetail(item)}
@@ -349,8 +311,8 @@ export const AfterHoursHome = ({
             />
 
             <MediaRail
-              heading="Multi-Audio & Interactive Showcase"
-              subtitle="Switch between English, Español, Français, and हिन्दी mid-stream"
+              heading="Multi-Language Audio"
+              subtitle="English, Español, Français, and हिन्दी audio tracks"
               items={multiAudioList}
               onOpenDetail={(item) => void openDetail(item)}
               onToggleWatchlist={handleToggleWatchlist}
@@ -358,15 +320,13 @@ export const AfterHoursHome = ({
 
             <MediaRail
               heading="Original Series"
-              subtitle="Multi-season episodes with Up Next autoplay"
               items={seriesList}
               onOpenDetail={(item) => void openDetail(item)}
               onToggleWatchlist={handleToggleWatchlist}
             />
 
             <MediaRail
-              heading="Midnight Cinema Films"
-              subtitle="Curated feature presentations & family picks"
+              heading="Films"
               items={moviesList}
               onOpenDetail={(item) => void openDetail(item)}
               onToggleWatchlist={handleToggleWatchlist}
@@ -375,10 +335,10 @@ export const AfterHoursHome = ({
         )}
 
         {filteredCatalog.length === 0 && (
-          <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-12 text-center">
-            <p className="text-base font-semibold text-white">No titles match your current filter</p>
-            <p className="mt-1 text-xs text-slate-400">
-              Try clearing search or switching out of Kids Mode to view mature titles.
+          <div className="rounded-lg border border-white/[0.08] bg-[#111115] p-12 text-center">
+            <p className="text-sm font-medium text-white">No titles match your filter</p>
+            <p className="mt-1 text-xs text-zinc-500">
+              Try clearing your search or switching profiles.
             </p>
           </div>
         )}
