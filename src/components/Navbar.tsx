@@ -1,14 +1,16 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   BarChart3,
+  Bell,
   Bookmark,
   Check,
   ChevronDown,
   Clapperboard,
   Crown,
+  Flame,
   Home,
   LogOut,
   Plus,
@@ -16,13 +18,12 @@ import {
   Shield,
   Sparkles,
   Tv,
-  User,
   X,
 } from 'lucide-react'
 import { useScrolled } from '@/components/ui/effects'
-import type { ProfileSummary, SubscriptionTier, UserRole } from '@/types/ott'
+import type { ProfileSummary, SubscriptionTier, TitleCardData, UserRole } from '@/types/ott'
 
-type NavId = 'home' | 'movies' | 'series' | 'mylist'
+export type NavId = 'home' | 'series' | 'movies' | 'new' | 'mylist'
 
 export interface NavbarProps {
   activeNav: NavId | 'studio'
@@ -39,20 +40,42 @@ export interface NavbarProps {
   onOpenCreateProfile: () => void
   onOpenSubscription: () => void
   onLogout: () => Promise<void>
+  /** Latest titles shown in the notifications panel. */
+  newArrivals?: TitleCardData[]
+  onOpenTitle?: (title: TitleCardData) => void
 }
 
-const NAV_ITEMS: ReadonlyArray<{ id: NavId; label: string; icon: typeof Home }> = [
-  { id: 'home', label: 'Home', icon: Home },
-  { id: 'series', label: 'Series', icon: Tv },
-  { id: 'movies', label: 'Films', icon: Clapperboard },
-  { id: 'mylist', label: 'My List', icon: Bookmark },
+const NAV_ITEMS: ReadonlyArray<{ id: NavId; label: string; short: string; icon: typeof Home }> = [
+  { id: 'home', label: 'Browse', short: 'Home', icon: Home },
+  { id: 'series', label: 'Series', short: 'Series', icon: Tv },
+  { id: 'movies', label: 'Films', short: 'Films', icon: Clapperboard },
+  { id: 'new', label: 'New & Popular', short: 'New', icon: Flame },
+  { id: 'mylist', label: 'My List', short: 'My List', icon: Bookmark },
 ]
 
-const TIER_STYLES: Record<SubscriptionTier, string> = {
-  FREE: 'border-white/15 text-zinc-300',
-  PLUS: 'border-sky-400/30 text-sky-200 bg-sky-400/[0.06]',
-  CINEMA: 'border-gold-500/40 text-gold-300 bg-gold-500/[0.08]',
-}
+/** Brand mark: play glyph + condensed wordmark. */
+export const BrandLogo = ({ compact = false }: { compact?: boolean }) => (
+  <span className="flex items-center gap-2">
+    <span className="relative flex h-7 w-7 items-center justify-center">
+      <svg viewBox="0 0 32 32" className="h-7 w-7 drop-shadow-[0_0_12px_rgba(255,106,26,0.6)]" aria-hidden="true">
+        <defs>
+          <linearGradient id="ah-logo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#ffb27a" />
+            <stop offset="0.5" stopColor="#ff6a1a" />
+            <stop offset="1" stopColor="#e5530a" />
+          </linearGradient>
+        </defs>
+        <path d="M7 4.5c0-1.6 1.7-2.5 3-1.7l17.4 11.5c1.2.8 1.2 2.6 0 3.4L10 29.2c-1.3.8-3-.1-3-1.7z" fill="url(#ah-logo)" />
+        <path d="M12 11l8.5 5L12 21z" fill="#0e0e10" opacity="0.85" />
+      </svg>
+    </span>
+    {!compact && (
+      <span className="font-display text-[26px] leading-none tracking-wide text-white">
+        AFTER<span className="text-brand-500">HOURS</span>
+      </span>
+    )}
+  </span>
+)
 
 export const Navbar = ({
   activeNav,
@@ -69,27 +92,15 @@ export const Navbar = ({
   onOpenCreateProfile,
   onOpenSubscription,
   onLogout,
+  newArrivals = [],
+  onOpenTitle,
 }: NavbarProps) => {
   const scrolled = useScrolled(24)
   const [searchOpen, setSearchOpen] = useState<boolean>(Boolean(searchQuery))
-  const [menuOpen, setMenuOpen] = useState<boolean>(false)
+  const [menu, setMenu] = useState<'none' | 'profile' | 'bell'>('none')
+  const [seenArrivals, setSeenArrivals] = useState<boolean>(false)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
-  const navRef = useRef<HTMLDivElement>(null)
-  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null)
-
-  // Sliding pill indicator behind the active nav item
-  useLayoutEffect(() => {
-    const nav = navRef.current
-    if (!nav) return
-    const update = (): void => {
-      const el = nav.querySelector<HTMLElement>(`[data-nav="${activeNav}"]`)
-      setIndicator(el ? { left: el.offsetLeft, width: el.offsetWidth } : null)
-    }
-    update()
-    window.addEventListener('resize', update)
-    return () => window.removeEventListener('resize', update)
-  }, [activeNav])
 
   // "/" or Cmd/Ctrl+K focuses search
   useEffect(() => {
@@ -110,14 +121,14 @@ export const Navbar = ({
     return () => window.removeEventListener('keydown', onKey)
   }, [onSearchChange])
 
-  // Close profile menu on outside click / Escape
+  // Close menus on outside click / Escape
   useEffect(() => {
-    if (!menuOpen) return
+    if (menu === 'none') return
     const onDown = (e: MouseEvent): void => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false)
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenu('none')
     }
     const onKey = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') setMenuOpen(false)
+      if (e.key === 'Escape') setMenu('none')
     }
     document.addEventListener('mousedown', onDown)
     window.addEventListener('keydown', onKey)
@@ -125,7 +136,7 @@ export const Navbar = ({
       document.removeEventListener('mousedown', onDown)
       window.removeEventListener('keydown', onKey)
     }
-  }, [menuOpen])
+  }, [menu])
 
   const closeSearch = (): void => {
     onSearchChange?.('')
@@ -137,102 +148,64 @@ export const Navbar = ({
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const navHref = (id: NavId): string => (id === 'home' ? '/' : `/?tab=${id}`)
+
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-cinema ${
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
           scrolled
-            ? 'border-b border-white/[0.06] bg-ink-950/80 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl'
-            : 'border-b border-transparent bg-gradient-to-b from-black/70 to-transparent'
+            ? 'bg-ink-950/90 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.9)] backdrop-blur-xl'
+            : 'bg-gradient-to-b from-black/85 via-black/40 to-transparent'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-12">
-          <div className="flex min-w-0 items-center gap-6 lg:gap-8">
-            <Link
-              href="/"
-              onClick={() => onSelectNav?.('home')}
-              className="group flex shrink-0 items-center gap-2.5"
-              aria-label="AfterHours home"
-            >
-              <span className="relative flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 shadow-[0_0_24px_-4px_rgba(217,169,78,0.7)] transition-transform duration-500 ease-spring group-hover:-rotate-12">
-                <span className="font-display text-xl leading-none font-bold text-ink-950">A</span>
-              </span>
-              <span className="hidden text-[17px] font-semibold tracking-tight text-white min-[380px]:inline">
-                After<span className="shiny-text">Hours</span>
-              </span>
+        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[72px] lg:px-12">
+          <div className="flex min-w-0 items-center gap-8 xl:gap-10">
+            <Link href="/" onClick={() => onSelectNav?.('home')} aria-label="AfterHours home" className="shrink-0">
+              <BrandLogo />
             </Link>
 
-            <nav
-              ref={navRef}
-              aria-label="Primary"
-              className="relative hidden items-center rounded-full border border-white/[0.08] bg-black/30 p-1 backdrop-blur-md md:flex"
-            >
-              {indicator && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1 bottom-1 rounded-full bg-white shadow-[0_4px_20px_-4px_rgba(255,255,255,0.45)] transition-all duration-500 ease-cinema"
-                  style={{ left: indicator.left, width: indicator.width }}
-                />
-              )}
+            <nav aria-label="Primary" className="hidden items-center gap-6 md:flex xl:gap-7">
               {NAV_ITEMS.map((item) => {
                 const active = activeNav === item.id
-                const cls = `relative z-10 rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors duration-300 ${
-                  active ? 'text-ink-950' : 'text-zinc-300 hover:text-white'
+                const cls = `relative py-2 text-[14px] font-medium transition-colors ${
+                  active ? 'text-brand-500' : 'text-zinc-300 hover:text-white'
                 }`
+                const inner = (
+                  <>
+                    {item.label}
+                    <span
+                      className={`absolute -bottom-0.5 left-0 h-[2px] rounded-full bg-brand-500 transition-all duration-300 ${
+                        active ? 'w-full opacity-100' : 'w-0 opacity-0'
+                      }`}
+                    />
+                  </>
+                )
                 return onSelectNav ? (
                   <button
                     key={item.id}
-                    data-nav={item.id}
                     type="button"
                     onClick={() => selectNav(item.id)}
                     aria-current={active ? 'page' : undefined}
                     className={cls}
                   >
-                    {item.label}
+                    {inner}
                   </button>
                 ) : (
-                  <Link
-                    key={item.id}
-                    data-nav={item.id}
-                    href={item.id === 'home' ? '/' : `/?tab=${item.id}`}
-                    className={cls}
-                  >
-                    {item.label}
+                  <Link key={item.id} href={navHref(item.id)} className={cls}>
+                    {inner}
                   </Link>
                 )
               })}
             </nav>
-
-            <div className="hidden items-center gap-1 lg:flex">
-              <Link
-                href="/studio"
-                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium transition ${
-                  activeNav === 'studio'
-                    ? 'bg-white/10 text-white'
-                    : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'
-                }`}
-              >
-                <BarChart3 className="h-3.5 w-3.5" />
-                Studio
-              </Link>
-              {userRole === 'ADMIN' && (
-                <Link
-                  href="/admin"
-                  className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium text-gold-400 transition hover:bg-gold-500/10"
-                >
-                  <Shield className="h-3.5 w-3.5" />
-                  Admin
-                </Link>
-              )}
-            </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div ref={menuRef} className="flex items-center gap-1.5 sm:gap-3">
             {onSearchChange && (
               <div
-                className={`flex h-10 items-center overflow-hidden rounded-full border transition-all duration-500 ease-cinema ${
+                className={`flex h-10 items-center overflow-hidden rounded-md border transition-all duration-500 ease-cinema ${
                   searchOpen
-                    ? 'w-[min(56vw,300px)] border-white/15 bg-ink-850/90 pr-1.5 pl-3.5 shadow-[0_0_0_4px_rgba(217,169,78,0.08)]'
+                    ? 'w-[min(52vw,280px)] border-white/20 bg-black/60 pr-1.5 pl-3'
                     : 'w-10 border-transparent'
                 }`}
               >
@@ -243,11 +216,11 @@ export const Navbar = ({
                     requestAnimationFrame(() => searchInputRef.current?.focus())
                   }}
                   aria-label="Search catalog"
-                  className={`flex shrink-0 items-center justify-center text-zinc-300 transition hover:text-white ${
-                    searchOpen ? 'h-5 w-5' : 'h-10 w-10 rounded-full hover:bg-white/[0.08]'
+                  className={`flex shrink-0 items-center justify-center text-zinc-200 transition hover:text-white ${
+                    searchOpen ? 'h-5 w-5' : 'h-10 w-10 rounded-full hover:bg-white/10'
                   }`}
                 >
-                  <Search className="h-[18px] w-[18px]" />
+                  <Search className="h-5 w-5" />
                 </button>
                 {searchOpen && (
                   <>
@@ -266,47 +239,91 @@ export const Navbar = ({
                       aria-label="Search titles"
                       className="ml-2.5 min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
                     />
-                    {searchQuery ? (
+                    {searchQuery && (
                       <button
                         type="button"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={closeSearch}
                         aria-label="Clear search"
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-zinc-400 hover:bg-white/10 hover:text-white"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded text-zinc-400 hover:text-white"
                       >
-                        <X className="h-3.5 w-3.5" />
+                        <X className="h-4 w-4" />
                       </button>
-                    ) : (
-                      <kbd className="mr-1.5 hidden shrink-0 rounded border border-white/10 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 sm:block">
-                        /
-                      </kbd>
                     )}
                   </>
                 )}
               </div>
             )}
 
-            <button
-              type="button"
-              onClick={onOpenSubscription}
-              className={`hidden items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] tracking-wider transition hover:brightness-125 sm:flex ${TIER_STYLES[subscriptionTier]}`}
-            >
-              {subscriptionTier === 'CINEMA' && <Crown className="h-3 w-3" />}
-              {subscriptionTier}
-            </button>
+            {/* Notifications: new arrivals */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setMenu((m) => (m === 'bell' ? 'none' : 'bell'))
+                  setSeenArrivals(true)
+                }}
+                aria-label="New arrivals"
+                aria-expanded={menu === 'bell'}
+                className="relative flex h-10 w-10 items-center justify-center rounded-full text-zinc-200 transition hover:bg-white/10 hover:text-white"
+              >
+                <Bell className="h-5 w-5" />
+                {!seenArrivals && newArrivals.length > 0 && (
+                  <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-brand-500 ring-2 ring-ink-950" />
+                )}
+              </button>
+              {menu === 'bell' && (
+                <div className="animate-scale-in absolute right-0 mt-2 w-[min(88vw,22rem)] origin-top-right overflow-hidden rounded-xl border border-white/10 bg-ink-900/95 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.95)] backdrop-blur-xl">
+                  <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
+                    <p className="text-sm font-semibold text-white">New on AfterHours</p>
+                    <span className="rounded-full bg-brand-500/15 px-2 py-0.5 text-[11px] font-semibold text-brand-400">
+                      {newArrivals.length} new
+                    </span>
+                  </div>
+                  <ul className="max-h-[60vh] overflow-y-auto py-1">
+                    {newArrivals.map((t) => (
+                      <li key={t.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMenu('none')
+                            onOpenTitle?.(t)
+                          }}
+                          className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition hover:bg-white/[0.05]"
+                        >
+                          <img src={t.backdropUrl} alt="" className="aspect-video w-24 shrink-0 rounded-md object-cover" />
+                          <span className="min-w-0">
+                            <span className="block text-[11px] font-semibold tracking-wide text-brand-400 uppercase">
+                              {t.type === 'SERIES' ? 'New series' : 'New film'}
+                            </span>
+                            <span className="block truncate text-sm font-medium text-white">{t.name}</span>
+                            <span className="block text-[12px] text-zinc-500">
+                              {t.releaseYear} · {t.genres.slice(0, 2).join(', ')}
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                    {newArrivals.length === 0 && (
+                      <li className="px-4 py-6 text-center text-sm text-zinc-500">You&apos;re all caught up.</li>
+                    )}
+                  </ul>
+                </div>
+              )}
+            </div>
 
             {userEmail ? (
-              <div ref={menuRef} className="relative">
+              <div className="relative">
                 <button
                   type="button"
-                  onClick={() => setMenuOpen((o) => !o)}
+                  onClick={() => setMenu((m) => (m === 'profile' ? 'none' : 'profile'))}
                   aria-haspopup="menu"
-                  aria-expanded={menuOpen}
-                  className="flex items-center gap-2 rounded-full border border-white/10 bg-black/30 p-1 pr-2.5 text-sm text-zinc-200 backdrop-blur-md transition hover:border-white/25 hover:bg-white/[0.08]"
+                  aria-expanded={menu === 'profile'}
+                  className="flex items-center gap-2 rounded-full py-1 pr-1 pl-1 text-sm text-zinc-200 transition hover:text-white sm:pr-2"
                 >
                   <span
-                    style={{ backgroundColor: activeProfile?.avatarColor ?? '#d9a94e' }}
-                    className="flex h-8 w-8 items-center justify-center rounded-full text-ink-950"
+                    style={{ backgroundColor: activeProfile?.avatarColor ?? '#ff6a1a' }}
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-ink-950 ring-2 ring-white/15"
                   >
                     {activeProfile?.isKids ? (
                       <Sparkles className="h-4 w-4" />
@@ -316,35 +333,33 @@ export const Navbar = ({
                       </span>
                     )}
                   </span>
-                  <span className="hidden max-w-[110px] truncate text-[13px] font-medium sm:inline">
+                  <span className="hidden max-w-[110px] truncate text-[14px] font-medium sm:inline">
                     {activeProfile?.name ?? 'Profile'}
                   </span>
                   <ChevronDown
-                    className={`h-3.5 w-3.5 text-zinc-500 transition-transform duration-300 ${
-                      menuOpen ? 'rotate-180' : ''
+                    className={`hidden h-4 w-4 text-zinc-400 transition-transform duration-300 sm:block ${
+                      menu === 'profile' ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
 
-                {menuOpen && (
+                {menu === 'profile' && (
                   <div
                     role="menu"
-                    className="glass-strong animate-scale-in absolute right-0 mt-3 w-[19rem] origin-top-right overflow-hidden rounded-2xl p-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]"
+                    className="animate-scale-in absolute right-0 mt-2 w-[19rem] origin-top-right overflow-hidden rounded-xl border border-white/10 bg-ink-900/95 p-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.95)] backdrop-blur-xl"
                   >
-                    <div className="flex items-center gap-3 rounded-xl px-3 py-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.06] text-zinc-300">
-                        <User className="h-4 w-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-white">{userEmail}</p>
-                        <p className="mt-0.5 font-mono text-[10px] tracking-wider text-zinc-500">
-                          {subscriptionTier} · {userRole ?? 'VIEWER'}
-                        </p>
-                      </div>
+                    <div className="px-3 pt-2 pb-3">
+                      <p className="truncate text-sm font-medium text-white">{userEmail}</p>
+                      <p className="mt-1 flex items-center gap-1.5 text-[12px] text-zinc-400">
+                        <span className="rounded bg-brand-500/15 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-brand-400">
+                          {subscriptionTier}
+                        </span>
+                        {userRole === 'ADMIN' ? 'Administrator' : 'Member'}
+                      </p>
                     </div>
 
-                    <p className="px-3 pt-2 pb-1.5 text-[10px] font-semibold tracking-[0.16em] text-zinc-500 uppercase">
-                      Who&apos;s watching
+                    <p className="px-3 pb-1.5 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
+                      Switch profile
                     </p>
                     <div className="grid grid-cols-4 gap-1 px-1 pb-2">
                       {profiles.map((prof) => {
@@ -355,16 +370,16 @@ export const Navbar = ({
                             type="button"
                             role="menuitem"
                             onClick={async () => {
-                              setMenuOpen(false)
+                              setMenu('none')
                               if (!active) await onSwitchProfile(prof.id)
                             }}
-                            className="group flex flex-col items-center gap-1.5 rounded-xl p-1.5 transition hover:bg-white/[0.05]"
+                            className="group flex flex-col items-center gap-1.5 rounded-lg p-1.5 transition hover:bg-white/[0.05]"
                             title={`${prof.name} · ${prof.isKids ? 'Kids' : prof.maxMaturity}`}
                           >
                             <span
                               style={{ backgroundColor: prof.avatarColor }}
-                              className={`relative flex h-11 w-11 items-center justify-center rounded-xl text-ink-950 transition duration-300 group-hover:scale-105 ${
-                                active ? 'ring-2 ring-white ring-offset-2 ring-offset-ink-900' : 'opacity-75 group-hover:opacity-100'
+                              className={`relative flex h-11 w-11 items-center justify-center rounded-lg text-ink-950 transition duration-300 group-hover:scale-105 ${
+                                active ? 'ring-2 ring-brand-500 ring-offset-2 ring-offset-ink-900' : 'opacity-75 group-hover:opacity-100'
                               }`}
                             >
                               {prof.isKids ? (
@@ -373,14 +388,12 @@ export const Navbar = ({
                                 <span className="text-sm font-bold">{prof.name.slice(0, 1).toUpperCase()}</span>
                               )}
                               {active && (
-                                <span className="absolute -right-1 -bottom-1 flex h-4 w-4 items-center justify-center rounded-full bg-white text-ink-950">
+                                <span className="absolute -right-1 -bottom-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand-500 text-white">
                                   <Check className="h-2.5 w-2.5" strokeWidth={3} />
                                 </span>
                               )}
                             </span>
-                            <span className="w-full truncate text-center text-[11px] text-zinc-300">
-                              {prof.name}
-                            </span>
+                            <span className="w-full truncate text-center text-[11px] text-zinc-300">{prof.name}</span>
                           </button>
                         )
                       })}
@@ -388,23 +401,23 @@ export const Navbar = ({
                         type="button"
                         role="menuitem"
                         onClick={() => {
-                          setMenuOpen(false)
+                          setMenu('none')
                           onOpenCreateProfile()
                         }}
-                        className="group flex flex-col items-center gap-1.5 rounded-xl p-1.5 transition hover:bg-white/[0.05]"
+                        className="group flex flex-col items-center gap-1.5 rounded-lg p-1.5 transition hover:bg-white/[0.05]"
                       >
-                        <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-dashed border-white/20 text-zinc-400 transition group-hover:border-white/50 group-hover:text-white">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-dashed border-white/20 text-zinc-400 transition group-hover:border-white/50 group-hover:text-white">
                           <Plus className="h-4 w-4" />
                         </span>
                         <span className="text-[11px] text-zinc-500">Add</span>
                       </button>
                     </div>
 
-                    <div className="mt-1 space-y-0.5 border-t border-white/[0.07] pt-2">
+                    <div className="space-y-0.5 border-t border-white/[0.07] pt-2">
                       <Link
                         href="/studio"
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] text-zinc-300 transition hover:bg-white/[0.05] hover:text-white lg:hidden"
+                        onClick={() => setMenu('none')}
+                        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] text-zinc-300 transition hover:bg-white/[0.05] hover:text-white"
                       >
                         <BarChart3 className="h-4 w-4 text-zinc-500" />
                         Studio analytics
@@ -412,10 +425,10 @@ export const Navbar = ({
                       {userRole === 'ADMIN' && (
                         <Link
                           href="/admin"
-                          onClick={() => setMenuOpen(false)}
-                          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] text-gold-400 transition hover:bg-gold-500/10"
+                          onClick={() => setMenu('none')}
+                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] text-zinc-300 transition hover:bg-white/[0.05] hover:text-white"
                         >
-                          <Shield className="h-4 w-4" />
+                          <Shield className="h-4 w-4 text-zinc-500" />
                           Admin console
                         </Link>
                       )}
@@ -423,10 +436,10 @@ export const Navbar = ({
                         type="button"
                         role="menuitem"
                         onClick={() => {
-                          setMenuOpen(false)
+                          setMenu('none')
                           onOpenSubscription()
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] text-zinc-300 transition hover:bg-white/[0.05] hover:text-white"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] text-zinc-300 transition hover:bg-white/[0.05] hover:text-white"
                       >
                         <Crown className="h-4 w-4 text-zinc-500" />
                         Membership & plan
@@ -435,12 +448,12 @@ export const Navbar = ({
                         type="button"
                         role="menuitem"
                         onClick={async () => {
-                          setMenuOpen(false)
+                          setMenu('none')
                           await onLogout()
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] text-rose-300 transition hover:bg-rose-500/10"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] text-zinc-300 transition hover:bg-white/[0.05] hover:text-white"
                       >
-                        <LogOut className="h-4 w-4" />
+                        <LogOut className="h-4 w-4 text-zinc-500" />
                         Sign out
                       </button>
                     </div>
@@ -451,7 +464,7 @@ export const Navbar = ({
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="rounded-full bg-white px-5 py-2 text-[13px] font-semibold text-ink-950 shadow-[0_8px_30px_-8px_rgba(255,255,255,0.5)] transition hover:-translate-y-px hover:bg-gold-300"
+                className="btn-brand rounded-md px-4 py-2 text-[14px] font-semibold transition"
               >
                 Sign in
               </button>
@@ -463,41 +476,30 @@ export const Navbar = ({
       {/* Mobile bottom tab bar */}
       <nav
         aria-label="Mobile"
-        className="glass-strong fixed inset-x-3 bottom-3 z-50 flex items-center justify-around rounded-2xl px-1 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-[0_20px_60px_-10px_rgba(0,0,0,0.9)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-around border-t border-white/[0.07] bg-ink-950/95 px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon
           const active = activeNav === item.id
+          const cls = `flex flex-1 flex-col items-center gap-0.5 py-1 transition active:scale-95 ${
+            active ? 'text-brand-500' : 'text-zinc-500'
+          }`
           const inner = (
             <>
-              {active && <span className="absolute -top-1.5 h-[3px] w-6 rounded-full bg-gold-400" />}
-              <Icon className={`h-5 w-5 ${active ? 'text-gold-400' : ''}`} strokeWidth={active ? 2.4 : 1.8} />
-              <span className="text-[10px] font-medium">{item.label}</span>
+              <Icon className="h-5 w-5" strokeWidth={active ? 2.4 : 1.8} />
+              <span className="text-[10px] font-medium">{item.short}</span>
             </>
           )
-          const cls = `relative flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 transition active:scale-95 ${
-            active ? 'text-white' : 'text-zinc-500'
-          }`
           return onSelectNav ? (
             <button key={item.id} type="button" onClick={() => selectNav(item.id)} className={cls}>
               {inner}
             </button>
           ) : (
-            <Link key={item.id} href={item.id === 'home' ? '/' : `/?tab=${item.id}`} className={cls}>
+            <Link key={item.id} href={navHref(item.id)} className={cls}>
               {inner}
             </Link>
           )
         })}
-        <Link
-          href="/studio"
-          className={`relative flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 transition active:scale-95 ${
-            activeNav === 'studio' ? 'text-white' : 'text-zinc-500'
-          }`}
-        >
-          {activeNav === 'studio' && <span className="absolute -top-1.5 h-[3px] w-6 rounded-full bg-gold-400" />}
-          <BarChart3 className={`h-5 w-5 ${activeNav === 'studio' ? 'text-gold-400' : ''}`} strokeWidth={1.8} />
-          <span className="text-[10px] font-medium">Studio</span>
-        </Link>
       </nav>
     </>
   )

@@ -58,7 +58,7 @@ export interface SpotlightCardProps {
 export const SpotlightCard = ({
   children,
   className = '',
-  spotlightColor = 'rgba(217, 169, 78, 0.14)',
+  spotlightColor = 'rgba(255,106,26, 0.14)',
 }: SpotlightCardProps) => {
   const ref = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null)
@@ -125,7 +125,7 @@ export const useTilt = (maxDeg = 7) => {
 /** Slow drifting colour fields used as an ambient background. */
 export const Aurora = ({ className = '' }: { className?: string }) => (
   <div aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
-    <div className="animate-float-slow absolute -top-1/3 -left-1/4 h-[70%] w-[60%] rounded-full bg-[#d9a94e]/[0.13] blur-[120px]" />
+    <div className="animate-float-slow absolute -top-1/3 -left-1/4 h-[70%] w-[60%] rounded-full bg-[#ff6a1a]/[0.13] blur-[120px]" />
     <div
       className="animate-float-slow absolute top-1/4 -right-1/4 h-[60%] w-[55%] rounded-full bg-[#7c5cff]/[0.10] blur-[130px]"
       style={{ animationDelay: '-6s' }}
@@ -317,3 +317,7 @@ export const formatDuration = (seconds: number): string => {
   if (m > 0) return sec > 0 && m < 10 ? `${m}m ${sec}s` : `${m}m`
   return `${sec}s`
 }
+
+/** Five-star style rating derived from the personalised match score. */
+export const formatRating = (matchScore: number): string =>
+  (Math.max(0, Math.min(100, matchScore)) / 20).toFixed(1)

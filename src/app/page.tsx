@@ -13,7 +13,7 @@ const HomeContent = async ({ searchParams }: HomePageProps) => {
   await connection()
   const { tab } = await searchParams
   const initialTab =
-    tab === 'movies' || tab === 'series' || tab === 'mylist' ? tab : 'home'
+    tab === 'movies' || tab === 'series' || tab === 'mylist' || tab === 'new' ? tab : 'home'
   const session = await getServerSession()
   const profile = session ? await getProfileById(session.activeProfileId) : null
   const profiles = session

@@ -772,7 +772,7 @@ export const VideoPlayer = ({
         }`}
       >
         <div className="hidden min-w-0 sm:block">
-          <p className="font-mono text-[10px] tracking-[0.24em] text-gold-400 uppercase">Now playing</p>
+          <p className="font-mono text-[10px] tracking-[0.24em] text-brand-400 uppercase">Now playing</p>
           <h2 className="mt-1 truncate text-base font-semibold text-white drop-shadow md:text-xl">{titleName}</h2>
           {episodeLabel && <p className="mt-0.5 truncate text-[13px] text-zinc-300">{episodeLabel}</p>}
         </div>
@@ -782,7 +782,7 @@ export const VideoPlayer = ({
           aria-pressed={showHud}
           className={`pointer-events-auto ml-auto flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-medium backdrop-blur-md transition ${
             showHud
-              ? 'border-gold-500/50 bg-gold-500/15 text-gold-200'
+              ? 'border-brand-500/50 bg-brand-500/15 text-brand-200'
               : 'border-white/15 bg-black/40 text-zinc-200 hover:border-white/35'
           }`}
           title="Stats for nerds (I)"
@@ -796,7 +796,7 @@ export const VideoPlayer = ({
       {showHud && (
         <div className="glass-strong animate-scale-in absolute top-16 right-4 z-30 w-72 rounded-2xl p-4 font-mono text-[11px] text-zinc-200 md:top-20 md:right-6">
           <div className="mb-3 flex items-center justify-between">
-            <span className="flex items-center gap-2 font-semibold tracking-wider text-gold-300">
+            <span className="flex items-center gap-2 font-semibold tracking-wider text-brand-300">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -841,7 +841,7 @@ export const VideoPlayer = ({
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/20">
           <div className="relative h-16 w-16">
             <div className="absolute inset-0 rounded-full border-2 border-white/10" />
-            <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-gold-400 border-r-gold-400/40" />
+            <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-brand-400 border-r-brand-400/40" />
           </div>
         </div>
       )}
@@ -867,7 +867,7 @@ export const VideoPlayer = ({
           type="button"
           onClick={togglePlay}
           aria-label="Play video"
-          className="group/play absolute top-1/2 left-1/2 z-10 flex h-14 w-14 sm:h-20 sm:w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-ink-950 shadow-[0_0_0_10px_rgba(255,255,255,0.12),0_20px_60px_-10px_rgba(0,0,0,0.8)] transition duration-300 ease-spring hover:scale-110 hover:bg-gold-300 md:h-24 md:w-24"
+          className="group/play absolute top-1/2 left-1/2 z-10 flex h-14 w-14 sm:h-20 sm:w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center btn-brand rounded-full shadow-[0_0_0_10px_rgba(255,106,26,0.18),0_20px_60px_-10px_rgba(0,0,0,0.8)] transition duration-300 ease-spring hover:scale-110 md:h-24 md:w-24"
         >
           <Play className="ml-1 h-6 w-6 fill-current sm:h-8 sm:w-8 md:h-9 md:w-9" />
         </button>
@@ -884,7 +884,7 @@ export const VideoPlayer = ({
           <p className="mt-2 max-w-md text-base text-zinc-200">{streamError}</p>
           <Link
             href="/"
-            className="mt-6 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-gold-300"
+            className="btn-brand mt-6 rounded-md px-5 py-2.5 text-sm font-semibold"
           >
             View plans
           </Link>
@@ -903,7 +903,7 @@ export const VideoPlayer = ({
                   cy="18"
                   r="16"
                   fill="none"
-                  stroke="#e9be6a"
+                  stroke="#ff8a3d"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeDasharray={100.5}
@@ -916,7 +916,7 @@ export const VideoPlayer = ({
               </span>
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold tracking-[0.18em] text-gold-400 uppercase">Up next</p>
+              <p className="text-[10px] font-semibold tracking-[0.18em] text-brand-400 uppercase">Up next</p>
               <p className="mt-0.5 truncate font-semibold text-white">{upNextTitle}</p>
             </div>
           </div>
@@ -924,7 +924,7 @@ export const VideoPlayer = ({
             <button
               type="button"
               onClick={onPlayUpNext}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-[13px] font-semibold text-ink-950 transition hover:bg-gold-300"
+              className="btn-brand flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-[13px] font-semibold"
             >
               <Play className="h-3.5 w-3.5 fill-current" /> Play now
             </button>
@@ -1011,12 +1011,12 @@ export const VideoPlayer = ({
             )}
             <div
               style={{ width: `${progressPct}%` }}
-              className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-gold-600 via-gold-500 to-gold-300"
+              className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-brand-600 via-brand-500 to-brand-300"
             />
           </div>
           <div
             style={{ left: `${progressPct}%` }}
-            className="absolute h-3.5 w-3.5 -translate-x-1/2 scale-0 rounded-full bg-white shadow-[0_0_0_5px_rgba(233,190,106,0.3)] transition-transform duration-200 group-hover/seek:scale-100"
+            className="absolute h-3.5 w-3.5 -translate-x-1/2 scale-0 rounded-full bg-white shadow-[0_0_0_5px_rgba(255,138,61,0.3)] transition-transform duration-200 group-hover/seek:scale-100"
           />
         </div>
 
@@ -1092,7 +1092,7 @@ export const VideoPlayer = ({
               type="button"
               onClick={() => setActivePanel((p) => (p === 'captions' ? 'none' : 'captions'))}
               className={`${pillBtnCls(activePanel === 'captions')} ${
-                activePanel !== 'captions' && selectedSubtitle !== 'off' ? 'text-gold-300' : ''
+                activePanel !== 'captions' && selectedSubtitle !== 'off' ? 'text-brand-300' : ''
               }`}
               title="Subtitles (C)"
               aria-expanded={activePanel === 'captions'}
@@ -1107,7 +1107,7 @@ export const VideoPlayer = ({
               type="button"
               onClick={() => setActivePanel((p) => (p === 'speed' ? 'none' : 'speed'))}
               className={`${pillBtnCls(activePanel === 'speed')} ${
-                activePanel !== 'speed' && playbackRate !== 1 ? 'text-gold-300' : ''
+                activePanel !== 'speed' && playbackRate !== 1 ? 'text-brand-300' : ''
               } hidden sm:flex`}
               title="Playback speed"
               aria-expanded={activePanel === 'speed'}
@@ -1148,7 +1148,7 @@ export const VideoPlayer = ({
                   audioOptions.map((track) => (
                     <button key={track.id} type="button" onClick={() => changeAudioTrack(track.id)} className={optionCls(selectedAudioId === track.id)}>
                       <span>{track.name}</span>
-                      {selectedAudioId === track.id && <Check className="h-4 w-4 text-gold-400" />}
+                      {selectedAudioId === track.id && <Check className="h-4 w-4 text-brand-400" />}
                     </button>
                   ))
                 ) : (
@@ -1169,7 +1169,7 @@ export const VideoPlayer = ({
                   className={optionCls(selectedSubtitle === 'off')}
                 >
                   <span>Off</span>
-                  {selectedSubtitle === 'off' && <Check className="h-4 w-4 text-gold-400" />}
+                  {selectedSubtitle === 'off' && <Check className="h-4 w-4 text-brand-400" />}
                 </button>
                 {subtitleTracksMeta.map((sub) => (
                   <button
@@ -1182,7 +1182,7 @@ export const VideoPlayer = ({
                     className={optionCls(selectedSubtitle === sub.language)}
                   >
                     <span>{sub.label}</span>
-                    {selectedSubtitle === sub.language && <Check className="h-4 w-4 text-gold-400" />}
+                    {selectedSubtitle === sub.language && <Check className="h-4 w-4 text-brand-400" />}
                   </button>
                 ))}
                 <div className="mt-1.5 border-t border-white/[0.07] px-2 pt-2 pb-1">
@@ -1212,7 +1212,7 @@ export const VideoPlayer = ({
                 {SPEED_OPTIONS.map((rate) => (
                   <button key={rate} type="button" onClick={() => changeSpeed(rate)} className={optionCls(playbackRate === rate)}>
                     <span>{rate === 1 ? 'Normal' : `${rate}x`}</span>
-                    {playbackRate === rate && <Check className="h-4 w-4 text-gold-400" />}
+                    {playbackRate === rate && <Check className="h-4 w-4 text-brand-400" />}
                   </button>
                 ))}
               </div>
@@ -1225,18 +1225,18 @@ export const VideoPlayer = ({
                   <span>
                     Auto <span className="text-[11px] text-zinc-500">recommended</span>
                   </span>
-                  {selectedQuality === -1 && <Check className="h-4 w-4 text-gold-400" />}
+                  {selectedQuality === -1 && <Check className="h-4 w-4 text-brand-400" />}
                 </button>
                 {qualities.map((q) => (
                   <button key={q.index} type="button" onClick={() => changeQuality(q.index)} className={optionCls(selectedQuality === q.index)}>
                     <span className="flex items-center gap-2">
                       {q.label}
                       {q.height >= 1080 && (
-                        <span className="rounded bg-gold-500/20 px-1 text-[9px] font-bold tracking-wider text-gold-300">HD</span>
+                        <span className="rounded bg-brand-500/20 px-1 text-[9px] font-bold tracking-wider text-brand-300">HD</span>
                       )}
                       <span className="text-[11px] text-zinc-500">{q.bitrateKbps} kbps</span>
                     </span>
-                    {selectedQuality === q.index && <Check className="h-4 w-4 text-gold-400" />}
+                    {selectedQuality === q.index && <Check className="h-4 w-4 text-brand-400" />}
                   </button>
                 ))}
                 {/* Speed is hidden on phones; expose it here too */}

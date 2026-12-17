@@ -2,9 +2,8 @@
 
 import { useCallback, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { AudioLines, Captions, Film, Gauge, SearchX, Sparkles } from 'lucide-react'
-import { Aurora, Reveal, SpotlightCard } from '@/components/ui/effects'
-import { Navbar } from '@/components/Navbar'
+import { SearchX, Sparkles } from 'lucide-react'
+import { BrandLogo, Navbar, type NavId } from '@/components/Navbar'
 import { HeroSpotlight } from '@/components/HeroSpotlight'
 import { MediaRail } from '@/components/MediaRail'
 import {
@@ -29,17 +28,20 @@ export interface AfterHoursHomeProps {
   initialTier: SubscriptionTier
   initialProfiles: ProfileSummary[]
   initialActiveProfileId: string | null
-  initialTab?: 'home' | 'movies' | 'series' | 'mylist'
+  initialTab?: NavId
 }
 
 const GENRE_FILTERS = [
   'All',
+  'Action',
   'Sci-Fi',
   'Thriller',
-  'Fantasy',
-  'Noir',
   'Drama',
+  'Crime',
+  'Comedy',
+  'Fantasy',
   'Animation',
+  'Family',
   'Documentary',
 ] as const
 
@@ -59,7 +61,7 @@ export const AfterHoursHome = ({
   const [profiles, setProfiles] = useState<ProfileSummary[]>(initialProfiles)
   const [activeProfileId, setActiveProfileId] = useState<string | null>(initialActiveProfileId)
 
-  const [activeNav, setActiveNav] = useState<'home' | 'movies' | 'series' | 'mylist'>(initialTab)
+  const [activeNav, setActiveNav] = useState<NavId>(initialTab)
   const [selectedGenre, setSelectedGenre] = useState<string>('All')
   const [searchQuery, setSearchQuery] = useState<string>('')
 
@@ -173,7 +175,7 @@ export const AfterHoursHome = ({
 
   const filteredCatalog = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
-    return catalog.filter((item) => {
+    const list = catalog.filter((item) => {
       if (activeNav === 'movies' && item.type !== 'MOVIE') return false
       if (activeNav === 'series' && item.type !== 'SERIES') return false
       if (activeNav === 'mylist' && !item.inWatchlist) return false
@@ -191,6 +193,12 @@ export const AfterHoursHome = ({
       }
       return true
     })
+    if (activeNav === 'new') {
+      return [...list].sort(
+        (a, b) => b.releaseYear - a.releaseYear || (a.trendingRank ?? 99) - (b.trendingRank ?? 99),
+      )
+    }
+    return list
   }, [activeNav, catalog, searchQuery, selectedGenre])
 
   const heroTitles = useMemo(() => {
@@ -230,51 +238,66 @@ export const AfterHoursHome = ({
     [filteredCatalog],
   )
 
+  const originalsList = useMemo(
+    () => filteredCatalog.filter((c) => c.type === 'SERIES' || c.isFeatured),
+    [filteredCatalog],
+  )
+
+  const familyList = useMemo(
+    () => filteredCatalog.filter((c) => c.genres.some((g) => g === 'Animation' || g === 'Family' || g === 'Nature')),
+    [filteredCatalog],
+  )
+
+  const newArrivals = useMemo(
+    () =>
+      [...catalog]
+        .sort((a, b) => b.releaseYear - a.releaseYear || (a.trendingRank ?? 99) - (b.trendingRank ?? 99))
+        .slice(0, 5),
+    [catalog],
+  )
+
   const isBrowsingHome = activeNav === 'home' && !searchQuery && selectedGenre === 'All'
   const openDetailFn = (item: TitleCardData): void => void openDetail(item)
 
-  const pageHeading =
-    activeNav === 'mylist'
+  const pageHeading = searchQuery
+    ? `Results for “${searchQuery}”`
+    : activeNav === 'mylist'
       ? 'My List'
-      : searchQuery
-        ? `Results for “${searchQuery}”`
+      : activeNav === 'new'
+        ? 'New & Popular'
         : `${selectedGenre === 'All' ? '' : `${selectedGenre} `}${
-            activeNav === 'series' ? 'Series' : activeNav === 'movies' ? 'Films' : 'Catalog'
+            activeNav === 'series' ? 'Series' : activeNav === 'movies' ? 'Films' : 'Titles'
           }`
 
   const genreChips = (
     <div
-      className="sticky top-16 z-30 border-b border-white/[0.05] bg-ink-950/80 backdrop-blur-xl"
+      role="toolbar"
+      aria-label="Filter by genre"
+      className="no-scrollbar flex items-center gap-2 overflow-x-auto px-4 sm:px-6 lg:px-12"
     >
-      <div
-        role="toolbar"
-        aria-label="Filter by genre"
-        className="no-scrollbar mx-auto flex max-w-[1600px] items-center gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-12"
-      >
-        {GENRE_FILTERS.map((genre) => {
-          const active = selectedGenre === genre
-          return (
-            <button
-              key={genre}
-              type="button"
-              onClick={() => setSelectedGenre(genre)}
-              aria-pressed={active}
-              className={`shrink-0 rounded-full border px-4 py-1.5 text-[13px] font-medium transition-all duration-300 ease-cinema ${
-                active
-                  ? 'border-white bg-white text-ink-950 shadow-[0_6px_24px_-6px_rgba(255,255,255,0.5)]'
-                  : 'border-white/10 bg-white/[0.03] text-zinc-300 backdrop-blur-md hover:border-white/30 hover:bg-white/[0.08] hover:text-white'
-              }`}
-            >
-              {genre}
-            </button>
-          )
-        })}
-      </div>
+      {GENRE_FILTERS.map((genre) => {
+        const active = selectedGenre === genre
+        return (
+          <button
+            key={genre}
+            type="button"
+            onClick={() => setSelectedGenre(genre)}
+            aria-pressed={active}
+            className={`shrink-0 rounded-full border px-4 py-1.5 text-[13px] font-medium transition-all duration-300 ${
+              active
+                ? 'border-brand-500 bg-brand-500 text-white shadow-[0_6px_20px_-6px_rgba(255,106,26,0.7)]'
+                : 'border-white/15 bg-white/[0.04] text-zinc-300 hover:border-white/35 hover:text-white'
+            }`}
+          >
+            {genre}
+          </button>
+        )
+      })}
     </div>
   )
 
   return (
-    <div className="relative min-h-screen bg-ink-950 pb-28 text-zinc-100 md:pb-0">
+    <div className="relative min-h-screen bg-ink-950 pb-20 text-zinc-100 md:pb-0">
       <Navbar
         activeNav={activeNav}
         onSelectNav={setActiveNav}
@@ -290,36 +313,29 @@ export const AfterHoursHome = ({
         onOpenCreateProfile={() => setCreateProfileOpen(true)}
         onOpenSubscription={() => setSubscriptionOpen(true)}
         onLogout={handleLogout}
+        newArrivals={newArrivals}
+        onOpenTitle={openDetailFn}
       />
 
       {isBrowsingHome && heroTitles.length > 0 ? (
-        <HeroSpotlight
-          titles={heroTitles}
-          onOpenDetail={openDetailFn}
-          onToggleWatchlist={handleToggleWatchlist}
-        />
+        <HeroSpotlight titles={heroTitles} onOpenDetail={openDetailFn} onToggleWatchlist={handleToggleWatchlist} />
       ) : (
         <header className="relative overflow-hidden pt-28 pb-6 md:pt-32">
-          <Aurora className="opacity-80" />
+          <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/4 h-80 w-[40rem] rounded-full bg-brand-500/15 blur-[120px]" />
           <div className="relative mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
-            <p className="font-mono text-[11px] tracking-[0.22em] text-gold-400 uppercase">
-              {activeNav === 'mylist' ? 'Saved for later' : searchQuery ? 'Search' : 'Browse'}
-            </p>
-            <h1 className="font-display mt-2 text-4xl font-semibold tracking-tight text-white md:text-6xl">
-              {pageHeading}
-            </h1>
+            <h1 className="font-display text-5xl leading-none text-white md:text-7xl">{pageHeading.toUpperCase()}</h1>
             <p className="mt-2 text-sm text-zinc-400">
               {filteredCatalog.length} title{filteredCatalog.length === 1 ? '' : 's'}
-              {activeProfile ? ` · curated for ${activeProfile.name}` : ''}
+              {activeProfile ? ` · picked for ${activeProfile.name}` : ''}
             </p>
           </div>
         </header>
       )}
 
-      <div className={isBrowsingHome ? 'relative z-20 -mt-20' : 'relative'}>
+      <div className="relative">
         {activeProfile?.isKids && (
-          <div className="mx-auto mb-4 max-w-[1600px] px-4 sm:px-6 lg:px-12">
-            <div className="flex items-center gap-3 rounded-2xl border border-sky-400/20 bg-sky-500/[0.08] px-4 py-3 text-sm text-sky-100 backdrop-blur-md">
+          <div className="mx-auto mt-4 max-w-[1600px] px-4 sm:px-6 lg:px-12">
+            <div className="flex items-center gap-3 rounded-lg border border-sky-400/20 bg-sky-500/[0.08] px-4 py-3 text-sm text-sky-100">
               <Sparkles className="h-4 w-4 shrink-0 text-sky-300" />
               <span>
                 <strong className="font-semibold">Kids Mode is on.</strong> Showing G and PG titles only.
@@ -328,13 +344,13 @@ export const AfterHoursHome = ({
           </div>
         )}
 
-        {genreChips}
+        <main className="mx-auto max-w-[1600px] space-y-10 pt-6 pb-12 md:space-y-12">
+          {!isBrowsingHome && <div className="mx-auto max-w-[1600px]">{genreChips}</div>}
 
-        <main className="mx-auto max-w-[1600px] space-y-10 pt-4 pb-10 md:space-y-14">
           {!isBrowsingHome ? (
             filteredCatalog.length > 0 ? (
               <MediaRail
-                heading={activeNav === 'mylist' ? 'Everything you saved' : 'All matches'}
+                heading={activeNav === 'new' ? 'Fresh this season' : activeNav === 'mylist' ? 'Saved for later' : 'All matches'}
                 items={filteredCatalog}
                 layout="grid"
                 onOpenDetail={openDetailFn}
@@ -345,8 +361,7 @@ export const AfterHoursHome = ({
             <>
               {continueWatching.length > 0 && (
                 <MediaRail
-                  heading="Continue Watching"
-                  eyebrow={activeProfile ? `For ${activeProfile.name}` : undefined}
+                  heading={`Continue Watching${activeProfile ? ` for ${activeProfile.name}` : ''}`}
                   items={continueWatching}
                   variant="continue"
                   onOpenDetail={openDetailFn}
@@ -355,82 +370,74 @@ export const AfterHoursHome = ({
               )}
 
               <MediaRail
+                heading="Trending Now"
+                items={topRanked}
+                onOpenDetail={openDetailFn}
+                onToggleWatchlist={handleToggleWatchlist}
+              />
+
+              <MediaRail
+                heading="AfterHours Originals"
+                items={originalsList}
+                variant="landscape"
+                onOpenDetail={openDetailFn}
+                onToggleWatchlist={handleToggleWatchlist}
+              />
+
+              <MediaRail
                 heading="Top 10 Today"
-                eyebrow="Trending"
                 items={topRanked.slice(0, 10)}
                 variant="ranked"
                 onOpenDetail={openDetailFn}
                 onToggleWatchlist={handleToggleWatchlist}
               />
 
+              <section aria-label="Browse by genre" className="space-y-3.5">
+                <h2 className="px-4 text-[19px] font-bold tracking-tight text-white sm:px-6 sm:text-[22px] lg:px-12">
+                  Browse by Genre
+                </h2>
+                {genreChips}
+              </section>
+
               <MediaRail
                 heading="Watch in Your Language"
-                eyebrow="Multi-audio"
-                subtitle="Switch between English, Español, Français and हिन्दी without missing a frame"
+                subtitle="English, Español, Français and हिन्दी audio"
                 items={multiAudioList}
-                onOpenDetail={openDetailFn}
-                onToggleWatchlist={handleToggleWatchlist}
-              />
-
-              <Reveal>
-                <section aria-label="Why AfterHours" className="px-4 sm:px-6 lg:px-12">
-                  <div className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-ink-900 p-6 md:p-10">
-                    <Aurora />
-                    <div className="relative grid gap-8 lg:grid-cols-[1.1fr_2fr] lg:items-center">
-                      <div>
-                        <p className="font-mono text-[11px] tracking-[0.22em] text-gold-400 uppercase">
-                          The AfterHours difference
-                        </p>
-                        <h2 className="font-display mt-3 text-3xl leading-tight font-semibold text-white md:text-5xl">
-                          Cinema-grade streaming, <span className="gradient-text">built to feel effortless.</span>
-                        </h2>
-                        <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-400">
-                          Every title adapts to your connection, speaks your language and lets you scrub with
-                          real frame previews.
-                        </p>
-                      </div>
-                      <div className="grid gap-3 sm:grid-cols-2">
-                        {[
-                          { icon: Gauge, title: 'Adaptive 1080p', body: 'HLS bitrate ladder switches quality instantly as your network changes.' },
-                          { icon: AudioLines, title: '4 audio languages', body: 'Swap dubs mid-scene. Playback never restarts.' },
-                          { icon: Captions, title: 'Smart captions', body: 'WebVTT subtitles in three sizes, toggled with a single key.' },
-                          { icon: Film, title: 'Frame previews', body: 'Hover the timeline to see the exact frame before you jump.' },
-                        ].map((f) => (
-                          <SpotlightCard key={f.title} className="p-5">
-                            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold-500/25 bg-gold-500/10 text-gold-300">
-                              <f.icon className="h-5 w-5" />
-                            </span>
-                            <h3 className="mt-4 text-[15px] font-semibold text-white">{f.title}</h3>
-                            <p className="mt-1 text-[13px] leading-relaxed text-zinc-400">{f.body}</p>
-                          </SpotlightCard>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </section>
-              </Reveal>
-
-              <MediaRail
-                heading="Original Series"
-                eyebrow="Only on AfterHours"
-                items={seriesList}
+                variant="landscape"
                 onOpenDetail={openDetailFn}
                 onToggleWatchlist={handleToggleWatchlist}
               />
 
               <MediaRail
-                heading="Feature Films"
+                heading="Blockbuster Films"
                 items={moviesList}
                 onOpenDetail={openDetailFn}
                 onToggleWatchlist={handleToggleWatchlist}
               />
+
+              <MediaRail
+                heading="Family & Feel-Good"
+                items={familyList}
+                variant="landscape"
+                onOpenDetail={openDetailFn}
+                onToggleWatchlist={handleToggleWatchlist}
+              />
+
+              {seriesList.length > 0 && (
+                <MediaRail
+                  heading="Bingeworthy Series"
+                  items={seriesList}
+                  onOpenDetail={openDetailFn}
+                  onToggleWatchlist={handleToggleWatchlist}
+                />
+              )}
             </>
           )}
 
           {filteredCatalog.length === 0 && (
             <div className="px-4 sm:px-6 lg:px-12">
-              <div className="flex flex-col items-center rounded-3xl border border-dashed border-white/10 bg-white/[0.02] px-6 py-20 text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.05] text-zinc-400">
+              <div className="flex flex-col items-center rounded-xl border border-dashed border-white/10 bg-white/[0.02] px-6 py-20 text-center">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/[0.05] text-zinc-400">
                   <SearchX className="h-6 w-6" />
                 </span>
                 <p className="mt-5 text-lg font-semibold text-white">
@@ -438,8 +445,8 @@ export const AfterHoursHome = ({
                 </p>
                 <p className="mt-1.5 max-w-sm text-sm text-zinc-400">
                   {activeNav === 'mylist' && !searchQuery
-                    ? 'Tap the + on any title to save it here for later.'
-                    : 'Try another genre, clear your search, or switch to a different profile.'}
+                    ? 'Tap + on any title to save it here for later.'
+                    : 'Try another genre, clear your search, or switch profiles.'}
                 </p>
                 <button
                   type="button"
@@ -448,7 +455,7 @@ export const AfterHoursHome = ({
                     setSelectedGenre('All')
                     setActiveNav('home')
                   }}
-                  className="mt-6 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-gold-300"
+                  className="btn-brand mt-6 rounded-md px-5 py-2.5 text-sm font-semibold"
                 >
                   Browse everything
                 </button>
@@ -457,26 +464,26 @@ export const AfterHoursHome = ({
           )}
         </main>
 
-        <footer className="border-t border-white/[0.06]">
-          <div className="mx-auto flex max-w-[1600px] flex-col gap-6 px-4 py-10 text-sm text-zinc-500 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-12">
-            <div>
-              <p className="text-base font-semibold text-white">
-                After<span className="shiny-text">Hours</span>
-              </p>
-              <p className="mt-1 text-[13px]">Curated cinema, streamed beautifully.</p>
+        <footer className="mx-auto max-w-[1600px] px-4 pb-10 sm:px-6 lg:px-12">
+          <div className="flex flex-col gap-6 border-t border-white/[0.08] pt-8 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-center gap-4">
+              <BrandLogo />
             </div>
-            <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
+            <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-zinc-400">
               <button type="button" onClick={() => setSubscriptionOpen(true)} className="transition hover:text-white">
                 Plans
               </button>
               <Link href="/studio" className="transition hover:text-white">
-                Studio analytics
+                Studio
               </Link>
+              <button type="button" onClick={() => setActiveNav('new')} className="transition hover:text-white">
+                New & Popular
+              </button>
               <span className="hidden text-zinc-600 md:inline">
-                Shortcuts: <kbd className="font-mono">/</kbd> search · <kbd className="font-mono">Space</kbd> play
+                Press <kbd className="rounded border border-white/10 px-1 font-mono text-[11px]">/</kbd> to search
               </span>
             </nav>
-            <p className="text-[12px] text-zinc-600">© {new Date().getFullYear()} AfterHours</p>
+            <p className="text-[12px] text-zinc-500">© {new Date().getFullYear()} AfterHours. All rights reserved.</p>
           </div>
         </footer>
       </div>

@@ -73,14 +73,21 @@ export interface AdminConsoleProps {
 type AdminTab = 'catalog' | 'users' | 'streams'
 
 const POSTER_CHOICES = [
-  { label: 'Meridian Poster', url: '/posters/meridian-poster.jpg' },
-  { label: 'Citadel Echo', url: '/posters/citadel-echo.jpg' },
-  { label: 'Amber Horizon', url: '/posters/amber-horizon.jpg' },
-  { label: 'Obsidian Protocol', url: '/posters/obsidian-protocol.jpg' },
-  { label: 'Neon Solstice', url: '/posters/neon-solstice.jpg' },
-  { label: 'Meadow Drift', url: '/posters/meadow-drift.jpg' },
-  { label: 'Velvet Orbit', url: '/posters/velvet-orbit.jpg' },
-  { label: 'Starlight Vale', url: '/posters/starlight-vale.jpg' },
+  { label: 'Midnight Meridian', url: '/art/midnight-meridian-poster.jpg' },
+  { label: 'Ironclad Dawn', url: '/art/ironclad-dawn-poster.jpg' },
+  { label: 'Obsidian Protocol', url: '/art/obsidian-protocol-poster.jpg' },
+  { label: 'Night Shift', url: '/art/night-shift-poster.jpg' },
+  { label: 'Neon Solstice', url: '/art/neon-solstice-poster.jpg' },
+  { label: 'Citadel of Ash', url: '/art/citadel-of-ash-poster.jpg' },
+  { label: 'Amber Horizon', url: '/art/amber-horizon-poster.jpg' },
+  { label: 'Velvet Orbit', url: '/art/velvet-orbit-poster.jpg' },
+  { label: 'Wild Tide', url: '/art/wild-tide-poster.jpg' },
+  { label: 'Red Planet Diaries', url: '/art/red-planet-diaries-poster.jpg' },
+  { label: 'The Last Lighthouse', url: '/art/the-last-lighthouse-poster.jpg' },
+  { label: 'Meadow Drift', url: '/art/meadow-drift-poster.jpg' },
+  { label: 'Starlight Vale', url: '/art/starlight-vale-poster.jpg' },
+  { label: 'Chroma Run', url: '/art/chroma-run-poster.jpg' },
+  { label: 'Paper Moon Café', url: '/art/paper-moon-cafe-poster.jpg' },
 ]
 
 export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
@@ -105,7 +112,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
   const [director, setDirector] = useState<string>('')
   const [castInput, setCastInput] = useState<string>('Elena Vance, Marcus Thorne')
   const [genresInput, setGenresInput] = useState<string>('Drama, Mystery')
-  const [posterUrl, setPosterUrl] = useState<string>('/posters/citadel-echo.jpg')
+  const [posterUrl, setPosterUrl] = useState<string>('/art/ironclad-dawn-poster.jpg')
   const [streamPreset, setStreamPreset] = useState<'sintel-afterhours' | 'bunny-cosmos'>(
     'sintel-afterhours',
   )
@@ -236,7 +243,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
         cast: cleanCast.length > 0 ? cleanCast : ['AfterHours Ensemble'],
         genres: cleanGenres.length > 0 ? cleanGenres : ['Drama'],
         posterUrl,
-        backdropUrl: posterUrl,
+        backdropUrl: posterUrl.replace('-poster.jpg', '-backdrop.jpg'),
         isFeatured,
         streamPreset,
       }),
@@ -279,7 +286,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
 
           <div className="flex items-center gap-4">
             {statusMessage && (
-              <span className="rounded bg-white/10 px-2.5 py-1 text-xs text-gold-500">
+              <span className="rounded bg-white/10 px-2.5 py-1 text-xs text-brand-500">
                 {statusMessage}
               </span>
             )}
@@ -334,13 +341,13 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Filter titles by name, slug, genre..."
-                    className="w-full rounded-md border border-white/10 bg-[#111114] py-1.5 pr-3 pl-8 text-xs text-white placeholder:text-zinc-500 focus:border-gold-500 focus:outline-none"
+                    className="w-full rounded-md border border-white/10 bg-[#111114] py-1.5 pr-3 pl-8 text-xs text-white placeholder:text-zinc-500 focus:border-brand-500 focus:outline-none"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={() => setCreateOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-gold-500 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-gold-400"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-brand-500 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-brand-400"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add Title</span>
@@ -373,7 +380,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                             <div className="min-w-0">
                               <Link
                                 href={`/watch/${item.slug}`}
-                                className="block truncate font-medium text-white hover:text-gold-500"
+                                className="block truncate font-medium text-white hover:text-brand-500"
                               >
                                 {item.name}
                               </Link>
@@ -431,7 +438,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                             aria-label={`Feature ${item.name}`}
                             className={`rounded p-1.5 transition ${
                               item.isFeatured
-                                ? 'text-gold-500'
+                                ? 'text-brand-500'
                                 : 'text-zinc-600 hover:text-zinc-300'
                             }`}
                           >
@@ -535,7 +542,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                       <td className="px-4 py-3">
                         <Link
                           href={`/watch/${s.titleSlug}`}
-                          className="font-medium text-white hover:text-gold-500"
+                          className="font-medium text-white hover:text-brand-500"
                         >
                           {s.name}
                         </Link>
@@ -758,7 +765,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                     type="checkbox"
                     checked={isFeatured}
                     onChange={(e) => setIsFeatured(e.target.checked)}
-                    className="accent-gold-500"
+                    className="accent-brand-500"
                   />
                   <span>Set as Hero Spotlight</span>
                 </label>
@@ -776,7 +783,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-md bg-gold-500 px-4 py-2 font-semibold text-zinc-950 hover:bg-gold-400"
+                  className="rounded-md bg-brand-500 px-4 py-2 font-semibold text-zinc-950 hover:bg-brand-400"
                 >
                   Publish Title
                 </button>

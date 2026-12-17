@@ -124,8 +124,8 @@ export const StudioDashboard = () => {
               <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
               Storefront
             </Link>
-            <p className="mt-6 font-mono text-[11px] tracking-[0.22em] text-gold-400 uppercase">Studio</p>
-            <h1 className="font-display mt-1 text-4xl font-semibold tracking-tight text-white md:text-5xl">
+            <p className="mt-6 font-mono text-[11px] tracking-[0.22em] text-brand-400 uppercase">Studio</p>
+            <h1 className="font-display mt-1 text-5xl text-white md:text-7xl">
               Quality of Experience
             </h1>
             <p className="mt-2 max-w-xl text-sm text-zinc-400">
@@ -137,7 +137,7 @@ export const StudioDashboard = () => {
             type="button"
             onClick={() => void loadAnalytics()}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-ink-950 transition hover:bg-gold-300 disabled:opacity-60"
+            className="btn-brand inline-flex items-center gap-2 rounded-md px-4 py-2 text-[13px] font-semibold transition disabled:opacity-60"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -167,7 +167,7 @@ export const StudioDashboard = () => {
                   <SpotlightCard className="h-full rounded-3xl p-5">
                     <div className="flex items-center justify-between">
                       <p className="text-[12px] text-zinc-400">{k.label}</p>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/[0.05] text-gold-300">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/[0.05] text-brand-300">
                         <k.icon className="h-4 w-4" />
                       </span>
                     </div>
@@ -202,7 +202,7 @@ export const StudioDashboard = () => {
                             </div>
                             <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/[0.06]">
                               <div
-                                className="h-full rounded-full bg-gradient-to-r from-gold-600 to-gold-300 transition-[width] duration-1000 ease-cinema"
+                                className="h-full rounded-full bg-gradient-to-r from-brand-600 to-brand-300 transition-[width] duration-1000 ease-cinema"
                                 style={{ width: `${pct}%` }}
                               />
                             </div>

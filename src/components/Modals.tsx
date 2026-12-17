@@ -28,7 +28,7 @@ import type {
 } from '@/types/ott'
 
 const inputCls =
-  'mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 transition focus:border-gold-500/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-gold-500/10 focus:outline-none'
+  'mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 transition focus:border-brand-500/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-brand-500/10 focus:outline-none'
 
 const labelCls = 'text-[12px] font-medium text-zinc-300'
 
@@ -69,19 +69,19 @@ export const TitleDetailModal = ({
               {title.type === 'SERIES' ? 'Series' : 'Film'}
             </span>
             {title.requiredTier !== 'FREE' && (
-              <span className="rounded-full border border-gold-500/40 bg-gold-500/15 px-2.5 py-0.5 font-mono tracking-wider text-gold-300 backdrop-blur">
+              <span className="rounded-full border border-brand-500/40 bg-brand-500/15 px-2.5 py-0.5 font-mono tracking-wider text-brand-300 backdrop-blur">
                 {title.requiredTier}
               </span>
             )}
           </div>
           <h2
             id="detail-title"
-            className="font-display mt-2 text-3xl leading-none font-semibold text-white drop-shadow-xl sm:text-5xl"
+            className="font-display mt-2 text-5xl leading-[0.9] text-white drop-shadow-xl sm:text-7xl"
           >
             {title.name}
           </h2>
           {title.tagline && (
-            <p className="font-display mt-2 text-base text-gold-300/90 italic sm:text-lg">{title.tagline}</p>
+            <p className="mt-2 text-base text-zinc-200 sm:text-lg">{title.tagline}</p>
           )}
         </div>
       </div>
@@ -90,7 +90,7 @@ export const TitleDetailModal = ({
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href={`/watch/${title.slug}`}
-            className="inline-flex items-center gap-2 rounded-full bg-white py-2.5 pr-6 pl-4 text-sm font-semibold text-ink-950 shadow-[0_10px_30px_-10px_rgba(255,255,255,0.6)] transition hover:-translate-y-px hover:bg-gold-300"
+            className="btn-brand inline-flex items-center gap-2 rounded-md py-2.5 pr-6 pl-5 text-sm font-semibold transition hover:-translate-y-px"
           >
             <Play className="h-4 w-4 fill-current" />
             {resumable ? 'Resume' : 'Play'}
@@ -101,7 +101,7 @@ export const TitleDetailModal = ({
             aria-pressed={title.inWatchlist}
             className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition ${
               title.inWatchlist
-                ? 'border-gold-500/50 bg-gold-500/10 text-gold-300'
+                ? 'border-brand-500/50 bg-brand-500/10 text-brand-300'
                 : 'border-white/15 bg-white/[0.04] text-white hover:border-white/35'
             }`}
           >
@@ -219,7 +219,7 @@ export const TitleDetailModal = ({
                       href={`/watch/${title.slug}?video=${encodeURIComponent(ep.slug)}`}
                       className="group flex items-center gap-4 rounded-2xl border border-transparent p-2.5 transition hover:border-white/10 hover:bg-white/[0.04]"
                     >
-                      <span className="hidden w-6 shrink-0 text-center font-display text-2xl text-zinc-500 group-hover:text-gold-400 sm:block">
+                      <span className="hidden w-6 shrink-0 text-center font-display text-2xl text-zinc-500 group-hover:text-brand-400 sm:block">
                         {ep.episodeNumber ?? i + 1}
                       </span>
                       <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-xl bg-ink-800 sm:w-40">
@@ -236,7 +236,7 @@ export const TitleDetailModal = ({
                         </span>
                         {pct > 0 && (
                           <span className="absolute inset-x-0 bottom-0 h-1 bg-white/20">
-                            <span className="block h-full bg-gold-400" style={{ width: `${pct}%` }} />
+                            <span className="block h-full bg-brand-400" style={{ width: `${pct}%` }} />
                           </span>
                         )}
                       </div>
@@ -319,18 +319,18 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
       <div className="grid md:grid-cols-[1fr_1.1fr]">
         {/* Art panel */}
         <div className="relative hidden min-h-[560px] overflow-hidden md:block">
-          <img src="/posters/meridian-hero.jpg" alt="" className="animate-ken-burns absolute inset-0 h-full w-full object-cover" />
+          <img src="/art/ironclad-dawn-backdrop.jpg" alt="" className="animate-ken-burns absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-ink-950/10" />
           <div className="absolute inset-x-8 bottom-8">
-            <p className="font-mono text-[10px] tracking-[0.22em] text-gold-400 uppercase">AfterHours</p>
-            <p className="font-display mt-2 text-3xl leading-tight font-semibold text-white">
+            <p className="font-mono text-[10px] tracking-[0.22em] text-brand-400 uppercase">AfterHours</p>
+            <p className="font-display mt-2 text-5xl leading-none text-white">
               Your seat is waiting.
             </p>
             <ul className="mt-5 space-y-2 text-[13px] text-zinc-300">
               {['Profiles for the whole household', 'Pick up exactly where you left off', 'Watch in 4 languages'].map(
                 (t) => (
                   <li key={t} className="flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 text-gold-400" /> {t}
+                    <Check className="h-3.5 w-3.5 text-brand-400" /> {t}
                   </li>
                 ),
               )}
@@ -360,12 +360,12 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
                   setMode('login')
                   void submitCredentials('demo@afterhours.tv', 'AfterHours!2026', 'login')
                 }}
-                className="group relative overflow-hidden rounded-2xl border border-gold-500/35 bg-gradient-to-br from-gold-500/20 to-gold-500/5 p-3 text-left transition hover:border-gold-400/70 disabled:opacity-60"
+                className="group relative overflow-hidden rounded-2xl border border-brand-500/35 bg-gradient-to-br from-brand-500/20 to-brand-500/5 p-3 text-left transition hover:border-brand-400/70 disabled:opacity-60"
               >
-                <Crown className="h-4 w-4 text-gold-300" />
+                <Crown className="h-4 w-4 text-brand-300" />
                 <p className="mt-2 text-[13px] font-semibold text-white">Cinema demo</p>
-                <p className="text-[11px] text-gold-200/70">All access · 3 profiles</p>
-                <ArrowRight className="absolute top-3 right-3 h-4 w-4 -translate-x-1 text-gold-300 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
+                <p className="text-[11px] text-brand-200/70">All access · 3 profiles</p>
+                <ArrowRight className="absolute top-3 right-3 h-4 w-4 -translate-x-1 text-brand-300 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
               </button>
               <button
                 type="button"
@@ -461,7 +461,7 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3 text-sm font-semibold text-ink-950 transition hover:bg-gold-300 disabled:opacity-60"
+              className="btn-brand flex w-full items-center justify-center gap-2 rounded-md py-3 text-sm font-semibold transition disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               {submitting ? 'Signing in…' : mode === 'login' ? 'Sign in' : 'Create account'}
@@ -476,7 +476,7 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
                 setError(null)
                 setMode((m) => (m === 'login' ? 'register' : 'login'))
               }}
-              className="font-medium text-gold-400 hover:text-gold-300"
+              className="font-medium text-brand-400 hover:text-brand-300"
             >
               {mode === 'login' ? 'Create an account' : 'Sign in'}
             </button>
@@ -648,7 +648,7 @@ export const CreateProfileModal = ({ open, onClose, onCreated }: CreateProfileMo
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3 text-sm font-semibold text-ink-950 transition hover:bg-gold-300 disabled:opacity-60"
+            className="btn-brand flex w-full items-center justify-center gap-2 rounded-md py-3 text-sm font-semibold transition disabled:opacity-60"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
             Create profile
@@ -740,12 +740,12 @@ export const SubscriptionModal = ({
     <ModalShell open onClose={onClose} labelledBy="plans-title" className="max-w-4xl">
       <ModalClose onClose={onClose} />
       <div className="relative overflow-hidden p-6 sm:p-10">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[36rem] -translate-x-1/2 rounded-full bg-gold-500/15 blur-[100px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[36rem] -translate-x-1/2 rounded-full bg-brand-500/15 blur-[100px]" />
         <div className="relative text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/30 bg-gold-500/10 px-3 py-1 text-[11px] font-medium tracking-wider text-gold-300 uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-[11px] font-medium tracking-wider text-brand-300 uppercase">
             <Crown className="h-3.5 w-3.5" /> Membership
           </span>
-          <h2 id="plans-title" className="font-display mt-4 text-3xl font-semibold text-white sm:text-4xl">
+          <h2 id="plans-title" className="font-display mt-4 text-5xl text-white sm:text-6xl">
             Choose how you watch
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
@@ -761,12 +761,12 @@ export const SubscriptionModal = ({
                 key={tier.id}
                 className={`relative flex flex-col rounded-3xl border p-6 transition duration-500 ease-cinema hover:-translate-y-1 ${
                   tier.highlight
-                    ? 'border-gold-500/50 bg-gradient-to-b from-gold-500/[0.12] to-transparent shadow-[0_30px_80px_-30px_rgba(217,169,78,0.5)]'
+                    ? 'border-brand-500/50 bg-gradient-to-b from-brand-500/[0.12] to-transparent shadow-[0_30px_80px_-30px_rgba(255,106,26,0.5)]'
                     : 'border-white/10 bg-white/[0.02]'
                 }`}
               >
                 {tier.highlight && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gold-400 px-3 py-0.5 text-[10px] font-bold tracking-wider text-ink-950 uppercase">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-500 px-3 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">
                     Most popular
                   </span>
                 )}
@@ -779,7 +779,7 @@ export const SubscriptionModal = ({
                 <ul className="mt-5 flex-1 space-y-2.5 text-[13px] text-zinc-300">
                   {tier.perks.map((perk) => (
                     <li key={perk} className="flex items-start gap-2">
-                      <Check className={`mt-0.5 h-4 w-4 shrink-0 ${tier.highlight ? 'text-gold-400' : 'text-zinc-500'}`} />
+                      <Check className={`mt-0.5 h-4 w-4 shrink-0 ${tier.highlight ? 'text-brand-400' : 'text-zinc-500'}`} />
                       {perk}
                     </li>
                   ))}
@@ -792,7 +792,7 @@ export const SubscriptionModal = ({
                     active
                       ? 'cursor-default border border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
                       : tier.highlight
-                        ? 'bg-gold-400 text-ink-950 hover:bg-gold-300'
+                        ? 'btn-brand'
                         : 'bg-white/[0.08] text-white hover:bg-white/[0.14]'
                   } disabled:opacity-100`}
                 >
