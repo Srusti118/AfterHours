@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Geist, Geist_Mono } from 'next/font/google'
 import type { ReactNode } from 'react'
 import './globals.css'
@@ -19,6 +19,11 @@ const cormorant = Cormorant_Garamond({
   weight: ['500', '600', '700'],
 })
 
+export const viewport: Viewport = {
+  themeColor: '#050507',
+  colorScheme: 'dark',
+}
+
 export const metadata: Metadata = {
   title: 'AfterHours — Curated Cinema & Streaming',
   description:
@@ -35,7 +40,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full dark antialiased`}
     >
-      <body className="min-h-full bg-[#09090b] text-zinc-100 selection:bg-[#d9a94e]/30 selection:text-white">
+      <body className="min-h-full bg-ink-950 text-zinc-100">
         {children}
       </body>
     </html>

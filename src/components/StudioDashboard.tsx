@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { ArrowLeft, RefreshCw } from 'lucide-react'
+import { Activity, ArrowLeft, Clock, Film, Gauge, RefreshCw, Users } from 'lucide-react'
+import { Aurora, CountUp, Reveal, SpotlightCard } from '@/components/ui/effects'
 
 interface AnalyticsPayload {
   catalogStats: {
@@ -65,123 +66,221 @@ export const StudioDashboard = () => {
     }
   }, [])
 
+  const totalLangSessions = data
+    ? Object.values(data.languageCounts).reduce((sum, n) => sum + n, 0)
+    : 0
+  const maxTtff = data ? Math.max(1, ...data.recentSessions.map((s) => s.ttffMs ?? 0)) : 1
+
+  const kpis = data
+    ? [
+        {
+          label: 'Catalog',
+          value: data.catalogStats.titleCount,
+          suffix: '',
+          note: `${data.catalogStats.assetCount} stream assets`,
+          icon: Film,
+          tone: 'text-white',
+        },
+        {
+          label: 'Avg time to first frame',
+          value: data.catalogStats.avgTtffMs,
+          suffix: ' ms',
+          note: data.catalogStats.avgTtffMs < 1000 ? 'Healthy startup' : 'Investigate startup',
+          icon: Gauge,
+          tone: data.catalogStats.avgTtffMs < 1000 ? 'text-emerald-400' : 'text-amber-300',
+        },
+        {
+          label: 'Watch time',
+          value: data.catalogStats.totalWatchSeconds,
+          suffix: 's',
+          note: `${data.catalogStats.sessionCount} sessions`,
+          icon: Clock,
+          tone: 'text-white',
+        },
+        {
+          label: 'Rebuffers',
+          value: data.catalogStats.totalRebuffers,
+          suffix: '',
+          note: 'Across all sessions',
+          icon: Activity,
+          tone: data.catalogStats.totalRebuffers === 0 ? 'text-emerald-400' : 'text-rose-300',
+        },
+      ]
+    : []
+
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100">
-      <div className="mx-auto max-w-7xl space-y-8 px-6 py-7 md:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+    <div className="relative min-h-screen overflow-hidden bg-ink-950 text-zinc-100">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px]">
+        <Aurora />
+      </div>
+
+      <div className="relative mx-auto max-w-[1400px] space-y-8 px-4 py-8 sm:px-6 lg:px-10">
+        <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs text-zinc-400 transition hover:text-white"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 py-1.5 pr-3.5 pl-2.5 text-[12px] text-zinc-300 backdrop-blur-md transition hover:border-white/25 hover:text-white"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Storefront</span>
+              <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+              Storefront
             </Link>
-            <h1 className="mt-2 text-xl font-semibold tracking-tight text-white">
-              QoE Telemetry Studio
+            <p className="mt-6 font-mono text-[11px] tracking-[0.22em] text-gold-400 uppercase">Studio</p>
+            <h1 className="font-display mt-1 text-4xl font-semibold tracking-tight text-white md:text-5xl">
+              Quality of Experience
             </h1>
-            <p className="mt-0.5 text-xs text-zinc-500">
-              Time-to-First-Frame, rebuffer counts, ABR bitrates, and language selection metrics.
+            <p className="mt-2 max-w-xl text-sm text-zinc-400">
+              Startup time, rebuffering, adaptive bitrate and language choices from real playback sessions.
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => void loadAnalytics()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-white/10 px-3.5 py-2 text-xs font-medium text-zinc-200 transition hover:border-white/25"
+            disabled={loading}
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-ink-950 transition hover:bg-gold-300 disabled:opacity-60"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>Refresh</span>
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            Refresh
           </button>
-        </div>
+        </header>
+
+        {!data && loading && (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="skeleton h-36 rounded-3xl" />
+            ))}
+            <div className="skeleton h-72 rounded-3xl sm:col-span-2 lg:col-span-4" />
+          </div>
+        )}
+
+        {!data && !loading && (
+          <div className="rounded-3xl border border-dashed border-white/10 p-12 text-center text-sm text-zinc-400">
+            Analytics are unavailable right now. Try refreshing.
+          </div>
+        )}
 
         {data && (
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-lg border border-white/[0.08] bg-[#0e0e12] p-5">
-                <p className="text-xs text-zinc-500">Catalog / Streams</p>
-                <p className="mt-2 font-mono text-2xl font-semibold text-white">
-                  {data.catalogStats.titleCount}{' '}
-                  <span className="text-xs font-normal text-zinc-500">
-                    / {data.catalogStats.assetCount} assets
-                  </span>
-                </p>
-              </div>
-
-              <div className="rounded-lg border border-white/[0.08] bg-[#0e0e12] p-5">
-                <p className="text-xs text-zinc-500">Avg TTFF</p>
-                <p className="mt-2 font-mono text-2xl font-semibold text-emerald-400">
-                  {data.catalogStats.avgTtffMs} ms
-                </p>
-              </div>
-
-              <div className="rounded-lg border border-white/[0.08] bg-[#0e0e12] p-5">
-                <p className="text-xs text-zinc-500">Watch Time</p>
-                <p className="mt-2 font-mono text-2xl font-semibold text-white">
-                  {data.catalogStats.totalWatchSeconds}s
-                </p>
-              </div>
-
-              <div className="rounded-lg border border-white/[0.08] bg-[#0e0e12] p-5">
-                <p className="text-xs text-zinc-500">Rebuffers ({data.catalogStats.sessionCount} sessions)</p>
-                <p className="mt-2 font-mono text-2xl font-semibold text-white">
-                  {data.catalogStats.totalRebuffers}
-                </p>
-              </div>
+              {kpis.map((k, i) => (
+                <Reveal key={k.label} delayMs={i * 70}>
+                  <SpotlightCard className="h-full rounded-3xl p-5">
+                    <div className="flex items-center justify-between">
+                      <p className="text-[12px] text-zinc-400">{k.label}</p>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/[0.05] text-gold-300">
+                        <k.icon className="h-4 w-4" />
+                      </span>
+                    </div>
+                    <p className={`mt-4 text-3xl font-semibold tracking-tight md:text-4xl ${k.tone}`}>
+                      <CountUp to={k.value} suffix={k.suffix} />
+                    </p>
+                    <p className="mt-1 text-[12px] text-zinc-500">{k.note}</p>
+                  </SpotlightCard>
+                </Reveal>
+              ))}
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-3">
-              <div className="rounded-lg border border-white/[0.08] bg-[#0e0e12] p-5">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  Audio Track Usage
-                </h2>
-                <div className="mt-4 space-y-2.5">
-                  {Object.entries(data.languageCounts).map(([lang, count]) => (
-                    <div key={lang} className="flex items-center justify-between text-xs">
-                      <span className="font-mono uppercase text-zinc-200">{lang}</span>
-                      <span className="font-mono text-zinc-400">{count} sessions</span>
-                    </div>
-                  ))}
+            <div className="grid gap-4 lg:grid-cols-3">
+              <Reveal>
+                <div className="glass h-full rounded-3xl p-5">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-[15px] font-semibold text-white">Audio language mix</h2>
+                    <Users className="h-4 w-4 text-zinc-500" />
+                  </div>
+                  <div className="mt-5 space-y-4">
+                    {Object.entries(data.languageCounts)
+                      .sort((a, b) => b[1] - a[1])
+                      .map(([lang, count]) => {
+                        const pct = totalLangSessions > 0 ? Math.round((count / totalLangSessions) * 100) : 0
+                        return (
+                          <div key={lang}>
+                            <div className="flex items-center justify-between text-[13px]">
+                              <span className="font-mono font-semibold text-zinc-100 uppercase">{lang}</span>
+                              <span className="text-zinc-400">
+                                {count} · {pct}%
+                              </span>
+                            </div>
+                            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/[0.06]">
+                              <div
+                                className="h-full rounded-full bg-gradient-to-r from-gold-600 to-gold-300 transition-[width] duration-1000 ease-cinema"
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                          </div>
+                        )
+                      })}
+                    {Object.keys(data.languageCounts).length === 0 && (
+                      <p className="text-[13px] text-zinc-500">No sessions recorded yet.</p>
+                    )}
+                  </div>
                 </div>
-              </div>
+              </Reveal>
 
-              <div className="overflow-hidden rounded-lg border border-white/[0.08] bg-[#0e0e12] p-5 lg:col-span-2">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  Recent Sessions
-                </h2>
-                <div className="mt-4 overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="border-b border-white/[0.08] text-zinc-500">
-                      <tr>
-                        <th className="pb-2 font-medium">Stream</th>
-                        <th className="pb-2 font-medium">TTFF</th>
-                        <th className="pb-2 font-medium">Bitrate</th>
-                        <th className="pb-2 font-medium">Audio / CC</th>
-                        <th className="pb-2 font-medium">Speed</th>
-                        <th className="pb-2 font-medium">Watched</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/[0.05] text-zinc-300">
-                      {data.recentSessions.map((sess) => (
-                        <tr key={sess.id}>
-                          <td className="py-2.5 pr-3 font-medium text-white">{sess.videoName}</td>
-                          <td className="py-2.5 pr-3 font-mono text-emerald-400">
-                            {sess.ttffMs !== null ? `${sess.ttffMs}ms` : '—'}
-                          </td>
-                          <td className="py-2.5 pr-3 font-mono">
-                            {sess.avgBitrateKbps ? `${sess.avgBitrateKbps} kbps` : 'Auto'}
-                          </td>
-                          <td className="py-2.5 pr-3 font-mono uppercase">
-                            {sess.audioLang} / {sess.subtitleLang}
-                          </td>
-                          <td className="py-2.5 pr-3 font-mono">{sess.playbackRate}x</td>
-                          <td className="py-2.5 font-mono">{sess.watchedSeconds}s</td>
+              <Reveal className="lg:col-span-2" delayMs={80}>
+                <div className="glass h-full overflow-hidden rounded-3xl">
+                  <div className="flex items-center justify-between px-5 pt-5 pb-3">
+                    <h2 className="text-[15px] font-semibold text-white">Recent sessions</h2>
+                    <span className="text-[12px] text-zinc-500">{data.recentSessions.length} latest</span>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[640px] text-left text-[13px]">
+                      <thead className="text-[11px] tracking-wider text-zinc-500 uppercase">
+                        <tr className="border-y border-white/[0.06]">
+                          <th className="px-5 py-2.5 font-medium">Stream</th>
+                          <th className="px-3 py-2.5 font-medium">Startup</th>
+                          <th className="px-3 py-2.5 font-medium">Bitrate</th>
+                          <th className="px-3 py-2.5 font-medium">Audio / CC</th>
+                          <th className="px-3 py-2.5 font-medium">Speed</th>
+                          <th className="px-5 py-2.5 text-right font-medium">Watched</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-white/[0.04] text-zinc-300">
+                        {data.recentSessions.map((sess) => (
+                          <tr key={sess.id} className="transition hover:bg-white/[0.03]">
+                            <td className="max-w-[220px] truncate px-5 py-3 font-medium text-white">{sess.videoName}</td>
+                            <td className="px-3 py-3">
+                              {sess.ttffMs !== null ? (
+                                <div className="flex items-center gap-2">
+                                  <div className="h-1.5 w-14 overflow-hidden rounded-full bg-white/[0.06]">
+                                    <div
+                                      className={`h-full rounded-full ${sess.ttffMs < 1000 ? 'bg-emerald-400' : 'bg-amber-300'}`}
+                                      style={{ width: `${Math.max(6, (sess.ttffMs / maxTtff) * 100)}%` }}
+                                    />
+                                  </div>
+                                  <span className="font-mono text-[12px]">{sess.ttffMs}ms</span>
+                                </div>
+                              ) : (
+                                <span className="text-zinc-600">—</span>
+                              )}
+                            </td>
+                            <td className="px-3 py-3 font-mono text-[12px]">
+                              {sess.avgBitrateKbps ? `${sess.avgBitrateKbps} kbps` : 'Auto'}
+                            </td>
+                            <td className="px-3 py-3">
+                              <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] uppercase">
+                                {sess.audioLang}
+                              </span>
+                              <span className="mx-1 text-zinc-600">/</span>
+                              <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] uppercase">
+                                {sess.subtitleLang}
+                              </span>
+                            </td>
+                            <td className="px-3 py-3 font-mono text-[12px]">{sess.playbackRate}x</td>
+                            <td className="px-5 py-3 text-right font-mono text-[12px]">{sess.watchedSeconds}s</td>
+                          </tr>
+                        ))}
+                        {data.recentSessions.length === 0 && (
+                          <tr>
+                            <td colSpan={6} className="px-5 py-10 text-center text-zinc-500">
+                              Play something to see sessions appear here.
+                            </td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </>
         )}

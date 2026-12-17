@@ -260,8 +260,8 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
   }
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100">
-      <header className="border-b border-white/[0.08] bg-[#09090b]">
+    <div className="min-h-screen bg-ink-950 text-zinc-100">
+      <header className="border-b border-white/[0.08] bg-ink-950">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-4">
             <Link
@@ -279,7 +279,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
 
           <div className="flex items-center gap-4">
             {statusMessage && (
-              <span className="rounded bg-white/10 px-2.5 py-1 text-xs text-[#d9a94e]">
+              <span className="rounded bg-white/10 px-2.5 py-1 text-xs text-gold-500">
                 {statusMessage}
               </span>
             )}
@@ -334,20 +334,20 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Filter titles by name, slug, genre..."
-                    className="w-full rounded-md border border-white/10 bg-[#111114] py-1.5 pr-3 pl-8 text-xs text-white placeholder:text-zinc-500 focus:border-[#d9a94e] focus:outline-none"
+                    className="w-full rounded-md border border-white/10 bg-[#111114] py-1.5 pr-3 pl-8 text-xs text-white placeholder:text-zinc-500 focus:border-gold-500 focus:outline-none"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={() => setCreateOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#d9a94e] px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-[#e5ba65]"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-gold-500 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-gold-400"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add Title</span>
                 </button>
               </div>
 
-              <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#0e0e12]">
+              <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-ink-850">
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-white/[0.08] text-zinc-400">
                     <tr>
@@ -373,7 +373,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                             <div className="min-w-0">
                               <Link
                                 href={`/watch/${item.slug}`}
-                                className="block truncate font-medium text-white hover:text-[#d9a94e]"
+                                className="block truncate font-medium text-white hover:text-gold-500"
                               >
                                 {item.name}
                               </Link>
@@ -431,7 +431,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                             aria-label={`Feature ${item.name}`}
                             className={`rounded p-1.5 transition ${
                               item.isFeatured
-                                ? 'text-[#d9a94e]'
+                                ? 'text-gold-500'
                                 : 'text-zinc-600 hover:text-zinc-300'
                             }`}
                           >
@@ -462,7 +462,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
           )}
 
           {tab === 'users' && (
-            <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#0e0e12]">
+            <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-ink-850">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-white/[0.08] text-zinc-400">
                   <tr>
@@ -518,7 +518,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
           )}
 
           {tab === 'streams' && (
-            <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#0e0e12]">
+            <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-ink-850">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-white/[0.08] text-zinc-400">
                   <tr>
@@ -535,7 +535,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                       <td className="px-4 py-3">
                         <Link
                           href={`/watch/${s.titleSlug}`}
-                          className="font-medium text-white hover:text-[#d9a94e]"
+                          className="font-medium text-white hover:text-gold-500"
                         >
                           {s.name}
                         </Link>
@@ -574,7 +574,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
       {/* Add Title Modal */}
       {createOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg border border-white/10 bg-[#111115] p-6">
+          <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg border border-white/10 bg-ink-850 p-6">
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
@@ -602,7 +602,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                           .replace(/^-|-$/g, ''),
                       )
                     }}
-                    className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-3 py-2 text-white"
+                    className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-3 py-2 text-white"
                   />
                 </div>
                 <div>
@@ -613,7 +613,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                     pattern="^[a-z0-9-]+$"
                     value={slug}
                     onChange={(e) => setSlug(e.target.value)}
-                    className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-3 py-2 font-mono text-white"
+                    className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-3 py-2 font-mono text-white"
                   />
                 </div>
               </div>
@@ -625,7 +625,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                   required
                   value={tagline}
                   onChange={(e) => setTagline(e.target.value)}
-                  className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-3 py-2 text-white"
+                  className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-3 py-2 text-white"
                 />
               </div>
 
@@ -636,7 +636,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                   rows={3}
                   value={synopsis}
                   onChange={(e) => setSynopsis(e.target.value)}
-                  className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-3 py-2 text-white"
+                  className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-3 py-2 text-white"
                 />
               </div>
 
@@ -646,7 +646,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                   <select
                     value={type}
                     onChange={(e) => setType(e.target.value as TitleType)}
-                    className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-2 py-2 text-white"
+                    className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-2 py-2 text-white"
                   >
                     <option value="MOVIE">MOVIE</option>
                     <option value="SERIES">SERIES</option>
@@ -659,7 +659,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                     required
                     value={releaseYear}
                     onChange={(e) => setReleaseYear(Number(e.target.value))}
-                    className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-2 py-2 text-white"
+                    className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-2 py-2 text-white"
                   />
                 </div>
                 <div>
@@ -667,7 +667,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                   <select
                     value={maturityRating}
                     onChange={(e) => setMaturityRating(e.target.value as MaturityRating)}
-                    className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-2 py-2 text-white"
+                    className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-2 py-2 text-white"
                   >
                     <option value="G">G</option>
                     <option value="PG">PG</option>
@@ -680,7 +680,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                   <select
                     value={requiredTier}
                     onChange={(e) => setRequiredTier(e.target.value as SubscriptionTier)}
-                    className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-2 py-2 text-white"
+                    className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-2 py-2 text-white"
                   >
                     <option value="FREE">FREE</option>
                     <option value="PLUS">PLUS</option>
@@ -697,7 +697,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                     required
                     value={director}
                     onChange={(e) => setDirector(e.target.value)}
-                    className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-3 py-2 text-white"
+                    className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-3 py-2 text-white"
                   />
                 </div>
                 <div>
@@ -707,7 +707,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                     required
                     value={genresInput}
                     onChange={(e) => setGenresInput(e.target.value)}
-                    className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-3 py-2 text-white"
+                    className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-3 py-2 text-white"
                   />
                 </div>
               </div>
@@ -720,7 +720,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                     required
                     value={castInput}
                     onChange={(e) => setCastInput(e.target.value)}
-                    className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-3 py-2 text-white"
+                    className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-3 py-2 text-white"
                   />
                 </div>
                 <div>
@@ -728,7 +728,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                   <select
                     value={posterUrl}
                     onChange={(e) => setPosterUrl(e.target.value)}
-                    className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-2 py-2 text-white"
+                    className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-2 py-2 text-white"
                   >
                     {POSTER_CHOICES.map((p) => (
                       <option key={p.url} value={p.url}>
@@ -747,7 +747,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                     onChange={(e) =>
                       setStreamPreset(e.target.value as 'sintel-afterhours' | 'bunny-cosmos')
                     }
-                    className="mt-1 w-full rounded border border-white/10 bg-[#09090b] px-2 py-2 text-white"
+                    className="mt-1 w-full rounded border border-white/10 bg-ink-950 px-2 py-2 text-white"
                   >
                     <option value="sintel-afterhours">Flagship 1080p ABR (4 Lang + VTT)</option>
                     <option value="bunny-cosmos">720p ABR (English + VTT)</option>
@@ -758,7 +758,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                     type="checkbox"
                     checked={isFeatured}
                     onChange={(e) => setIsFeatured(e.target.checked)}
-                    className="accent-[#d9a94e]"
+                    className="accent-gold-500"
                   />
                   <span>Set as Hero Spotlight</span>
                 </label>
@@ -776,7 +776,7 @@ export const AdminConsole = ({ adminEmail }: AdminConsoleProps) => {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-md bg-[#d9a94e] px-4 py-2 font-semibold text-zinc-950 hover:bg-[#e5ba65]"
+                  className="rounded-md bg-gold-500 px-4 py-2 font-semibold text-zinc-950 hover:bg-gold-400"
                 >
                   Publish Title
                 </button>

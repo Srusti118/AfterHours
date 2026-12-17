@@ -37,8 +37,13 @@ export default function WatchPage(props: WatchPageProps) {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#07080d] text-sm text-slate-400">
-          Authorizing stream token...
+        <div className="min-h-screen bg-ink-950 px-3 pt-16 sm:px-6 lg:px-10" aria-busy="true">
+          <div className="relative mx-auto aspect-video max-w-[1400px] overflow-hidden rounded-2xl bg-black ring-1 ring-white/10">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
+              <div className="h-14 w-14 animate-spin rounded-full border-2 border-white/10 border-t-gold-400" />
+              <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">Securing your stream</p>
+            </div>
+          </div>
         </div>
       }
     >
