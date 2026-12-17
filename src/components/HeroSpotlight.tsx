@@ -45,7 +45,7 @@ export const HeroSpotlight = ({ titles, onOpenDetail, onToggleWatchlist }: HeroS
       aria-label="Featured titles"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="group/hero relative isolate h-[78svh] min-h-[560px] w-full overflow-hidden bg-ink-950 md:h-[86vh] md:max-h-[860px]"
+      className="group/hero relative isolate h-[82svh] min-h-[600px] w-full overflow-hidden bg-ink-950 md:h-[92vh] md:max-h-[1100px]"
     >
       {titles.map((t, i) => (
         <div
@@ -67,16 +67,16 @@ export const HeroSpotlight = ({ titles, onOpenDetail, onToggleWatchlist }: HeroS
       <div className="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/55 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-black/30" />
 
-      <div className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-end px-4 pt-24 pb-24 sm:px-6 md:pb-28 lg:px-12">
-        <div key={title.id} className="max-w-xl">
-          <p className="animate-fade-up text-[13px] font-medium text-zinc-300 md:text-[15px]">{eyebrow}</p>
+      <div className="relative z-10 mx-auto flex h-full max-w-[1920px] flex-col justify-end px-4 pt-24 pb-24 sm:px-6 md:pb-32 lg:px-14">
+        <div key={title.id} className="max-w-[min(46rem,60vw)] max-md:max-w-xl">
+          <p className="animate-fade-up text-[15px] font-medium text-zinc-200 md:text-[18px] lg:text-[20px]">{eyebrow}</p>
 
-          <h1 className="font-display mt-1.5 line-clamp-2 text-[3.4rem] leading-[0.88] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.7)] sm:text-7xl lg:text-[6.5rem]">
+          <h1 className="font-display mt-1.5 line-clamp-2 text-[3.8rem] leading-[0.88] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.7)] sm:text-8xl lg:text-[clamp(7rem,8.5vw,11rem)]">
             <BlurText text={title.name.toUpperCase()} delayMs={80} stepMs={90} />
           </h1>
 
           <div
-            className="animate-fade-up mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-zinc-300"
+            className="animate-fade-up mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-zinc-200 md:text-[17px] lg:text-[18px]"
             style={{ animationDelay: '220ms' }}
           >
             {title.genres.slice(0, 3).map((g, i) => (
@@ -87,12 +87,12 @@ export const HeroSpotlight = ({ titles, onOpenDetail, onToggleWatchlist }: HeroS
             ))}
             <span className="h-3.5 w-px bg-zinc-500" />
             <span className="flex items-center gap-1 font-semibold text-white">
-              <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+              <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
               {formatRating(title.matchScore)}
             </span>
             <span className="hidden items-center gap-2.5 sm:flex">
               <span className="h-3.5 w-px bg-zinc-500" />
-              <span className="rounded border border-white/30 px-1.5 text-[11px] font-semibold leading-5 text-zinc-100">
+              <span className="rounded border border-white/30 px-2 text-[13px] font-semibold leading-6 text-zinc-100">
                 {formatMaturityBadge(title.maturityRating)}
               </span>
               {formatRuntime(title.runtimeSeconds)}
@@ -100,27 +100,27 @@ export const HeroSpotlight = ({ titles, onOpenDetail, onToggleWatchlist }: HeroS
           </div>
 
           <p
-            className="animate-fade-up mt-3 line-clamp-2 max-w-lg text-[15px] leading-relaxed text-zinc-200 md:text-base"
+            className="animate-fade-up mt-4 line-clamp-2 max-w-2xl text-[16px] leading-relaxed text-zinc-200 md:text-[18px] lg:text-[20px]"
             style={{ animationDelay: '300ms' }}
           >
             {title.tagline ? `${title.tagline} ` : ''}
             <span className="text-zinc-400">{title.synopsis}</span>
           </p>
 
-          <div className="animate-fade-up mt-6 flex flex-wrap items-center gap-3" style={{ animationDelay: '380ms' }}>
+          <div className="animate-fade-up mt-8 flex flex-wrap items-center gap-3 lg:gap-4" style={{ animationDelay: '380ms' }}>
             <Link
               href={`/watch/${title.slug}`}
-              className="btn-brand inline-flex items-center gap-2.5 rounded-md px-6 py-3 text-[15px] font-semibold transition duration-300 hover:-translate-y-0.5"
+              className="btn-brand inline-flex items-center gap-3 rounded-lg px-7 py-3.5 text-[16px] font-semibold lg:px-9 lg:py-4 lg:text-[19px] transition duration-300 hover:-translate-y-0.5"
             >
-              <Play className="h-5 w-5 fill-current" />
+              <Play className="h-5 w-5 fill-current lg:h-6 lg:w-6" />
               {resumable ? 'Resume' : 'Play Now'}
             </Link>
             <button
               type="button"
               onClick={() => onOpenDetail(title)}
-              className="inline-flex items-center gap-2 rounded-md bg-zinc-500/40 px-5 py-3 text-[15px] font-semibold text-white backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:bg-zinc-500/55"
+              className="inline-flex items-center gap-2.5 rounded-lg bg-zinc-500/40 px-6 py-3.5 text-[16px] font-semibold lg:px-8 lg:py-4 lg:text-[19px] text-white backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:bg-zinc-500/55"
             >
-              <Info className="h-5 w-5" />
+              <Info className="h-5 w-5 lg:h-6 lg:w-6" />
               More Info
             </button>
             <button
@@ -128,7 +128,7 @@ export const HeroSpotlight = ({ titles, onOpenDetail, onToggleWatchlist }: HeroS
               onClick={() => void onToggleWatchlist(title.id)}
               aria-label={title.inWatchlist ? 'Remove from My List' : 'Add to My List'}
               aria-pressed={title.inWatchlist}
-              className={`flex h-12 w-12 items-center justify-center rounded-full border-2 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 ${
+              className={`flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 backdrop-blur-md lg:h-[60px] lg:w-[60px] transition duration-300 hover:-translate-y-0.5 ${
                 title.inWatchlist
                   ? 'border-brand-500 bg-brand-500/20 text-brand-400'
                   : 'border-white/40 bg-black/30 text-white hover:border-white'
@@ -155,8 +155,8 @@ export const HeroSpotlight = ({ titles, onOpenDetail, onToggleWatchlist }: HeroS
                 aria-selected={i === safeIndex}
                 aria-label={`Show ${t.name}`}
                 onClick={() => setIndex(i)}
-                className={`relative h-[5px] overflow-hidden rounded-full bg-white/25 transition-all duration-500 ease-cinema hover:bg-white/45 ${
-                  i === safeIndex ? 'w-10' : 'w-6'
+                className={`relative h-[6px] overflow-hidden rounded-full bg-white/25 transition-all duration-500 ease-cinema hover:bg-white/45 ${
+                  i === safeIndex ? 'w-14' : 'w-8'
                 }`}
               >
                 {i === safeIndex && (

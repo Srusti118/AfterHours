@@ -28,9 +28,9 @@ import type {
 } from '@/types/ott'
 
 const inputCls =
-  'mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 transition focus:border-brand-500/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-brand-500/10 focus:outline-none'
+  'mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-[15px] text-white placeholder:text-zinc-600 transition focus:border-brand-500/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-brand-500/10 focus:outline-none'
 
-const labelCls = 'text-[12px] font-medium text-zinc-300'
+const labelCls = 'text-[14px] font-medium text-zinc-300'
 
 /* ======================================================== TitleDetailModal */
 
@@ -56,7 +56,7 @@ export const TitleDetailModal = ({
   const resumable = title.progressSeconds > 2 && !title.completed
 
   return (
-    <ModalShell open onClose={onClose} labelledBy="detail-title" className="max-w-4xl">
+    <ModalShell open onClose={onClose} labelledBy="detail-title" className="max-w-5xl">
       <ModalClose onClose={onClose} />
 
       <div className="relative aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9]">
@@ -64,7 +64,7 @@ export const TitleDetailModal = ({
         <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink-900/80 via-transparent to-transparent" />
         <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-7">
-          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+          <div className="flex flex-wrap items-center gap-2 text-[12px]">
             <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-0.5 font-medium tracking-wider text-zinc-200 uppercase backdrop-blur">
               {title.type === 'SERIES' ? 'Series' : 'Film'}
             </span>
@@ -90,7 +90,7 @@ export const TitleDetailModal = ({
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href={`/watch/${title.slug}`}
-            className="btn-brand inline-flex items-center gap-2 rounded-md py-2.5 pr-6 pl-5 text-sm font-semibold transition hover:-translate-y-px"
+            className="btn-brand inline-flex items-center gap-2 rounded-md py-2.5 pr-6 pl-5 text-[15px] font-semibold transition hover:-translate-y-px"
           >
             <Play className="h-4 w-4 fill-current" />
             {resumable ? 'Resume' : 'Play'}
@@ -99,7 +99,7 @@ export const TitleDetailModal = ({
             type="button"
             onClick={() => void onToggleWatchlist(title.id)}
             aria-pressed={title.inWatchlist}
-            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition ${
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[15px] font-medium transition ${
               title.inWatchlist
                 ? 'border-brand-500/50 bg-brand-500/10 text-brand-300'
                 : 'border-white/15 bg-white/[0.04] text-white hover:border-white/35'
@@ -140,30 +140,30 @@ export const TitleDetailModal = ({
 
         <div className="grid gap-8 md:grid-cols-[1.7fr_1fr]">
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-zinc-400">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[15px] text-zinc-400">
               {title.matchScore > 0 && (
                 <span className="font-semibold text-emerald-400">{title.matchScore}% match</span>
               )}
               <span>{title.releaseYear}</span>
-              <span className="rounded border border-white/25 px-1.5 text-[11px] font-semibold text-zinc-200">
+              <span className="rounded border border-white/25 px-1.5 text-[12px] font-semibold text-zinc-200">
                 {formatMaturityBadge(title.maturityRating)}
               </span>
               <span>{formatRuntime(title.runtimeSeconds)}</span>
               {title.hasMultiAudio && (
-                <span className="inline-flex items-center gap-1 rounded border border-white/15 px-1.5 text-[11px]">
+                <span className="inline-flex items-center gap-1 rounded border border-white/15 px-1.5 text-[12px]">
                   <AudioLines className="h-3 w-3" /> Multi-audio
                 </span>
               )}
               {title.hasCaptions && (
-                <span className="inline-flex items-center gap-1 rounded border border-white/15 px-1.5 text-[11px]">
+                <span className="inline-flex items-center gap-1 rounded border border-white/15 px-1.5 text-[12px]">
                   <Captions className="h-3 w-3" /> CC
                 </span>
               )}
             </div>
-            <p className="text-[15px] leading-relaxed text-zinc-200">{title.synopsis}</p>
+            <p className="text-[17px] leading-relaxed text-zinc-200">{title.synopsis}</p>
           </div>
 
-          <dl className="space-y-3 text-[13px]">
+          <dl className="space-y-3 text-[15px]">
             <div>
               <dt className="text-zinc-500">Director</dt>
               <dd className="mt-0.5 text-zinc-100">{title.director}</dd>
@@ -176,7 +176,7 @@ export const TitleDetailModal = ({
               <dt className="text-zinc-500">Genres</dt>
               <dd className="mt-1.5 flex flex-wrap gap-1.5">
                 {title.genres.map((g) => (
-                  <span key={g} className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[12px] text-zinc-200">
+                  <span key={g} className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[14px] text-zinc-200">
                     {g}
                   </span>
                 ))}
@@ -195,7 +195,7 @@ export const TitleDetailModal = ({
                     key={season.id}
                     type="button"
                     onClick={() => setSelectedSeasonNum(season.seasonNumber)}
-                    className={`rounded-full px-3.5 py-1 text-[12px] font-medium transition ${
+                    className={`rounded-full px-3.5 py-1 text-[14px] font-medium transition ${
                       activeSeason.seasonNumber === season.seasonNumber
                         ? 'bg-white text-ink-950'
                         : 'text-zinc-400 hover:text-white'
@@ -242,12 +242,12 @@ export const TitleDetailModal = ({
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline justify-between gap-3">
-                          <p className="truncate text-sm font-semibold text-white">{ep.name}</p>
-                          <span className="shrink-0 font-mono text-[11px] text-zinc-500">
+                          <p className="truncate text-[15px] font-semibold text-white">{ep.name}</p>
+                          <span className="shrink-0 font-mono text-[12px] text-zinc-500">
                             {formatDuration(ep.durationSeconds)}
                           </span>
                         </div>
-                        <p className="mt-1 line-clamp-2 text-[13px] leading-snug text-zinc-400">{ep.synopsis}</p>
+                        <p className="mt-1 line-clamp-2 text-[15px] leading-snug text-zinc-400">{ep.synopsis}</p>
                       </div>
                     </Link>
                   </li>
@@ -326,7 +326,7 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
             <p className="font-display mt-2 text-5xl leading-none text-white">
               Your seat is waiting.
             </p>
-            <ul className="mt-5 space-y-2 text-[13px] text-zinc-300">
+            <ul className="mt-5 space-y-2 text-[15px] text-zinc-300">
               {['Profiles for the whole household', 'Pick up exactly where you left off', 'Watch in 4 languages'].map(
                 (t) => (
                   <li key={t} className="flex items-center gap-2">
@@ -344,14 +344,14 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
           <h2 id="auth-title" className="text-2xl font-semibold tracking-tight text-white">
             {mode === 'login' ? 'Welcome back' : 'Create your account'}
           </h2>
-          <p className="mt-1.5 text-sm text-zinc-400">
+          <p className="mt-1.5 text-[15px] text-zinc-400">
             {mode === 'login'
               ? 'Sign in to sync profiles, progress and My List.'
               : 'Start watching in under a minute.'}
           </p>
 
           <div className="mt-6">
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-zinc-500 uppercase">One-click demo</p>
+            <p className="text-[12px] font-semibold tracking-[0.16em] text-zinc-500 uppercase">One-click demo</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -363,8 +363,8 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
                 className="group relative overflow-hidden rounded-2xl border border-brand-500/35 bg-gradient-to-br from-brand-500/20 to-brand-500/5 p-3 text-left transition hover:border-brand-400/70 disabled:opacity-60"
               >
                 <Crown className="h-4 w-4 text-brand-300" />
-                <p className="mt-2 text-[13px] font-semibold text-white">Cinema demo</p>
-                <p className="text-[11px] text-brand-200/70">All access · 3 profiles</p>
+                <p className="mt-2 text-[15px] font-semibold text-white">Cinema demo</p>
+                <p className="text-[12px] text-brand-200/70">All access · 3 profiles</p>
                 <ArrowRight className="absolute top-3 right-3 h-4 w-4 -translate-x-1 text-brand-300 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
               </button>
               <button
@@ -377,14 +377,14 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
                 className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-left transition hover:border-white/30 disabled:opacity-60"
               >
                 <Zap className="h-4 w-4 text-zinc-300" />
-                <p className="mt-2 text-[13px] font-semibold text-white">Free tier</p>
-                <p className="text-[11px] text-zinc-500">See plan gating</p>
+                <p className="mt-2 text-[15px] font-semibold text-white">Free tier</p>
+                <p className="text-[12px] text-zinc-500">See plan gating</p>
                 <ArrowRight className="absolute top-3 right-3 h-4 w-4 -translate-x-1 text-zinc-300 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
               </button>
             </div>
           </div>
 
-          <div className="my-6 flex items-center gap-3 text-[11px] tracking-wider text-zinc-600 uppercase">
+          <div className="my-6 flex items-center gap-3 text-[12px] tracking-wider text-zinc-600 uppercase">
             <span className="h-px flex-1 bg-white/10" /> or with email <span className="h-px flex-1 bg-white/10" />
           </div>
 
@@ -453,7 +453,7 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
             </div>
 
             {error && (
-              <p role="alert" className="animate-fade-in rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-[13px] text-rose-200">
+              <p role="alert" className="animate-fade-in rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-[15px] text-rose-200">
                 {error}
               </p>
             )}
@@ -461,14 +461,14 @@ export const AuthModal = ({ open, onClose, onAuthenticated }: AuthModalProps) =>
             <button
               type="submit"
               disabled={submitting}
-              className="btn-brand flex w-full items-center justify-center gap-2 rounded-md py-3 text-sm font-semibold transition disabled:opacity-60"
+              className="btn-brand flex w-full items-center justify-center gap-2 rounded-md py-3 text-[15px] font-semibold transition disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               {submitting ? 'Signing in…' : mode === 'login' ? 'Sign in' : 'Create account'}
             </button>
           </form>
 
-          <p className="mt-5 text-center text-[13px] text-zinc-500">
+          <p className="mt-5 text-center text-[15px] text-zinc-500">
             {mode === 'login' ? 'New to AfterHours? ' : 'Already have an account? '}
             <button
               type="button"
@@ -555,7 +555,7 @@ export const CreateProfileModal = ({ open, onClose, onCreated }: CreateProfileMo
           <h2 id="profile-title" className="mt-5 text-xl font-semibold text-white">
             Add a profile
           </h2>
-          <p className="mt-1 text-sm text-zinc-400">Separate recommendations, progress and My List.</p>
+          <p className="mt-1 text-[15px] text-zinc-400">Separate recommendations, progress and My List.</p>
         </div>
 
         <div className="mt-7 space-y-5">
@@ -604,8 +604,8 @@ export const CreateProfileModal = ({ open, onClose, onCreated }: CreateProfileMo
             }`}
           >
             <span>
-              <span className="block text-sm font-semibold text-white">Kids profile</span>
-              <span className="block text-[12px] text-zinc-400">Only G and PG titles</span>
+              <span className="block text-[15px] font-semibold text-white">Kids profile</span>
+              <span className="block text-[14px] text-zinc-400">Only G and PG titles</span>
             </span>
             <span
               className={`relative h-6 w-11 shrink-0 rounded-full transition ${isKids ? 'bg-sky-400' : 'bg-white/15'}`}
@@ -628,7 +628,7 @@ export const CreateProfileModal = ({ open, onClose, onCreated }: CreateProfileMo
                     type="button"
                     onClick={() => setMaxMaturity(opt.value)}
                     aria-pressed={maxMaturity === opt.value}
-                    className={`rounded-lg py-1.5 text-[12px] font-medium transition ${
+                    className={`rounded-lg py-1.5 text-[14px] font-medium transition ${
                       maxMaturity === opt.value ? 'bg-white text-ink-950' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
@@ -640,7 +640,7 @@ export const CreateProfileModal = ({ open, onClose, onCreated }: CreateProfileMo
           )}
 
           {error && (
-            <p role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-[13px] text-rose-200">
+            <p role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-[15px] text-rose-200">
               {error}
             </p>
           )}
@@ -648,7 +648,7 @@ export const CreateProfileModal = ({ open, onClose, onCreated }: CreateProfileMo
           <button
             type="submit"
             disabled={submitting}
-            className="btn-brand flex w-full items-center justify-center gap-2 rounded-md py-3 text-sm font-semibold transition disabled:opacity-60"
+            className="btn-brand flex w-full items-center justify-center gap-2 rounded-md py-3 text-[15px] font-semibold transition disabled:opacity-60"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
             Create profile
@@ -742,13 +742,13 @@ export const SubscriptionModal = ({
       <div className="relative overflow-hidden p-6 sm:p-10">
         <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[36rem] -translate-x-1/2 rounded-full bg-brand-500/15 blur-[100px]" />
         <div className="relative text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-[11px] font-medium tracking-wider text-brand-300 uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-[12px] font-medium tracking-wider text-brand-300 uppercase">
             <Crown className="h-3.5 w-3.5" /> Membership
           </span>
           <h2 id="plans-title" className="font-display mt-4 text-5xl text-white sm:text-6xl">
             Choose how you watch
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
+          <p className="mx-auto mt-2 max-w-md text-[15px] text-zinc-400">
             Switch any time. Access is enforced on the server, so plan changes apply to streams instantly.
           </p>
         </div>
@@ -770,13 +770,13 @@ export const SubscriptionModal = ({
                     Most popular
                   </span>
                 )}
-                <p className="text-sm font-semibold text-white">{tier.name}</p>
-                <p className="text-[12px] text-zinc-500">{tier.blurb}</p>
+                <p className="text-[15px] font-semibold text-white">{tier.name}</p>
+                <p className="text-[14px] text-zinc-500">{tier.blurb}</p>
                 <p className="mt-4 flex items-baseline gap-1">
                   <span className="text-4xl font-semibold tracking-tight text-white">{tier.price}</span>
-                  <span className="text-sm text-zinc-500">/month</span>
+                  <span className="text-[15px] text-zinc-500">/month</span>
                 </p>
-                <ul className="mt-5 flex-1 space-y-2.5 text-[13px] text-zinc-300">
+                <ul className="mt-5 flex-1 space-y-2.5 text-[15px] text-zinc-300">
                   {tier.perks.map((perk) => (
                     <li key={perk} className="flex items-start gap-2">
                       <Check className={`mt-0.5 h-4 w-4 shrink-0 ${tier.highlight ? 'text-brand-400' : 'text-zinc-500'}`} />
@@ -788,7 +788,7 @@ export const SubscriptionModal = ({
                   type="button"
                   disabled={updating !== null || active}
                   onClick={() => void selectTier(tier.id)}
-                  className={`mt-6 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition ${
+                  className={`mt-6 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-[15px] font-semibold transition ${
                     active
                       ? 'cursor-default border border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
                       : tier.highlight

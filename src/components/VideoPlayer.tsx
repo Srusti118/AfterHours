@@ -653,9 +653,9 @@ export const VideoPlayer = ({
       selected ? 'bg-white/[0.08] text-white' : 'text-zinc-300 hover:bg-white/[0.05] hover:text-white'
     }`
   const iconBtnCls =
-    'flex h-10 w-10 items-center justify-center rounded-full text-zinc-100 transition hover:bg-white/[0.12] hover:text-white active:scale-90'
+    'flex h-10 w-10 items-center justify-center rounded-full text-zinc-100 transition hover:bg-white/[0.12] hover:text-white active:scale-90 lg:h-12 lg:w-12 [&>svg]:lg:h-6 [&>svg]:lg:w-6'
   const pillBtnCls = (active: boolean): string =>
-    `flex h-10 items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold tracking-wide transition active:scale-95 ${
+    `flex h-10 items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold tracking-wide transition active:scale-95 lg:h-12 lg:gap-2 lg:px-4 lg:text-[15px] [&>svg]:lg:h-5 [&>svg]:lg:w-5 ${
       active ? 'bg-white text-ink-950' : 'text-zinc-100 hover:bg-white/[0.12]'
     }`
   const volumePct = Math.round((isMuted ? 0 : volume) * 100)
@@ -773,7 +773,7 @@ export const VideoPlayer = ({
       >
         <div className="hidden min-w-0 sm:block">
           <p className="font-mono text-[10px] tracking-[0.24em] text-brand-400 uppercase">Now playing</p>
-          <h2 className="mt-1 truncate text-base font-semibold text-white drop-shadow md:text-xl">{titleName}</h2>
+          <h2 className="mt-1 truncate text-base font-semibold text-white drop-shadow md:text-2xl">{titleName}</h2>
           {episodeLabel && <p className="mt-0.5 truncate text-[13px] text-zinc-300">{episodeLabel}</p>}
         </div>
         <button
@@ -1069,7 +1069,7 @@ export const VideoPlayer = ({
               />
             </div>
 
-            <span className="ml-2 font-mono text-[12px] text-zinc-200 tabular-nums">
+            <span className="ml-2 font-mono text-[12px] text-zinc-200 tabular-nums lg:text-[15px]">
               {formatTimecode(currentTime)}
               <span className="mx-1 text-zinc-500">/</span>
               <span className="text-zinc-400">{formatTimecode(duration)}</span>

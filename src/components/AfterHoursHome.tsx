@@ -273,7 +273,7 @@ export const AfterHoursHome = ({
     <div
       role="toolbar"
       aria-label="Filter by genre"
-      className="no-scrollbar flex items-center gap-2 overflow-x-auto px-4 sm:px-6 lg:px-12"
+      className="no-scrollbar flex items-center gap-2.5 overflow-x-auto px-4 sm:px-6 lg:px-14"
     >
       {GENRE_FILTERS.map((genre) => {
         const active = selectedGenre === genre
@@ -283,7 +283,7 @@ export const AfterHoursHome = ({
             type="button"
             onClick={() => setSelectedGenre(genre)}
             aria-pressed={active}
-            className={`shrink-0 rounded-full border px-4 py-1.5 text-[13px] font-medium transition-all duration-300 ${
+            className={`shrink-0 rounded-full border px-5 py-2 text-[14px] font-medium transition-all duration-300 lg:text-[15px] ${
               active
                 ? 'border-brand-500 bg-brand-500 text-white shadow-[0_6px_20px_-6px_rgba(255,106,26,0.7)]'
                 : 'border-white/15 bg-white/[0.04] text-zinc-300 hover:border-white/35 hover:text-white'
@@ -322,9 +322,9 @@ export const AfterHoursHome = ({
       ) : (
         <header className="relative overflow-hidden pt-28 pb-6 md:pt-32">
           <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/4 h-80 w-[40rem] rounded-full bg-brand-500/15 blur-[120px]" />
-          <div className="relative mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
-            <h1 className="font-display text-5xl leading-none text-white md:text-7xl">{pageHeading.toUpperCase()}</h1>
-            <p className="mt-2 text-sm text-zinc-400">
+          <div className="relative mx-auto max-w-[1920px] px-4 sm:px-6 lg:px-14">
+            <h1 className="font-display text-6xl leading-none text-white md:text-8xl lg:text-[8.5rem]">{pageHeading.toUpperCase()}</h1>
+            <p className="mt-2 text-[15px] text-zinc-400 lg:text-[17px]">
               {filteredCatalog.length} title{filteredCatalog.length === 1 ? '' : 's'}
               {activeProfile ? ` · picked for ${activeProfile.name}` : ''}
             </p>
@@ -334,7 +334,7 @@ export const AfterHoursHome = ({
 
       <div className="relative">
         {activeProfile?.isKids && (
-          <div className="mx-auto mt-4 max-w-[1600px] px-4 sm:px-6 lg:px-12">
+          <div className="mx-auto mt-4 max-w-[1920px] px-4 sm:px-6 lg:px-14">
             <div className="flex items-center gap-3 rounded-lg border border-sky-400/20 bg-sky-500/[0.08] px-4 py-3 text-sm text-sky-100">
               <Sparkles className="h-4 w-4 shrink-0 text-sky-300" />
               <span>
@@ -344,8 +344,8 @@ export const AfterHoursHome = ({
           </div>
         )}
 
-        <main className="mx-auto max-w-[1600px] space-y-10 pt-6 pb-12 md:space-y-12">
-          {!isBrowsingHome && <div className="mx-auto max-w-[1600px]">{genreChips}</div>}
+        <main className="mx-auto max-w-[1920px] space-y-12 pt-8 pb-14 md:space-y-16">
+          {!isBrowsingHome && <div className="mx-auto max-w-[1920px]">{genreChips}</div>}
 
           {!isBrowsingHome ? (
             filteredCatalog.length > 0 ? (
@@ -393,7 +393,7 @@ export const AfterHoursHome = ({
               />
 
               <section aria-label="Browse by genre" className="space-y-3.5">
-                <h2 className="px-4 text-[19px] font-bold tracking-tight text-white sm:px-6 sm:text-[22px] lg:px-12">
+                <h2 className="px-4 text-[21px] font-bold tracking-tight text-white sm:px-6 sm:text-[26px] lg:px-14 lg:text-[30px]">
                   Browse by Genre
                 </h2>
                 {genreChips}
@@ -435,7 +435,7 @@ export const AfterHoursHome = ({
           )}
 
           {filteredCatalog.length === 0 && (
-            <div className="px-4 sm:px-6 lg:px-12">
+            <div className="px-4 sm:px-6 lg:px-14">
               <div className="flex flex-col items-center rounded-xl border border-dashed border-white/10 bg-white/[0.02] px-6 py-20 text-center">
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/[0.05] text-zinc-400">
                   <SearchX className="h-6 w-6" />
@@ -464,12 +464,12 @@ export const AfterHoursHome = ({
           )}
         </main>
 
-        <footer className="mx-auto max-w-[1600px] px-4 pb-10 sm:px-6 lg:px-12">
+        <footer className="mx-auto max-w-[1920px] px-4 pb-12 sm:px-6 lg:px-14">
           <div className="flex flex-col gap-6 border-t border-white/[0.08] pt-8 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4">
               <BrandLogo />
             </div>
-            <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-zinc-400">
+            <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-2 text-[15px] text-zinc-400">
               <button type="button" onClick={() => setSubscriptionOpen(true)} className="transition hover:text-white">
                 Plans
               </button>
@@ -483,7 +483,7 @@ export const AfterHoursHome = ({
                 Press <kbd className="rounded border border-white/10 px-1 font-mono text-[11px]">/</kbd> to search
               </span>
             </nav>
-            <p className="text-[12px] text-zinc-500">© {new Date().getFullYear()} AfterHours. All rights reserved.</p>
+            <p className="text-[14px] text-zinc-500">© {new Date().getFullYear()} AfterHours. All rights reserved.</p>
           </div>
         </footer>
       </div>

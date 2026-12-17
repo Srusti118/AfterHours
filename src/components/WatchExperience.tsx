@@ -114,7 +114,7 @@ export const WatchExperience = ({
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-ink-950 px-6 text-center text-zinc-400">
         <Film className="h-8 w-8 text-zinc-600" />
         <p>No playable stream is configured for this title yet.</p>
-        <Link href="/" className="btn-brand rounded-md px-5 py-2 text-sm font-semibold">
+        <Link href="/" className="btn-brand rounded-md px-5 py-2 text-[15px] font-semibold">
           Back to browse
         </Link>
       </div>
@@ -133,16 +133,16 @@ export const WatchExperience = ({
         <div className="absolute inset-0 bg-gradient-to-b from-ink-950/30 via-ink-950/70 to-ink-950" />
       </div>
 
-      <div className="relative mx-auto max-w-[1400px] px-3 pt-4 pb-16 sm:px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1680px] px-3 pt-5 pb-16 sm:px-6 lg:px-12">
         <div className="mb-4 flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 py-2 pr-4 pl-3 text-[13px] text-zinc-300 backdrop-blur-md transition hover:border-white/25 hover:text-white"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 py-2 pr-4 pl-3 text-[15px] text-zinc-300 backdrop-blur-md transition hover:border-white/25 hover:text-white"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
             Browse
           </Link>
-          <div className="flex items-center gap-2 text-[11px]">
+          <div className="flex items-center gap-2 text-[12px]">
             <span className="hidden items-center gap-1.5 text-zinc-500 md:flex">
               <Keyboard className="h-3.5 w-3.5" />
               <kbd className="rounded border border-white/10 px-1 font-mono">Space</kbd> play
@@ -177,12 +177,12 @@ export const WatchExperience = ({
           }
         />
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px] lg:gap-10">
+        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_440px] lg:gap-12">
           <section className="animate-fade-up min-w-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-zinc-400">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[15px] text-zinc-400">
               {title.matchScore > 0 && <span className="font-semibold text-emerald-400">{title.matchScore}% match</span>}
               <span>{title.releaseYear}</span>
-              <span className="rounded border border-white/25 px-1.5 text-[11px] font-semibold text-zinc-200">
+              <span className="rounded border border-white/25 px-1.5 text-[12px] font-semibold text-zinc-200">
                 {formatMaturityBadge(title.maturityRating)}
               </span>
               <span>{formatRuntime(title.runtimeSeconds)}</span>
@@ -203,7 +203,7 @@ export const WatchExperience = ({
                 type="button"
                 onClick={() => void toggleWatchlist()}
                 aria-pressed={inWatchlist}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-medium transition ${
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[15px] font-medium transition ${
                   inWatchlist
                     ? 'border-brand-500/50 bg-brand-500/10 text-brand-300'
                     : 'border-white/15 bg-white/[0.04] text-white hover:border-white/35'
@@ -239,16 +239,16 @@ export const WatchExperience = ({
               <button
                 type="button"
                 onClick={() => void shareTitle()}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[13px] font-medium text-white transition hover:border-white/35"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[15px] font-medium text-white transition hover:border-white/35"
               >
                 {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Share2 className="h-4 w-4" />}
                 {copied ? 'Link copied' : 'Share'}
               </button>
             </div>
 
-            <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-zinc-300">{title.synopsis}</p>
+            <p className="mt-6 max-w-3xl text-[17px] leading-relaxed text-zinc-300">{title.synopsis}</p>
 
-            <dl className="mt-6 grid max-w-3xl gap-4 border-t border-white/[0.07] pt-6 text-[13px] sm:grid-cols-3">
+            <dl className="mt-6 grid max-w-3xl gap-4 border-t border-white/[0.07] pt-6 text-[15px] sm:grid-cols-3">
               <div>
                 <dt className="text-zinc-500">Director</dt>
                 <dd className="mt-1 text-zinc-100">{title.director}</dd>
@@ -261,7 +261,7 @@ export const WatchExperience = ({
                 <dt className="text-zinc-500">Genres</dt>
                 <dd className="mt-1.5 flex flex-wrap gap-1.5">
                   {title.genres.map((g) => (
-                    <span key={g} className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[12px] text-zinc-200">
+                    <span key={g} className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[14px] text-zinc-200">
                       {g}
                     </span>
                   ))}
@@ -274,8 +274,8 @@ export const WatchExperience = ({
             {isSeries ? (
               <div className="glass rounded-3xl p-3">
                 <div className="flex items-baseline justify-between px-2 pt-1 pb-3">
-                  <h2 className="text-[15px] font-semibold text-white">Episodes</h2>
-                  <span className="text-[12px] text-zinc-500">
+                  <h2 className="text-[17px] font-semibold text-white">Episodes</h2>
+                  <span className="text-[14px] text-zinc-500">
                     {activeIndex + 1} of {allVideos.length}
                   </span>
                 </div>
@@ -295,7 +295,7 @@ export const WatchExperience = ({
                             isCurrent ? 'bg-brand-500/[0.12] ring-1 ring-brand-500/40' : 'hover:bg-white/[0.05]'
                           }`}
                         >
-                          <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-xl bg-ink-800">
+                          <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-xl bg-ink-800 lg:w-40">
                             <img src={ep.thumbnailUrl} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                             <span
                               className={`absolute inset-0 flex items-center justify-center bg-black/40 transition ${
@@ -322,8 +322,8 @@ export const WatchExperience = ({
                             {seasonOf(ep.id) !== null && (
                               <p className="font-mono text-[10px] tracking-wider text-zinc-500">Season {seasonOf(ep.id)}</p>
                             )}
-                            <p className={`truncate text-[13px] font-medium ${isCurrent ? 'text-brand-200' : 'text-white'}`}>{ep.name}</p>
-                            <p className="font-mono text-[11px] text-zinc-500">{formatDuration(ep.durationSeconds)}</p>
+                            <p className={`truncate text-[15px] font-medium ${isCurrent ? 'text-brand-200' : 'text-white'}`}>{ep.name}</p>
+                            <p className="font-mono text-[12px] text-zinc-500">{formatDuration(ep.durationSeconds)}</p>
                           </div>
                         </Link>
                       </li>
@@ -334,8 +334,8 @@ export const WatchExperience = ({
             ) : null}
 
             <div className="glass rounded-3xl p-5">
-              <h2 className="text-[11px] font-semibold tracking-[0.18em] text-zinc-500 uppercase">Stream</h2>
-              <ul className="mt-4 space-y-4 text-[13px]">
+              <h2 className="text-[12px] font-semibold tracking-[0.18em] text-zinc-500 uppercase">Stream</h2>
+              <ul className="mt-4 space-y-4 text-[15px]">
                 <li className="flex items-start gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-brand-300">
                     <Gauge className="h-4 w-4" />
@@ -344,7 +344,7 @@ export const WatchExperience = ({
                     <p className="text-zinc-400">Adaptive quality</p>
                     <p className="mt-0.5 flex flex-wrap gap-1">
                       {activeVideo.qualities.map((q) => (
-                        <span key={q} className="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] text-zinc-100">
+                        <span key={q} className="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-zinc-100">
                           {q}
                         </span>
                       ))}

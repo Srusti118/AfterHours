@@ -56,8 +56,8 @@ const NAV_ITEMS: ReadonlyArray<{ id: NavId; label: string; short: string; icon: 
 /** Brand mark: play glyph + condensed wordmark. */
 export const BrandLogo = ({ compact = false }: { compact?: boolean }) => (
   <span className="flex items-center gap-2">
-    <span className="relative flex h-7 w-7 items-center justify-center">
-      <svg viewBox="0 0 32 32" className="h-7 w-7 drop-shadow-[0_0_12px_rgba(255,106,26,0.6)]" aria-hidden="true">
+    <span className="relative flex h-8 w-8 items-center justify-center lg:h-9 lg:w-9">
+      <svg viewBox="0 0 32 32" className="h-8 w-8 lg:h-9 lg:w-9 drop-shadow-[0_0_12px_rgba(255,106,26,0.6)]" aria-hidden="true">
         <defs>
           <linearGradient id="ah-logo" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#ffb27a" />
@@ -70,7 +70,7 @@ export const BrandLogo = ({ compact = false }: { compact?: boolean }) => (
       </svg>
     </span>
     {!compact && (
-      <span className="font-display text-[26px] leading-none tracking-wide text-white">
+      <span className="font-display text-[28px] leading-none tracking-wide text-white lg:text-[34px]">
         AFTER<span className="text-brand-500">HOURS</span>
       </span>
     )}
@@ -159,16 +159,16 @@ export const Navbar = ({
             : 'bg-gradient-to-b from-black/85 via-black/40 to-transparent'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[72px] lg:px-12">
+        <div className="mx-auto flex h-16 max-w-[1920px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-14">
           <div className="flex min-w-0 items-center gap-8 xl:gap-10">
             <Link href="/" onClick={() => onSelectNav?.('home')} aria-label="AfterHours home" className="shrink-0">
               <BrandLogo />
             </Link>
 
-            <nav aria-label="Primary" className="hidden items-center gap-6 md:flex xl:gap-7">
+            <nav aria-label="Primary" className="hidden items-center gap-6 md:flex xl:gap-9">
               {NAV_ITEMS.map((item) => {
                 const active = activeNav === item.id
-                const cls = `relative py-2 text-[14px] font-medium transition-colors ${
+                const cls = `relative py-2 text-[15px] font-medium transition-colors lg:text-[17px] ${
                   active ? 'text-brand-500' : 'text-zinc-300 hover:text-white'
                 }`
                 const inner = (
@@ -203,9 +203,9 @@ export const Navbar = ({
           <div ref={menuRef} className="flex items-center gap-1.5 sm:gap-3">
             {onSearchChange && (
               <div
-                className={`flex h-10 items-center overflow-hidden rounded-md border transition-all duration-500 ease-cinema ${
+                className={`flex h-11 items-center overflow-hidden rounded-md border transition-all duration-500 ease-cinema ${
                   searchOpen
-                    ? 'w-[min(52vw,280px)] border-white/20 bg-black/60 pr-1.5 pl-3'
+                    ? 'w-[min(52vw,340px)] border-white/20 bg-black/60 pr-1.5 pl-3'
                     : 'w-10 border-transparent'
                 }`}
               >
@@ -217,10 +217,10 @@ export const Navbar = ({
                   }}
                   aria-label="Search catalog"
                   className={`flex shrink-0 items-center justify-center text-zinc-200 transition hover:text-white ${
-                    searchOpen ? 'h-5 w-5' : 'h-10 w-10 rounded-full hover:bg-white/10'
+                    searchOpen ? 'h-6 w-6' : 'h-11 w-11 rounded-full hover:bg-white/10'
                   }`}
                 >
-                  <Search className="h-5 w-5" />
+                  <Search className="h-[22px] w-[22px]" />
                 </button>
                 {searchOpen && (
                   <>
@@ -237,7 +237,7 @@ export const Navbar = ({
                       }}
                       placeholder="Titles, people, genres"
                       aria-label="Search titles"
-                      className="ml-2.5 min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+                      className="ml-2.5 min-w-0 flex-1 bg-transparent text-[15px] text-white placeholder:text-zinc-500 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
                     />
                     {searchQuery && (
                       <button
@@ -265,9 +265,9 @@ export const Navbar = ({
                 }}
                 aria-label="New arrivals"
                 aria-expanded={menu === 'bell'}
-                className="relative flex h-10 w-10 items-center justify-center rounded-full text-zinc-200 transition hover:bg-white/10 hover:text-white"
+                className="relative flex h-11 w-11 items-center justify-center rounded-full text-zinc-200 transition hover:bg-white/10 hover:text-white"
               >
-                <Bell className="h-5 w-5" />
+                <Bell className="h-[22px] w-[22px]" />
                 {!seenArrivals && newArrivals.length > 0 && (
                   <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-brand-500 ring-2 ring-ink-950" />
                 )}
@@ -323,7 +323,7 @@ export const Navbar = ({
                 >
                   <span
                     style={{ backgroundColor: activeProfile?.avatarColor ?? '#ff6a1a' }}
-                    className="flex h-8 w-8 items-center justify-center rounded-full text-ink-950 ring-2 ring-white/15"
+                    className="flex h-9 w-9 items-center justify-center rounded-full text-ink-950 ring-2 ring-white/15 lg:h-10 lg:w-10"
                   >
                     {activeProfile?.isKids ? (
                       <Sparkles className="h-4 w-4" />
@@ -333,7 +333,7 @@ export const Navbar = ({
                       </span>
                     )}
                   </span>
-                  <span className="hidden max-w-[110px] truncate text-[14px] font-medium sm:inline">
+                  <span className="hidden max-w-[140px] truncate text-[15px] font-medium sm:inline lg:text-[16px]">
                     {activeProfile?.name ?? 'Profile'}
                   </span>
                   <ChevronDown

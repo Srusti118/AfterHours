@@ -119,16 +119,16 @@ export const StudioDashboard = () => {
           <div>
             <Link
               href="/"
-              className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 py-1.5 pr-3.5 pl-2.5 text-[12px] text-zinc-300 backdrop-blur-md transition hover:border-white/25 hover:text-white"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 py-1.5 pr-3.5 pl-2.5 text-[14px] text-zinc-300 backdrop-blur-md transition hover:border-white/25 hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
               Storefront
             </Link>
-            <p className="mt-6 font-mono text-[11px] tracking-[0.22em] text-brand-400 uppercase">Studio</p>
+            <p className="mt-6 font-mono text-[12px] tracking-[0.22em] text-brand-400 uppercase">Studio</p>
             <h1 className="font-display mt-1 text-5xl text-white md:text-7xl">
               Quality of Experience
             </h1>
-            <p className="mt-2 max-w-xl text-sm text-zinc-400">
+            <p className="mt-2 max-w-xl text-[15px] text-zinc-400">
               Startup time, rebuffering, adaptive bitrate and language choices from real playback sessions.
             </p>
           </div>
@@ -137,7 +137,7 @@ export const StudioDashboard = () => {
             type="button"
             onClick={() => void loadAnalytics()}
             disabled={loading}
-            className="btn-brand inline-flex items-center gap-2 rounded-md px-4 py-2 text-[13px] font-semibold transition disabled:opacity-60"
+            className="btn-brand inline-flex items-center gap-2 rounded-md px-4 py-2 text-[15px] font-semibold transition disabled:opacity-60"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -154,7 +154,7 @@ export const StudioDashboard = () => {
         )}
 
         {!data && !loading && (
-          <div className="rounded-3xl border border-dashed border-white/10 p-12 text-center text-sm text-zinc-400">
+          <div className="rounded-3xl border border-dashed border-white/10 p-12 text-center text-[15px] text-zinc-400">
             Analytics are unavailable right now. Try refreshing.
           </div>
         )}
@@ -166,7 +166,7 @@ export const StudioDashboard = () => {
                 <Reveal key={k.label} delayMs={i * 70}>
                   <SpotlightCard className="h-full rounded-3xl p-5">
                     <div className="flex items-center justify-between">
-                      <p className="text-[12px] text-zinc-400">{k.label}</p>
+                      <p className="text-[14px] text-zinc-400">{k.label}</p>
                       <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/[0.05] text-brand-300">
                         <k.icon className="h-4 w-4" />
                       </span>
@@ -174,7 +174,7 @@ export const StudioDashboard = () => {
                     <p className={`mt-4 text-3xl font-semibold tracking-tight md:text-4xl ${k.tone}`}>
                       <CountUp to={k.value} suffix={k.suffix} />
                     </p>
-                    <p className="mt-1 text-[12px] text-zinc-500">{k.note}</p>
+                    <p className="mt-1 text-[14px] text-zinc-500">{k.note}</p>
                   </SpotlightCard>
                 </Reveal>
               ))}
@@ -184,7 +184,7 @@ export const StudioDashboard = () => {
               <Reveal>
                 <div className="glass h-full rounded-3xl p-5">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-[15px] font-semibold text-white">Audio language mix</h2>
+                    <h2 className="text-[17px] font-semibold text-white">Audio language mix</h2>
                     <Users className="h-4 w-4 text-zinc-500" />
                   </div>
                   <div className="mt-5 space-y-4">
@@ -194,7 +194,7 @@ export const StudioDashboard = () => {
                         const pct = totalLangSessions > 0 ? Math.round((count / totalLangSessions) * 100) : 0
                         return (
                           <div key={lang}>
-                            <div className="flex items-center justify-between text-[13px]">
+                            <div className="flex items-center justify-between text-[15px]">
                               <span className="font-mono font-semibold text-zinc-100 uppercase">{lang}</span>
                               <span className="text-zinc-400">
                                 {count} · {pct}%
@@ -210,7 +210,7 @@ export const StudioDashboard = () => {
                         )
                       })}
                     {Object.keys(data.languageCounts).length === 0 && (
-                      <p className="text-[13px] text-zinc-500">No sessions recorded yet.</p>
+                      <p className="text-[15px] text-zinc-500">No sessions recorded yet.</p>
                     )}
                   </div>
                 </div>
@@ -219,12 +219,12 @@ export const StudioDashboard = () => {
               <Reveal className="lg:col-span-2" delayMs={80}>
                 <div className="glass h-full overflow-hidden rounded-3xl">
                   <div className="flex items-center justify-between px-5 pt-5 pb-3">
-                    <h2 className="text-[15px] font-semibold text-white">Recent sessions</h2>
-                    <span className="text-[12px] text-zinc-500">{data.recentSessions.length} latest</span>
+                    <h2 className="text-[17px] font-semibold text-white">Recent sessions</h2>
+                    <span className="text-[14px] text-zinc-500">{data.recentSessions.length} latest</span>
                   </div>
                   <div className="overflow-x-auto">
-                    <table className="w-full min-w-[640px] text-left text-[13px]">
-                      <thead className="text-[11px] tracking-wider text-zinc-500 uppercase">
+                    <table className="w-full min-w-[640px] text-left text-[15px]">
+                      <thead className="text-[12px] tracking-wider text-zinc-500 uppercase">
                         <tr className="border-y border-white/[0.06]">
                           <th className="px-5 py-2.5 font-medium">Stream</th>
                           <th className="px-3 py-2.5 font-medium">Startup</th>
@@ -247,26 +247,26 @@ export const StudioDashboard = () => {
                                       style={{ width: `${Math.max(6, (sess.ttffMs / maxTtff) * 100)}%` }}
                                     />
                                   </div>
-                                  <span className="font-mono text-[12px]">{sess.ttffMs}ms</span>
+                                  <span className="font-mono text-[14px]">{sess.ttffMs}ms</span>
                                 </div>
                               ) : (
                                 <span className="text-zinc-600">—</span>
                               )}
                             </td>
-                            <td className="px-3 py-3 font-mono text-[12px]">
+                            <td className="px-3 py-3 font-mono text-[14px]">
                               {sess.avgBitrateKbps ? `${sess.avgBitrateKbps} kbps` : 'Auto'}
                             </td>
                             <td className="px-3 py-3">
-                              <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] uppercase">
+                              <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[12px] uppercase">
                                 {sess.audioLang}
                               </span>
                               <span className="mx-1 text-zinc-600">/</span>
-                              <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] uppercase">
+                              <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[12px] uppercase">
                                 {sess.subtitleLang}
                               </span>
                             </td>
-                            <td className="px-3 py-3 font-mono text-[12px]">{sess.playbackRate}x</td>
-                            <td className="px-5 py-3 text-right font-mono text-[12px]">{sess.watchedSeconds}s</td>
+                            <td className="px-3 py-3 font-mono text-[14px]">{sess.playbackRate}x</td>
+                            <td className="px-5 py-3 text-right font-mono text-[14px]">{sess.watchedSeconds}s</td>
                           </tr>
                         ))}
                         {data.recentSessions.length === 0 && (

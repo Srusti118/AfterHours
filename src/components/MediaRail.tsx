@@ -22,11 +22,11 @@ export interface MediaRailProps {
 /* ---------------------------------------------------------------- helpers */
 
 const Meta = ({ item }: { item: TitleCardData }) => (
-  <p className="mt-0.5 flex items-center gap-1.5 text-[12px] text-zinc-500">
+  <p className="mt-1 flex items-center gap-1.5 text-[13px] text-zinc-400 lg:text-[14px]">
     <span>{item.releaseYear}</span>
     <span className="h-3 w-px bg-zinc-700" />
-    <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-    <span className="text-zinc-400">{formatRating(item.matchScore)}</span>
+    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+    <span className="text-zinc-300">{formatRating(item.matchScore)}</span>
     <span className="h-3 w-px bg-zinc-700" />
     <span>{formatRuntime(item.runtimeSeconds)}</span>
   </p>
@@ -35,7 +35,7 @@ const Meta = ({ item }: { item: TitleCardData }) => (
 const TierBadge = ({ item }: { item: TitleCardData }) =>
   item.requiredTier === 'FREE' ? null : (
     <span
-      className={`flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold tracking-wider shadow ${
+      className={`flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-bold tracking-wider shadow ${
         item.requiredTier === 'CINEMA' ? 'bg-brand-500 text-white' : 'bg-white/90 text-ink-950'
       }`}
     >
@@ -57,15 +57,15 @@ const HoverActions = ({ item, onOpenDetail, onToggleWatchlist }: CardProps) => (
     <Link
       href={`/watch/${item.slug}`}
       aria-label={`Play ${item.name}`}
-      className="btn-brand flex h-12 w-12 scale-75 items-center justify-center rounded-full transition duration-300 group-hover/card:scale-100"
+      className="btn-brand flex h-14 w-14 scale-75 items-center justify-center rounded-full transition duration-300 group-hover/card:scale-100"
     >
-      <Play className="ml-0.5 h-5 w-5 fill-current" />
+      <Play className="ml-0.5 h-6 w-6 fill-current" />
     </Link>
     <button
       type="button"
       onClick={() => void onToggleWatchlist(item.id)}
       aria-label={item.inWatchlist ? `Remove ${item.name} from My List` : `Add ${item.name} to My List`}
-      className={`flex h-10 w-10 scale-75 items-center justify-center rounded-full border-2 bg-black/50 transition delay-75 duration-300 group-hover/card:scale-100 ${
+      className={`flex h-11 w-11 scale-75 items-center justify-center rounded-full border-2 bg-black/50 transition delay-75 duration-300 group-hover/card:scale-100 ${
         item.inWatchlist ? 'border-brand-500 text-brand-400' : 'border-white/60 text-white hover:border-white'
       }`}
     >
@@ -75,7 +75,7 @@ const HoverActions = ({ item, onOpenDetail, onToggleWatchlist }: CardProps) => (
       type="button"
       onClick={() => onOpenDetail(item)}
       aria-label={`More about ${item.name}`}
-      className="flex h-10 w-10 scale-75 items-center justify-center rounded-full border-2 border-white/60 bg-black/50 text-white transition delay-100 duration-300 group-hover/card:scale-100 hover:border-white"
+      className="flex h-11 w-11 scale-75 items-center justify-center rounded-full border-2 border-white/60 bg-black/50 text-white transition delay-100 duration-300 group-hover/card:scale-100 hover:border-white"
     >
       <Info className="h-4 w-4" />
     </button>
@@ -88,14 +88,14 @@ const HoverActions = ({ item, onOpenDetail, onToggleWatchlist }: CardProps) => (
 export const PosterCard = ({ item, rank, fluid, onOpenDetail, onToggleWatchlist }: CardProps) => (
   <article
     className={`group/card relative shrink-0 snap-start ${
-      fluid ? 'w-full' : rank !== undefined ? 'w-[62vw] max-w-[290px] sm:w-[270px]' : 'w-[40vw] max-w-[210px] sm:w-[190px] lg:w-[205px]'
+      fluid ? 'w-full' : rank !== undefined ? 'w-[64vw] sm:w-[clamp(270px,22vw,400px)]' : 'w-[42vw] sm:w-[clamp(190px,16vw,290px)]'
     }`}
   >
     <div className="flex items-end">
       {rank !== undefined && (
         <span
           aria-hidden="true"
-          className="rank-numeral font-display relative z-0 -mr-3 shrink-0 text-[8rem] leading-[0.72] select-none sm:text-[9.5rem]"
+          className="rank-numeral font-display relative z-0 -mr-3 shrink-0 text-[9rem] leading-[0.72] select-none sm:text-[clamp(10rem,11vw,15rem)]"
         >
           {rank}
         </span>
@@ -113,8 +113,8 @@ export const PosterCard = ({ item, rank, fluid, onOpenDetail, onToggleWatchlist 
         <HoverActions item={item} onOpenDetail={onOpenDetail} onToggleWatchlist={onToggleWatchlist} />
       </div>
     </div>
-    <button type="button" onClick={() => onOpenDetail(item)} className={`mt-2.5 block w-full text-left ${rank !== undefined ? 'pl-14 sm:pl-16' : ''}`}>
-      <h3 className="truncate text-[15px] font-semibold text-white transition group-hover/card:text-brand-400">
+    <button type="button" onClick={() => onOpenDetail(item)} className={`mt-3 block w-full text-left ${rank !== undefined ? 'pl-16 sm:pl-[clamp(4.5rem,5.5vw,7rem)]' : ''}`}>
+      <h3 className="truncate text-[16px] font-semibold text-white transition group-hover/card:text-brand-400 lg:text-[18px]">
         {item.name}
       </h3>
       <Meta item={item} />
@@ -133,7 +133,7 @@ export const LandscapeCard = ({
   const pct =
     item.progressDuration > 0 ? Math.min(100, Math.round((item.progressSeconds / item.progressDuration) * 100)) : 0
   return (
-    <article className={`group/card relative shrink-0 snap-start ${fluid ? 'w-full' : 'w-[72vw] max-w-[330px] sm:w-[300px] lg:w-[320px]'}`}>
+    <article className={`group/card relative shrink-0 snap-start ${fluid ? 'w-full' : 'w-[80vw] sm:w-[clamp(300px,26vw,480px)]'}`}>
       <div className="relative aspect-video overflow-hidden rounded-lg bg-ink-800 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.9)] ring-1 ring-white/[0.06] transition duration-500 ease-cinema group-hover/card:-translate-y-1.5 group-hover/card:shadow-[0_24px_50px_-18px_rgba(255,106,26,0.45)] group-hover/card:ring-brand-500/70">
         <img
           src={item.backdropUrl}
@@ -143,7 +143,7 @@ export const LandscapeCard = ({
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-center px-3 pb-3">
-          <span className="font-display line-clamp-2 text-center text-[30px] leading-[0.9] text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)]">
+          <span className="font-display line-clamp-2 text-center text-[clamp(30px,2.6vw,48px)] leading-[0.9] text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)]">
             {item.name.toUpperCase()}
           </span>
         </div>
@@ -152,20 +152,20 @@ export const LandscapeCard = ({
         </div>
         <HoverActions item={item} onOpenDetail={onOpenDetail} onToggleWatchlist={onToggleWatchlist} />
         {progress && (
-          <div className="absolute inset-x-0 bottom-0 z-20 h-[5px] bg-zinc-700/80">
+          <div className="absolute inset-x-0 bottom-0 z-20 h-[6px] bg-zinc-700/80">
             <div style={{ width: `${Math.max(pct, 4)}%` }} className="h-full bg-brand-500" />
           </div>
         )}
       </div>
-      <button type="button" onClick={() => onOpenDetail(item)} className="mt-2.5 block w-full text-left">
+      <button type="button" onClick={() => onOpenDetail(item)} className="mt-3 block w-full text-left">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="truncate text-[15px] font-semibold text-white transition group-hover/card:text-brand-400">
+          <h3 className="truncate text-[16px] font-semibold text-white transition group-hover/card:text-brand-400 lg:text-[18px]">
             {item.name}
           </h3>
-          {progress && <span className="shrink-0 text-[12px] text-zinc-500">{pct}% complete</span>}
+          {progress && <span className="shrink-0 text-[13px] text-zinc-400 lg:text-[14px]">{pct}% complete</span>}
         </div>
         {progress ? (
-          <p className="mt-0.5 text-[12px] text-zinc-500">
+          <p className="mt-1 text-[13px] text-zinc-400 lg:text-[14px]">
             {item.type === 'SERIES' ? 'Series · ' : ''}
             {formatRuntime(Math.max(0, item.progressDuration - item.progressSeconds))} left
           </p>
@@ -230,10 +230,10 @@ export const MediaRail = ({
   }
 
   const header = (
-    <div className="mb-3.5 flex items-end justify-between gap-4 px-4 sm:px-6 lg:px-12">
+    <div className="mb-4 flex items-end justify-between gap-4 px-4 sm:px-6 lg:px-14">
       <div className="min-w-0">
-        <h2 className="text-[19px] font-bold tracking-tight text-white sm:text-[22px]">{heading}</h2>
-        {subtitle && <p className="mt-0.5 text-[13px] text-zinc-500">{subtitle}</p>}
+        <h2 className="text-[21px] font-bold tracking-tight text-white sm:text-[26px] lg:text-[30px]">{heading}</h2>
+        {subtitle && <p className="mt-1 text-[14px] text-zinc-400 lg:text-[15px]">{subtitle}</p>}
       </div>
       {layout === 'rail' && (canPrev || canNext) && (
         <div className="hidden items-center gap-1 sm:flex">
@@ -242,18 +242,18 @@ export const MediaRail = ({
             onClick={() => scrollBy(-1)}
             disabled={!canPrev}
             aria-label={`Scroll ${heading} left`}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-white transition hover:bg-white/10 disabled:text-zinc-600 disabled:hover:bg-transparent"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-white transition hover:bg-white/10 disabled:text-zinc-600 disabled:hover:bg-transparent"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-6 w-6" />
           </button>
           <button
             type="button"
             onClick={() => scrollBy(1)}
             disabled={!canNext}
             aria-label={`Scroll ${heading} right`}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-white transition hover:bg-white/10 disabled:text-zinc-600 disabled:hover:bg-transparent"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-white transition hover:bg-white/10 disabled:text-zinc-600 disabled:hover:bg-transparent"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-6 w-6" />
           </button>
         </div>
       )}
@@ -263,12 +263,12 @@ export const MediaRail = ({
   if (layout === 'grid') {
     const gridCols =
       variant === 'continue' || variant === 'landscape'
-        ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4'
-        : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'
+        ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+        : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6'
     return (
       <section aria-label={heading}>
         {header}
-        <div className={`grid gap-x-4 gap-y-8 px-4 sm:gap-x-5 sm:px-6 lg:px-12 ${gridCols}`}>
+        <div className={`grid gap-x-4 gap-y-9 px-4 sm:gap-x-6 sm:px-6 lg:px-14 ${gridCols}`}>
           {items.map((item, idx) => (
             <Reveal key={item.id} delayMs={Math.min(idx, 10) * 40}>
               {renderCard(item, idx, true)}
@@ -286,7 +286,7 @@ export const MediaRail = ({
         <div className="relative">
           <div
             ref={scrollerRef}
-            className="no-scrollbar flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pt-2 pb-4 sm:scroll-px-6 sm:gap-4 sm:px-6 lg:scroll-px-12 lg:px-12"
+            className="no-scrollbar flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pt-2 pb-4 sm:scroll-px-6 sm:gap-5 sm:px-6 lg:scroll-px-14 lg:gap-6 lg:px-14"
           >
             {items.map((item, idx) => renderCard(item, idx))}
           </div>
